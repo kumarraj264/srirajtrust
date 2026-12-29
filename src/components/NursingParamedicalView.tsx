@@ -7,12 +7,12 @@ import {
   Loader2,
   Phone,
   Quote,
-  Star,
   Building2,
   Hospital,
   GraduationCap,
   CreditCard,
 } from "lucide-react";
+import { AnimatedFeatureCard } from "@/components/ui/feature-card-1";
 
 interface ProgramItem {
   badge: string;
@@ -124,24 +124,44 @@ const ALL_COURSE_OPTIONS = [
 
 const SPECIAL_FEATURES = [
   {
-    title: "Prime Location",
-    desc: "Hospital & Institute established in the heart of the town (Mithapur, Patna) with easy rail and road connectivity.",
+    index: "001",
+    tag: "PRIME LOCATION",
+    title:
+      "Hospital & Institute established in the heart of Mithapur, Patna with easy rail & road access.",
+    imageSrc: "/images/campus-main.png",
+    color: "blue" as const,
   },
   {
-    title: "Well Equipped Own Hospital for Practical",
-    desc: "Daily hands-on clinical rotations and live ward/OT training inside our own 24/7 multispecialty hospital.",
+    index: "002",
+    tag: "OWN HOSPITAL PRACTICALS",
+    title:
+      "Well-equipped own 24/7 multispecialty hospital for daily hands-on clinical & OT training.",
+    imageSrc: "/images/emergency-wing.png",
+    color: "orange" as const,
   },
   {
-    title: "Well Qualified Faculty",
-    desc: "Experienced doctors, nursing educators, and clinical tutors dedicated to personal mentoring.",
+    index: "003",
+    tag: "QUALIFIED FACULTY",
+    title:
+      "Well-qualified doctors, nursing professors, and clinical tutors mentoring every batch.",
+    imageSrc: "/images/skills-lab.png",
+    color: "purple" as const,
   },
   {
-    title: "All Modern Equipments in All Departments",
-    desc: "Updated laboratories, ICU, operation theatre, radiology, pathology, and nursing skill labs.",
+    index: "004",
+    tag: "MODERN EQUIPMENTS",
+    title:
+      "All modern equipments across laboratories, OT, radiology, pathology, and nursing skill labs.",
+    imageSrc: "/images/departments/GENERAL-SURGERY.webp",
+    color: "blue" as const,
   },
   {
-    title: "Regular Classes in All Disciplines",
-    desc: "Consistent classroom lectures, practical demonstrations, and clinical assessments across every course.",
+    index: "005",
+    tag: "REGULAR CLASSES",
+    title:
+      "Regular classes in all disciplines with structured theory lectures and practical assessments.",
+    imageSrc: "/images/departments/medicine.webp",
+    color: "orange" as const,
   },
 ];
 
@@ -284,24 +304,16 @@ export function NursingParamedicalView() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {SPECIAL_FEATURES.map((feat) => (
-              <div
-                key={feat.title}
-                className="rounded-2xl bg-[#F8F7F4] border border-[#E5E3DC] p-5 flex items-start gap-3.5"
-              >
-                <div className="w-8 h-8 rounded-xl bg-[#005450] text-[#FFC776] flex items-center justify-center shrink-0 mt-0.5">
-                  <Star className="w-4 h-4 fill-current" />
-                </div>
-                <div className="space-y-1">
-                  <h3 className="text-sm sm:text-base font-bold text-[#004D49]">
-                    {feat.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {feat.desc}
-                  </p>
-                </div>
-              </div>
+              <AnimatedFeatureCard
+                key={feat.index}
+                index={feat.index}
+                tag={feat.tag}
+                title={feat.title}
+                imageSrc={feat.imageSrc}
+                color={feat.color}
+              />
             ))}
           </div>
         </div>

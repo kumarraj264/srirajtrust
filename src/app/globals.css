@@ -3,8 +3,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: #ffffff;
+  --color-card-foreground: #004d49;
   --color-primary: var(--primary);
   --color-muted: var(--surface-sage);
+  --color-muted-foreground: #64748b;
   --color-border: #e5e3dc;
 }
 
