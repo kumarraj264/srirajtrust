@@ -1,4 +1,5 @@
 import fs from "fs";
+import os from "os";
 import path from "path";
 import { Pool } from "pg";
 
@@ -142,27 +143,60 @@ async function ensurePgSchema(pool: Pool): Promise<void> {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Local JSON Fallback (used in local dev when DATABASE_URL is not set)       */
+/* Local JSON Fallback (used when DATABASE_URL is not set)                    */
 /* -------------------------------------------------------------------------- */
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const STORE_PATH = path.join(DATA_DIR, "submissions.json");
+const globalForMem = globalThis as unknown as {
+  srtMemStore?: SubmissionsStore;
+};
+
+function getWritableDataDir(): string {
+  const localDir = path.join(process.cwd(), "data");
+  try {
+    if (!fs.existsSync(localDir)) {
+      fs.mkdirSync(localDir, { recursive: true });
+    }
+    fs.accessSync(localDir, fs.constants.W_OK);
+    return localDir;
+  } catch {
+    // Vercel / serverless read-only /var/task -> use /tmp
+    const tmpDir = path.join(os.tmpdir(), "srt-data");
+    try {
+      if (!fs.existsSync(tmpDir)) {
+        fs.mkdirSync(tmpDir, { recursive: true });
+      }
+      return tmpDir;
+    } catch {
+      return "";
+    }
+  }
+}
 
 function ensureLocalStore(): SubmissionsStore {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  const dir = getWritableDataDir();
+  if (!dir) {
+    if (!globalForMem.srtMemStore) {
+      globalForMem.srtMemStore = { appointments: [], enquiries: [], careers: [] };
+    }
+    return globalForMem.srtMemStore;
   }
-  if (!fs.existsSync(STORE_PATH)) {
+
+  const storePath = path.join(dir, "submissions.json");
+  if (!fs.existsSync(storePath)) {
     const initial: SubmissionsStore = {
       appointments: [],
       enquiries: [],
       careers: [],
     };
-    fs.writeFileSync(STORE_PATH, JSON.stringify(initial, null, 2), "utf8");
+    try {
+      fs.writeFileSync(storePath, JSON.stringify(initial, null, 2), "utf8");
+    } catch {
+      // ignore write error
+    }
     return initial;
   }
   try {
-    const raw = fs.readFileSync(STORE_PATH, "utf8");
+    const raw = fs.readFileSync(storePath, "utf8");
     const parsed = JSON.parse(raw) as Partial<SubmissionsStore>;
     return {
       appointments: Array.isArray(parsed.appointments)
@@ -177,10 +211,18 @@ function ensureLocalStore(): SubmissionsStore {
 }
 
 function writeLocalStore(store: SubmissionsStore) {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  globalForMem.srtMemStore = store;
+  const dir = getWritableDataDir();
+  if (!dir) return;
+  try {
+    fs.writeFileSync(
+      path.join(dir, "submissions.json"),
+      JSON.stringify(store, null, 2),
+      "utf8"
+    );
+  } catch (err) {
+    console.warn("Local store write skipped:", err);
   }
-  fs.writeFileSync(STORE_PATH, JSON.stringify(store, null, 2), "utf8");
 }
 
 /* -------------------------------------------------------------------------- */
