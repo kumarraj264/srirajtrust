@@ -4,7 +4,6 @@ export interface Doctor {
   role: string;
   department: string;
   qualification: string;
-  registrationNo?: string;
   experience?: string;
   opdTimings?: string;
   bio: string;
@@ -29,7 +28,6 @@ export const DOCTORS: Doctor[] = [
     role: "Surgeon",
     department: "General Surgery",
     qualification: "MBBS, MS",
-    registrationNo: "22733",
     bio: "Consultant Surgeon providing general and surgical care at Sri Raj Trust Hospital.",
   },
   {
@@ -38,7 +36,6 @@ export const DOCTORS: Doctor[] = [
     role: "Physician",
     department: "General Medicine",
     qualification: "MBBS",
-    registrationNo: "12325",
     bio: "Consultant Physician managing general medical consultations, acute illnesses, and chronic care.",
   },
   {
@@ -47,7 +44,6 @@ export const DOCTORS: Doctor[] = [
     role: "Dentist",
     department: "Dental",
     qualification: "BDS, MDS",
-    registrationNo: "1114A",
     bio: "Dental & Oral Surgery specialist offering restorative, preventive, and surgical dental care.",
   },
   {
@@ -56,7 +52,6 @@ export const DOCTORS: Doctor[] = [
     role: "Duty Doctor",
     department: "Emergency & Duty Care",
     qualification: "MBBS",
-    registrationNo: "36190",
     bio: "Round-the-clock duty doctor supporting emergency triage, ward rounds, and patient stabilization.",
   },
   {
@@ -65,7 +60,6 @@ export const DOCTORS: Doctor[] = [
     role: "Consultant Radiologist",
     department: "Radiodiagnosis",
     qualification: "MBBS, MD",
-    registrationNo: "35644",
     bio: "Radiodiagnosis specialist overseeing diagnostic imaging, ultrasound, and X-ray interpretation.",
   },
   {
@@ -74,7 +68,6 @@ export const DOCTORS: Doctor[] = [
     role: "Physiotherapist",
     department: "Physiotherapy",
     qualification: "MPT",
-    registrationNo: "41321",
     bio: "Master of Physiotherapy specialist guiding post-surgical rehabilitation, orthopedic recovery, and mobility care.",
   },
   {
@@ -83,7 +76,6 @@ export const DOCTORS: Doctor[] = [
     role: "Pathologist",
     department: "Pathology",
     qualification: "MBBS, MD (Path)",
-    registrationNo: "34729",
     bio: "Consultant Pathologist overseeing clinical laboratory diagnostics, histopathology, and blood investigations.",
   },
   {
@@ -92,7 +84,6 @@ export const DOCTORS: Doctor[] = [
     role: "General Surgeon",
     department: "General Surgery",
     qualification: "MBBS, MD (GEN)",
-    registrationNo: "30310",
     bio: "General Surgeon providing surgical evaluation and operative care.",
   },
   {
@@ -101,7 +92,6 @@ export const DOCTORS: Doctor[] = [
     role: "Pathologist",
     department: "Pathology",
     qualification: "MBBS, MD (Path)",
-    registrationNo: "36099",
     bio: "Consultant Pathologist supporting accurate diagnostic testing and laboratory reporting.",
   },
   {
@@ -110,7 +100,6 @@ export const DOCTORS: Doctor[] = [
     role: "Orthopedic Surgeon",
     department: "Orthopedics",
     qualification: "MBBS, MS (Ortho)",
-    registrationNo: "30082",
     bio: "Orthopedic specialist managing fractures, trauma care, joint disorders, and bone injuries.",
   },
   {
@@ -119,7 +108,6 @@ export const DOCTORS: Doctor[] = [
     role: "Eye Specialist",
     department: "Ophthalmology",
     qualification: "MBBS, MS (Ortho)",
-    registrationNo: "33407",
     bio: "Eye Specialist providing ophthalmic consultations and vision care.",
   },
   {
@@ -128,7 +116,6 @@ export const DOCTORS: Doctor[] = [
     role: "Gynaecologist",
     department: "Obstetrics & Gynaecology",
     qualification: "MBBS",
-    registrationNo: "44516",
     bio: "Gynaecologist supporting women's health, antenatal care, and maternal wellness.",
   },
   {
@@ -137,7 +124,6 @@ export const DOCTORS: Doctor[] = [
     role: "Orthopedic Surgeon",
     department: "Orthopedics",
     qualification: "MBBS, MS (Ortho)",
-    registrationNo: "39177",
     bio: "Orthopedic Surgeon specializing in trauma, fracture fixation, and musculoskeletal care.",
   },
   {
@@ -146,7 +132,6 @@ export const DOCTORS: Doctor[] = [
     role: "Gynaecologist",
     department: "Obstetrics & Gynaecology",
     qualification: "MBBS",
-    registrationNo: "42420",
     bio: "Gynaecologist providing obstetric and gynaecological consultations for women and families.",
   },
   {
@@ -155,7 +140,6 @@ export const DOCTORS: Doctor[] = [
     role: "Duty Doctor",
     department: "Emergency & Duty Care",
     qualification: "MBBS, DGO",
-    registrationNo: "43238",
     bio: "Duty doctor providing round-the-clock ward supervision, emergency care, and maternal support.",
   },
   {
@@ -164,7 +148,6 @@ export const DOCTORS: Doctor[] = [
     role: "Consultant Radiologist",
     department: "Radiodiagnosis",
     qualification: "MBBS, DMRD",
-    registrationNo: "33284",
     bio: "Radiodiagnosis specialist performing and interpreting diagnostic imaging studies.",
   },
   {
@@ -173,7 +156,6 @@ export const DOCTORS: Doctor[] = [
     role: "Pathologist",
     department: "Pathology",
     qualification: "MBBS, MD (Path)",
-    registrationNo: "14169",
     bio: "Senior Pathologist guiding clinical pathology and diagnostic lab quality.",
   },
   {
@@ -182,7 +164,6 @@ export const DOCTORS: Doctor[] = [
     role: "Cardiologist",
     department: "Cardiology",
     qualification: "MBBS, MD",
-    registrationNo: "15909",
     bio: "Cardiologist managing cardiac evaluation, hypertension, ECG/echo screening, and heart care.",
   },
   {
@@ -191,7 +172,6 @@ export const DOCTORS: Doctor[] = [
     role: "Critical Care & Anaesthesia Specialist",
     department: "Critical Care & Anaesthesia",
     qualification: "MBBS, MD",
-    registrationNo: "14165",
     bio: "Specialist in critical care medicine, ICU management, and perioperative anaesthesia.",
   },
 ];
