@@ -41,7 +41,7 @@ export async function POST(req: Request) {
       message: data.message,
     });
 
-    await sendHospitalEmail({
+    const emailResult = await sendHospitalEmail({
       subject: `[Website Inquiry] ${data.name} (${data.phone})`,
       replyTo: data.email,
       html: `
@@ -54,8 +54,13 @@ export async function POST(req: Request) {
       `,
     });
 
+    if (!emailResult.delivered) {
+      console.error("[Contact Email Failed]", emailResult.error);
+    }
+
     return NextResponse.json({
       success: true,
+      emailDelivered: emailResult.delivered,
       message:
         "Thank you for contacting Sri Raj Trust Hospital. Our team will get back to you soon.",
     });

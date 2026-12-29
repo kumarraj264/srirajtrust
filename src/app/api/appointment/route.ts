@@ -50,7 +50,7 @@ export async function POST(req: Request) {
       notes: data.notes || "",
     });
 
-    await sendHospitalEmail({
+    const emailResult = await sendHospitalEmail({
       subject: `[Appointment Request ${referenceId}] ${data.patientName} — ${data.specialty}`,
       replyTo: data.email || undefined,
       html: `
@@ -66,9 +66,14 @@ export async function POST(req: Request) {
       `,
     });
 
+    if (!emailResult.delivered) {
+      console.error("[Appointment Email Failed]", emailResult.error);
+    }
+
     return NextResponse.json({
       success: true,
       referenceId,
+      emailDelivered: emailResult.delivered,
       message:
         "Your appointment request has been received. Our OPD desk will call you shortly to confirm your slot.",
     });
