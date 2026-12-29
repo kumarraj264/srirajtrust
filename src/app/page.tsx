@@ -151,10 +151,10 @@ export default function HomePage() {
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative w-full max-w-[320px] aspect-[320/440] rounded-3xl overflow-hidden shadow-lg border border-[#E5E3DC] bg-[#F8F7F4]">
                 <Image
-                  src="/images/director-portrait.png"
+                  src="/images/director-portrait.jpg"
                   alt="Dr. N.P. Priyedershy, Director of Sri Raj Trust Hospital"
                   fill
-                  className="object-cover object-center"
+                  className="object-cover object-top"
                 />
               </div>
             </div>
@@ -247,7 +247,7 @@ export default function HomePage() {
                 subtitle: "GNM, ANM & Paramedical Training",
               },
               {
-                image: "/images/director-portrait.png",
+                image: "/images/director-portrait.jpg",
                 title: "Surgical Leadership",
                 subtitle: "Dr. N.P. Priyedershy & Team",
               },
@@ -264,7 +264,7 @@ export default function HomePage() {
                     fill
                     className={`object-cover ${
                       card.image.includes("director-portrait")
-                        ? "object-[50%_35%]"
+                        ? "object-[50%_15%]"
                         : ""
                     } group-hover:scale-105 transition-transform duration-300`}
                   />
