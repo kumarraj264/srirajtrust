@@ -56,10 +56,10 @@ export default function AboutUsPage() {
           <div className="lg:col-span-5 flex justify-center">
             <div className="relative w-full max-w-[320px] aspect-[320/440] rounded-3xl overflow-hidden shadow-md border border-[#E5E3DC] bg-white">
               <Image
-                src="/images/director-portrait.png"
+                src="/images/director-portrait.jpg"
                 alt="Dr. N.P. Priyedershy, Director & Chief Laparoscopic Surgeon"
                 fill
-                className="object-cover object-center"
+                className="object-cover object-top"
               />
             </div>
           </div>
