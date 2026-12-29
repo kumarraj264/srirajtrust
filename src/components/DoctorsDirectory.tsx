@@ -8,6 +8,7 @@ import {
   GraduationCap,
   CalendarPlus,
   Award,
+  BadgeCheck,
 } from "lucide-react";
 import { DOCTORS } from "@/data/doctors";
 
@@ -29,7 +30,9 @@ export function DoctorsDirectory() {
         !q ||
         doc.name.toLowerCase().includes(q) ||
         doc.department.toLowerCase().includes(q) ||
-        doc.role.toLowerCase().includes(q);
+        doc.role.toLowerCase().includes(q) ||
+        doc.qualification.toLowerCase().includes(q) ||
+        (doc.registrationNo && doc.registrationNo.toLowerCase().includes(q));
       return matchesDept && matchesQuery;
     });
   }, [search, selectedDept]);
@@ -120,12 +123,19 @@ export function DoctorsDirectory() {
                   <p className="flex items-center gap-2">
                     <GraduationCap className="w-4 h-4 text-[#005450] shrink-0" />
                     <span>
-                      {doc.qualification} ({doc.experience})
+                      {doc.qualification}
+                      {doc.experience ? ` (${doc.experience})` : ""}
                     </span>
                   </p>
+                  {doc.registrationNo && (
+                    <p className="flex items-center gap-2">
+                      <BadgeCheck className="w-4 h-4 text-[#005450] shrink-0" />
+                      <span>Reg. No: {doc.registrationNo}</span>
+                    </p>
+                  )}
                   <p className="flex items-start gap-2">
                     <Clock className="w-4 h-4 text-[#005450] shrink-0 mt-0.5" />
-                    <span>{doc.opdTimings}</span>
+                    <span>{doc.opdTimings || "OPD & On-Call Consultation"}</span>
                   </p>
                 </div>
               </div>
