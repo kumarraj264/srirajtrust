@@ -7,6 +7,11 @@ import {
   Loader2,
   Phone,
   Quote,
+  Star,
+  Building2,
+  Hospital,
+  GraduationCap,
+  CreditCard,
 } from "lucide-react";
 
 interface ProgramItem {
@@ -59,6 +64,11 @@ const PARAMEDICAL_DEGREE_PROGRAMS: ProgramItem[] = [
     title: "Bachelor of Occupational Therapy (BOPT)",
     desc: "Therapeutic rehabilitation for daily living and functional recovery.",
   },
+  {
+    badge: "4 Years • Degree",
+    title: "Bachelor in Operation Technology (BOTT)",
+    desc: "4-year undergraduate degree covering operation theatre management, surgical instrumentation, sterilization, and anaesthesia assistance.",
+  },
 ];
 
 const PARAMEDICAL_DIPLOMA_PROGRAMS: ProgramItem[] = [
@@ -103,12 +113,57 @@ const ALL_COURSE_OPTIONS = [
   "BRIT (Bachelor in Radiology & Imaging Technology)",
   "BHM (Bachelor of Hospital Management)",
   "BOPT (Bachelor of Occupational Therapy)",
+  "BOTT (Bachelor in Operation Technology)",
   "DMLT (Diploma in Medical Laboratory Technology)",
   "DOTA (Diploma in Operation Theatre Assistant)",
   "DPT (Diploma in Physiotherapy Technology)",
   "DMRT (Diploma in Radiology & Imaging / X-Ray)",
   "DSI (Diploma in Sanitary Inspector)",
   "CMD (Certificate in Medical Dresser)",
+];
+
+const SPECIAL_FEATURES = [
+  {
+    title: "Prime Location",
+    desc: "Hospital & Institute established in the heart of the town (Mithapur, Patna) with easy rail and road connectivity.",
+  },
+  {
+    title: "Well Equipped Own Hospital for Practical",
+    desc: "Daily hands-on clinical rotations and live ward/OT training inside our own 24/7 multispecialty hospital.",
+  },
+  {
+    title: "Well Qualified Faculty",
+    desc: "Experienced doctors, nursing educators, and clinical tutors dedicated to personal mentoring.",
+  },
+  {
+    title: "All Modern Equipments in All Departments",
+    desc: "Updated laboratories, ICU, operation theatre, radiology, pathology, and nursing skill labs.",
+  },
+  {
+    title: "Regular Classes in All Disciplines",
+    desc: "Consistent classroom lectures, practical demonstrations, and clinical assessments across every course.",
+  },
+];
+
+const INSTITUTE_FACILITIES = [
+  {
+    icon: Building2,
+    badge: "Accommodation",
+    title: "Separate Hostels for Boys & Girls",
+    desc: "Safe, well-managed, and separate hostel facilities available for both boys and girls so outstation students can focus on their studies comfortably.",
+  },
+  {
+    icon: Hospital,
+    badge: "Clinical Practice",
+    title: "Own Hospital for Practical Training",
+    desc: "Unlike standalone colleges, students practice directly in Sri Raj Trust's own 24/7 multispecialty hospital across OPD, ICU, OT, and diagnostic labs.",
+  },
+  {
+    icon: CreditCard,
+    badge: "Financial Support",
+    title: "Bihar Student Credit Card (BSCC) Facility",
+    desc: "Students can avail the Bihar Student Credit Card (BSCC) education loan scheme to fund their Nursing & Paramedical degree or diploma with minimal upfront burden.",
+  },
 ];
 
 const STUDENT_TESTIMONIALS = [
@@ -194,6 +249,103 @@ export function NursingParamedicalView() {
 
   return (
     <div className="space-y-14">
+      {/* Motto + Special Features */}
+      <section className="space-y-6">
+        <div className="bg-gradient-to-r from-[#005450] to-[#1F4E46] rounded-3xl p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#FFC776]">
+              Sri Raj Nursing &amp; Paramedical Institute • Est. 2013
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold mt-1">
+              &ldquo;Least Investment, Best Performance&rdquo;
+            </h2>
+          </div>
+          <a
+            href="#admission-inquiry"
+            className="inline-flex items-center justify-center bg-[#FFC776] hover:bg-[#f7b95e] text-[#004D49] font-bold px-6 py-3 rounded-full text-sm transition-colors shrink-0 self-start md:self-auto"
+          >
+            Apply for Admission
+          </a>
+        </div>
+
+        <div className="bg-white rounded-3xl border border-[#E5E3DC] p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-[#005450]">
+                Why Choose Sri Raj Institute
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#004D49] mt-1">
+                Special Features
+              </h2>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#005450] bg-[#EFF4F2] px-3 py-1.5 rounded-full self-start">
+              <GraduationCap className="w-4 h-4" />
+              <span>15 Nursing &amp; Paramedical Programs</span>
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {SPECIAL_FEATURES.map((feat) => (
+              <div
+                key={feat.title}
+                className="rounded-2xl bg-[#F8F7F4] border border-[#E5E3DC] p-5 flex items-start gap-3.5"
+              >
+                <div className="w-8 h-8 rounded-xl bg-[#005450] text-[#FFC776] flex items-center justify-center shrink-0 mt-0.5">
+                  <Star className="w-4 h-4 fill-current" />
+                </div>
+                <div className="space-y-1">
+                  <h3 className="text-sm sm:text-base font-bold text-[#004D49]">
+                    {feat.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {feat.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Student Facilities: Hostels, Own Hospital, BSCC */}
+      <section className="space-y-6">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-widest text-[#005450]">
+            Campus &amp; Student Support
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#004D49] mt-1">
+            Hostels, Practical Hospital &amp; Bihar Student Credit Card
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {INSTITUTE_FACILITIES.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.title}
+                className="bg-white rounded-3xl border border-[#E5E3DC] p-6 shadow-xs space-y-3"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="w-11 h-11 rounded-2xl bg-[#EFF4F2] text-[#005450] flex items-center justify-center">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#EFF4F2] text-[#005450]">
+                    {item.badge}
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-[#004D49]">
+                  {item.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Courses */}
       <section className="space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -227,7 +379,7 @@ export function NursingParamedicalView() {
                   : "text-slate-700 hover:text-[#005450]"
               }`}
             >
-              Paramedical Degree (5)
+              Paramedical Degree (6)
             </button>
             <button
               type="button"

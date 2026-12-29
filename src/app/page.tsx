@@ -53,7 +53,7 @@ export default function HomePage() {
                 title: "Nursing & Paramedical",
                 image: "/images/skills-lab.png",
                 href: "/nursing-paramedical",
-                cta: "View 14 courses",
+                cta: "View 15 courses • BSCC & Hostels",
               },
             ].map((card) => (
               <Link

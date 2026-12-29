@@ -21,13 +21,17 @@ export default function NursingParamedicalPage() {
             <h1 className="text-3xl sm:text-5xl font-bold text-[#004D49] leading-[1.12]">
               Nursing &amp; Paramedical Training in Patna
             </h1>
+            <p className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-[#FFF8EB] border border-[#F3DFB8] text-[#7A4B00] text-sm font-bold">
+              <span>Institute Motto: &ldquo;Least Investment, Best Performance&rdquo;</span>
+            </p>
             <p className="text-base text-slate-600 leading-relaxed">
               Established in <strong>2013</strong> under{" "}
               <strong>Sri Raj Aspatal Educational Welfare And Charitable Trust</strong>,{" "}
               <strong>Sri Raj Nursing Training Institute</strong> and{" "}
               <strong>Sri Raj Paramedical Institute</strong> combine classroom
-              instruction with daily clinical rotations inside our 24/7
-              multispecialty hospital.
+              instruction with daily clinical rotations inside our own 24/7
+              multispecialty hospital, separate hostels for boys &amp; girls, and{" "}
+              <strong>Bihar Student Credit Card (BSCC)</strong> loan support.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <a
