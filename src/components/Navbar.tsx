@@ -3,144 +3,72 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, Languages } from "lucide-react";
+import {
+  Menu,
+  X,
+  Languages,
+  Home,
+  Stethoscope,
+  UserRound,
+  GraduationCap,
+  Info,
+  Images,
+  Briefcase,
+} from "lucide-react";
 import { HospitalLogo } from "./HospitalLogo";
 import { useLanguage } from "./LanguageContext";
+import { NavBar, type NavItem } from "@/components/ui/tubelight-navbar";
 
 export function Navbar() {
   const pathname = usePathname();
   const { lang, toggleLang } = useLanguage();
   const isHi = lang === "hi";
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   const closeAll = () => {
     setMobileOpen(false);
-    setOpenDropdown(null);
   };
 
+  const navItems: NavItem[] = [
+    { name: isHi ? "होम" : "Home", url: "/", icon: Home },
+    {
+      name: isHi ? "विशेषज्ञता" : "Specialties",
+      url: "/specialties",
+      icon: Stethoscope,
+    },
+    { name: isHi ? "डॉक्टर्स" : "Doctors", url: "/doctors", icon: UserRound },
+    {
+      name: isHi ? "नर्सिंग" : "Nursing",
+      url: "/nursing-paramedical",
+      icon: GraduationCap,
+    },
+    { name: isHi ? "हमारे बारे में" : "About", url: "/about-us", icon: Info },
+    { name: isHi ? "गैलरी" : "Gallery", url: "/gallery", icon: Images },
+    { name: isHi ? "करियर" : "Careers", url: "/career", icon: Briefcase },
+  ];
+
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-[0_0_8px_rgba(0,0,0,0.12)]">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-[0_0_8px_rgba(0,0,0,0.12)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18 sm:h-20 gap-4">
+        <div className="flex items-center justify-between h-18 sm:h-20 gap-3">
+          {/* Logo */}
           <Link
             href="/"
             onClick={closeAll}
-            aria-label="Sri Raj Trust Hospital Home"
-            className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] rounded-lg shrink-0"
+            className="flex items-center shrink-0"
           >
-            <HospitalLogo variant="dark" />
+            <HospitalLogo />
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Tubelight Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-6 xl:gap-7 shrink-0"
+            className="hidden lg:flex items-center justify-center"
           >
-            <Link
-              href="/"
-              className={`whitespace-nowrap text-sm font-semibold py-2 border-b-2 transition-colors ${
-                isActive("/")
-                  ? "text-[#005450] border-[#005450]"
-                  : "text-[#004D49] border-transparent hover:text-[#005450]"
-              }`}
-            >
-              {isHi ? "होम" : "Home"}
-            </Link>
-
-            <div
-              className="relative shrink-0"
-              onMouseEnter={() => setOpenDropdown("care")}
-              onMouseLeave={() => setOpenDropdown(null)}
-            >
-              <Link
-                href="/specialties"
-                className={`whitespace-nowrap inline-flex items-center gap-1 text-sm font-semibold py-2 border-b-2 transition-colors ${
-                  isActive("/specialties") || isActive("/doctors")
-                    ? "text-[#005450] border-[#005450]"
-                    : "text-[#004D49] border-transparent hover:text-[#005450]"
-                }`}
-              >
-                <span>
-                  {isHi ? "विशेषज्ञता और डॉक्टर" : "Specialties & Doctors"}
-                </span>
-                <ChevronDown className="w-3.5 h-3.5 shrink-0" />
-              </Link>
-              {openDropdown === "care" && (
-                <div className="absolute left-0 top-full pt-1 w-56 z-50">
-                  <div className="bg-white rounded-2xl shadow-lg border border-[#E5E3DC] py-2">
-                    <Link
-                      href="/specialties"
-                      onClick={closeAll}
-                      className="block px-4 py-2.5 text-sm text-[#004D49] hover:bg-[#F8F7F4] hover:text-[#005450] font-medium"
-                    >
-                      Medical Specialties (14)
-                    </Link>
-                    <Link
-                      href="/doctors"
-                      onClick={closeAll}
-                      className="block px-4 py-2.5 text-sm text-[#004D49] hover:bg-[#F8F7F4] hover:text-[#005450] font-medium"
-                    >
-                      Doctors Directory
-                    </Link>
-                    <Link
-                      href="/health-insurance-policy"
-                      onClick={closeAll}
-                      className="block px-4 py-2.5 text-sm text-[#004D49] hover:bg-[#F8F7F4] hover:text-[#005450] font-medium"
-                    >
-                      Health Insurance Policy
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <Link
-              href="/nursing-paramedical"
-              className={`whitespace-nowrap text-sm font-semibold py-2 border-b-2 transition-colors ${
-                isActive("/nursing-paramedical")
-                  ? "text-[#005450] border-[#005450]"
-                  : "text-[#004D49] border-transparent hover:text-[#005450]"
-              }`}
-            >
-              {isHi ? "नर्सिंग व पैरामेडिकल" : "Nursing & Paramedical"}
-            </Link>
-
-            <Link
-              href="/about-us"
-              className={`whitespace-nowrap text-sm font-semibold py-2 border-b-2 transition-colors ${
-                isActive("/about-us")
-                  ? "text-[#005450] border-[#005450]"
-                  : "text-[#004D49] border-transparent hover:text-[#005450]"
-              }`}
-            >
-              {isHi ? "हमारे बारे में" : "About Us"}
-            </Link>
-
-            <Link
-              href="/gallery"
-              className={`whitespace-nowrap text-sm font-semibold py-2 border-b-2 transition-colors ${
-                isActive("/gallery")
-                  ? "text-[#005450] border-[#005450]"
-                  : "text-[#004D49] border-transparent hover:text-[#005450]"
-              }`}
-            >
-              {isHi ? "गैलरी" : "Gallery"}
-            </Link>
-
-            <Link
-              href="/career"
-              className={`whitespace-nowrap text-sm font-semibold py-2 border-b-2 transition-colors ${
-                isActive("/career")
-                  ? "text-[#005450] border-[#005450]"
-                  : "text-[#004D49] border-transparent hover:text-[#005450]"
-              }`}
-            >
-              {isHi ? "करियर" : "Careers"}
-            </Link>
+            <NavBar items={navItems} inline />
           </nav>
 
           {/* Right Action Pills + Mobile Menu Toggle */}
@@ -193,7 +121,10 @@ export function Navbar() {
               { label: "Nursing & Paramedical", href: "/nursing-paramedical" },
               { label: "About Us", href: "/about-us" },
               { label: "Gallery", href: "/gallery" },
-              { label: "Health Insurance Policy", href: "/health-insurance-policy" },
+              {
+                label: "Health Insurance Policy",
+                href: "/health-insurance-policy",
+              },
               { label: "Careers", href: "/career" },
               { label: "Contact Us", href: "/contact-us" },
             ].map((item) => (

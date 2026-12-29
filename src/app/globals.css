@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-muted: var(--surface-sage);
+  --color-border: #e5e3dc;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #004d49;
