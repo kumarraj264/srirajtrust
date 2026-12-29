@@ -4,10 +4,13 @@ import { isAdminAuthenticated } from "@/lib/adminAuth";
 import {
   deleteSubmission,
   getAllSubmissions,
+  getStorageMode,
   updateSubmissionStatus,
   VALID_STATUSES,
   type SubmissionCategory,
 } from "@/lib/submissions";
+
+export const dynamic = "force-dynamic";
 
 const categorySchema = z.enum(["appointments", "enquiries", "careers"]);
 
@@ -32,7 +35,7 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   const data = await getAllSubmissions();
-  return NextResponse.json(data);
+  return NextResponse.json({ ...data, storageMode: getStorageMode() });
 }
 
 export async function PATCH(req: Request) {

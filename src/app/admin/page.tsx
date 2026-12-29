@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AdminDashboard } from "@/components/AdminDashboard";
 import { isAdminAuthenticated } from "@/lib/adminAuth";
-import { getAllSubmissions } from "@/lib/submissions";
+import { getAllSubmissions, getStorageMode } from "@/lib/submissions";
 
 export const metadata: Metadata = {
   title: "Admin Dashboard",
@@ -22,6 +22,7 @@ export default async function AdminPage() {
         <AdminDashboard
           initialAuthenticated={authed}
           initialData={initialData}
+          initialStorageMode={authed ? getStorageMode() : "local-json"}
         />
       </div>
     </section>

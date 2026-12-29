@@ -25,6 +25,7 @@ import type {
 interface AdminDashboardProps {
   initialAuthenticated: boolean;
   initialData: SubmissionsStore | null;
+  initialStorageMode?: "postgres" | "local-json";
 }
 
 const EMPTY_STORE: SubmissionsStore = {
@@ -36,9 +37,13 @@ const EMPTY_STORE: SubmissionsStore = {
 export function AdminDashboard({
   initialAuthenticated,
   initialData,
+  initialStorageMode = "local-json",
 }: AdminDashboardProps) {
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
   const [data, setData] = useState<SubmissionsStore>(initialData || EMPTY_STORE);
+  const [storageMode, setStorageMode] = useState<"postgres" | "local-json">(
+    initialStorageMode
+  );
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
   const [loggingIn, setLoggingIn] = useState(false);
@@ -59,8 +64,17 @@ export function AdminDashboard({
         return;
       }
       if (res.ok) {
-        const json = (await res.json()) as SubmissionsStore;
-        setData(json);
+        const json = (await res.json()) as SubmissionsStore & {
+          storageMode?: "postgres" | "local-json";
+        };
+        setData({
+          appointments: json.appointments || [],
+          enquiries: json.enquiries || [],
+          careers: json.careers || [],
+        });
+        if (json.storageMode) {
+          setStorageMode(json.storageMode);
+        }
       }
     } finally {
       setRefreshing(false);
@@ -366,6 +380,19 @@ export function AdminDashboard({
       </div>
 
       {/* KPI Summary Cards */}
+      {storageMode === "local-json" && (
+        <div
+          role="alert"
+          className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs sm:text-sm text-amber-950"
+        >
+          <strong>Database Not Connected (`DATABASE_URL` / `POSTGRES_URL` missing):</strong>{" "}
+          Submissions are currently using temporary local storage. On Vercel/serverless
+          hosting, appointments and enquiries will not persist across requests until you
+          connect a PostgreSQL database (Neon/Supabase) in Vercel &rarr; Storage and
+          redeploy.
+        </div>
+      )}
+
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
         <div className="bg-white rounded-2xl border border-[#E5E3DC] p-5 flex items-center justify-between">
           <div>
