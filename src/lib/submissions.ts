@@ -62,13 +62,35 @@ const globalForPg = globalThis as unknown as {
   srtSchemaReady?: Promise<void>;
 };
 
+export type SubmissionCategory = "appointments" | "enquiries" | "careers";
+
+export const VALID_STATUSES: Record<SubmissionCategory, readonly string[]> = {
+  appointments: ["pending", "confirmed", "completed", "cancelled"],
+  enquiries: ["new", "contacted", "resolved"],
+  careers: ["new", "shortlisted", "reviewed"],
+};
+
+const CATEGORY_TABLES: Record<SubmissionCategory, string> = {
+  appointments: "appointments",
+  enquiries: "enquiries",
+  careers: "careers",
+};
+
+function getPgConnectionString(): string | undefined {
+  return process.env.DATABASE_URL_POOLED || process.env.DATABASE_URL;
+}
+
 function getPool(): Pool | null {
-  const url = process.env.DATABASE_URL;
+  const url = getPgConnectionString();
   if (!url) return null;
   if (!globalForPg.srtPool) {
+    const disableSsl =
+      url.includes("localhost") ||
+      url.includes("127.0.0.1") ||
+      url.includes("sslmode=disable");
     globalForPg.srtPool = new Pool({
       connectionString: url,
-      ssl: url.includes("localhost") ? false : { rejectUnauthorized: false },
+      ssl: disableSsl ? false : { rejectUnauthorized: false },
       max: 5,
     });
   }
@@ -166,7 +188,7 @@ function writeLocalStore(store: SubmissionsStore) {
 /* -------------------------------------------------------------------------- */
 
 export function getStorageMode(): "postgres" | "local-json" {
-  return process.env.DATABASE_URL ? "postgres" : "local-json";
+  return getPgConnectionString() ? "postgres" : "local-json";
 }
 
 export async function getAllSubmissions(): Promise<SubmissionsStore> {
@@ -342,10 +364,15 @@ export async function addCareerApplication(
 }
 
 export async function updateSubmissionStatus(
-  category: "appointments" | "enquiries" | "careers",
+  category: SubmissionCategory,
   id: string,
   status: string
 ): Promise<boolean> {
+  const allowedStatuses = VALID_STATUSES[category];
+  if (!allowedStatuses || !allowedStatuses.includes(status)) {
+    return false;
+  }
+
   const pool = getPool();
   if (!pool) {
     const store = ensureLocalStore();
@@ -366,18 +393,22 @@ export async function updateSubmissionStatus(
     return true;
   }
 
+  const table = CATEGORY_TABLES[category];
   await ensurePgSchema(pool);
   const res = await pool.query(
-    `UPDATE ${category} SET status = $1 WHERE id = $2`,
+    `UPDATE ${table} SET status = $1 WHERE id = $2`,
     [status, id]
   );
   return (res.rowCount ?? 0) > 0;
 }
 
 export async function deleteSubmission(
-  category: "appointments" | "enquiries" | "careers",
+  category: SubmissionCategory,
   id: string
 ): Promise<boolean> {
+  const table = CATEGORY_TABLES[category];
+  if (!table) return false;
+
   const pool = getPool();
   if (!pool) {
     const store = ensureLocalStore();
@@ -395,6 +426,6 @@ export async function deleteSubmission(
   }
 
   await ensurePgSchema(pool);
-  const res = await pool.query(`DELETE FROM ${category} WHERE id = $1`, [id]);
+  const res = await pool.query(`DELETE FROM ${table} WHERE id = $1`, [id]);
   return (res.rowCount ?? 0) > 0;
 }

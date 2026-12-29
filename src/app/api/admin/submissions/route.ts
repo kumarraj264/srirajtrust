@@ -1,10 +1,31 @@
 import { NextResponse } from "next/server";
+import { z } from "zod";
 import { isAdminAuthenticated } from "@/lib/adminAuth";
 import {
   deleteSubmission,
   getAllSubmissions,
   updateSubmissionStatus,
+  VALID_STATUSES,
+  type SubmissionCategory,
 } from "@/lib/submissions";
+
+const categorySchema = z.enum(["appointments", "enquiries", "careers"]);
+
+const patchSchema = z
+  .object({
+    category: categorySchema,
+    id: z.string().trim().min(1),
+    status: z.string().trim().min(1),
+  })
+  .refine(
+    (data) => VALID_STATUSES[data.category].includes(data.status),
+    { message: "Invalid status for category." }
+  );
+
+const deleteSchema = z.object({
+  category: categorySchema,
+  id: z.string().trim().min(1),
+});
 
 export async function GET() {
   if (!(await isAdminAuthenticated())) {
@@ -19,21 +40,17 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
-    const body = (await req.json()) as {
-      category?: "appointments" | "enquiries" | "careers";
-      id?: string;
-      status?: string;
-    };
-    if (!body.category || !body.id || !body.status) {
+    const parsed = patchSchema.safeParse(await req.json());
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: "Missing category, id, or status." },
+        { error: parsed.error.issues[0]?.message || "Invalid category, id, or status." },
         { status: 400 }
       );
     }
     const ok = await updateSubmissionStatus(
-      body.category,
-      body.id,
-      body.status
+      parsed.data.category as SubmissionCategory,
+      parsed.data.id,
+      parsed.data.status
     );
     if (!ok) {
       return NextResponse.json({ error: "Record not found." }, { status: 404 });
@@ -49,17 +66,17 @@ export async function DELETE(req: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
-    const body = (await req.json()) as {
-      category?: "appointments" | "enquiries" | "careers";
-      id?: string;
-    };
-    if (!body.category || !body.id) {
+    const parsed = deleteSchema.safeParse(await req.json());
+    if (!parsed.success) {
       return NextResponse.json(
-        { error: "Missing category or id." },
+        { error: "Missing or invalid category or id." },
         { status: 400 }
       );
     }
-    const ok = await deleteSubmission(body.category, body.id);
+    const ok = await deleteSubmission(
+      parsed.data.category as SubmissionCategory,
+      parsed.data.id
+    );
     if (!ok) {
       return NextResponse.json({ error: "Record not found." }, { status: 404 });
     }

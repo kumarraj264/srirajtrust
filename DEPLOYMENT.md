@@ -6,8 +6,9 @@
   - **Production (PostgreSQL):** When `DATABASE_URL` is set (Neon, Supabase, Vercel Postgres, or any PostgreSQL instance), tables (`appointments`, `enquiries`, `careers`) are created automatically on first request.
   - **Local Development:** When `DATABASE_URL` is unset, submissions are persisted locally in `data/submissions.json`.
 - **Email Notifications:** Resend (`RESEND_API_KEY`) sends formatted emails to `HOSPITAL_CONTACT_EMAIL` (`srthospital@gmail.com`) on every appointment, contact, admission, or career submission.
-- **Health Check:** `GET /api/health` reports `{ ok: true, storage, emailConfigured, timestamp }`.
-- **Admin Dashboard:** `/admin` (protected by `ADMIN_PASSWORD` and an `httpOnly` session cookie).
+- **Resume Storage:** Career resume uploads are persisted in private **Vercel Blob** (`BLOB_READ_WRITE_TOKEN`) when deployed on Vercel, or in `data/resumes/` in local dev.
+- **Health Check:** `GET /api/health` reports `{ ok: true, service, storage, emailConfigured, blobConfigured, adminConfigured, timestamp }`.
+- **Admin Dashboard:** `/admin` (protected by `ADMIN_PASSWORD` and an `httpOnly` session cookie; `ADMIN_PASSWORD` is required in production).
 
 ---
 

@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { put } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { escapeHtml, sendHospitalEmail } from "@/lib/email";
@@ -76,15 +77,28 @@ export async function POST(req: Request) {
       resumeFilename: file.name,
     });
 
-    try {
-      const resumeDir = path.join(process.cwd(), "data", "resumes");
-      if (!fs.existsSync(resumeDir)) {
-        fs.mkdirSync(resumeDir, { recursive: true });
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const storageKey = `${created.id}-${safeName}`;
+
+    if (process.env.BLOB_READ_WRITE_TOKEN) {
+      try {
+        await put(`resumes/${storageKey}`, buffer, {
+          access: "private",
+          contentType: file.type || "application/octet-stream",
+        });
+      } catch (blobErr) {
+        console.error("Could not persist resume file to Vercel Blob:", blobErr);
       }
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      fs.writeFileSync(path.join(resumeDir, `${created.id}-${safeName}`), buffer);
-    } catch (fsErr) {
-      console.warn("Could not persist resume file locally:", fsErr);
+    } else {
+      try {
+        const resumeDir = path.join(process.cwd(), "data", "resumes");
+        if (!fs.existsSync(resumeDir)) {
+          fs.mkdirSync(resumeDir, { recursive: true });
+        }
+        fs.writeFileSync(path.join(resumeDir, storageKey), buffer);
+      } catch (fsErr) {
+        console.warn("Could not persist resume file locally:", fsErr);
+      }
     }
 
     await sendHospitalEmail({

@@ -21,7 +21,7 @@ export async function sendHospitalEmail({
   html,
   replyTo,
   attachments,
-}: SendHospitalEmailOptions): Promise<{ delivered: boolean }> {
+}: SendHospitalEmailOptions): Promise<{ delivered: boolean; error?: string }> {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.HOSPITAL_CONTACT_EMAIL || "srthospital@gmail.com";
   const from =
@@ -38,7 +38,7 @@ export async function sendHospitalEmail({
   }
 
   const resend = new Resend(apiKey);
-  await resend.emails.send({
+  const { error } = await resend.emails.send({
     from,
     to,
     subject,
@@ -46,6 +46,16 @@ export async function sendHospitalEmail({
     replyTo,
     attachments,
   });
+
+  if (error) {
+    console.error("[Hospital Email Error]", {
+      to,
+      subject,
+      message: error.message,
+      name: error.name,
+    });
+    return { delivered: false, error: error.message };
+  }
 
   return { delivered: true };
 }

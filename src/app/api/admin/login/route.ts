@@ -3,17 +3,33 @@ import {
   ADMIN_COOKIE_NAME,
   createAdminSessionValue,
   getAdminPassword,
+  verifyAdminPassword,
 } from "@/lib/adminAuth";
 
 export async function POST(req: Request) {
   try {
+    if (!getAdminPassword()) {
+      return NextResponse.json(
+        { error: "Admin login is disabled until ADMIN_PASSWORD is configured." },
+        { status: 503 }
+      );
+    }
+
     const body = (await req.json()) as { password?: string };
     const password = String(body.password || "");
 
-    if (password !== getAdminPassword()) {
+    if (!verifyAdminPassword(password)) {
       return NextResponse.json(
         { error: "Incorrect admin password." },
         { status: 401 }
+      );
+    }
+
+    const sessionValue = createAdminSessionValue();
+    if (!sessionValue) {
+      return NextResponse.json(
+        { error: "Admin session could not be initialized." },
+        { status: 503 }
       );
     }
 
@@ -22,7 +38,7 @@ export async function POST(req: Request) {
       req.url.startsWith("https://");
 
     const res = NextResponse.json({ success: true });
-    res.cookies.set(ADMIN_COOKIE_NAME, createAdminSessionValue(), {
+    res.cookies.set(ADMIN_COOKIE_NAME, sessionValue, {
       httpOnly: true,
       sameSite: "lax",
       secure: isHttps,

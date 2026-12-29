@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@types/pg": "^8.23.1",
+    "@vercel/blob": "^3.0.1",
     "lucide-react": "^0.511.0",
     "next": "^15.3.3",
     "pg": "^8.23.1",

@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { get } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/adminAuth";
 import { getAllSubmissions } from "@/lib/submissions";
@@ -24,11 +25,31 @@ export async function GET(req: Request) {
   }
 
   const safeName = career.resumeFilename.replace(/[^a-zA-Z0-9._-]/g, "_");
-  const filePath = path.join(RESUME_DIR, `${career.id}-${safeName}`);
+  const storageKey = `${career.id}-${safeName}`;
+
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    try {
+      const blobFile = await get(`resumes/${storageKey}`, { access: "private" });
+      if (blobFile?.statusCode === 200 && blobFile.stream) {
+        return new NextResponse(blobFile.stream, {
+          status: 200,
+          headers: {
+            "Content-Type":
+              blobFile.blob.contentType || "application/octet-stream",
+            "Content-Disposition": `attachment; filename="${safeName}"`,
+          },
+        });
+      }
+    } catch (blobErr) {
+      console.error("Failed to fetch resume from Vercel Blob:", blobErr);
+    }
+  }
+
+  const filePath = path.join(RESUME_DIR, storageKey);
 
   if (!fs.existsSync(filePath)) {
     return NextResponse.json(
-      { error: "Resume file not found on disk (may have been emailed only)." },
+      { error: "Resume file not found in storage (check HR email attachment)." },
       { status: 404 }
     );
   }
