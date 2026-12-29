@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 
 interface AnimatedFeatureCardProps
   extends Omit<HTMLMotionProps<"div">, "title"> {
-  /** The numerical index to display, e.g., "001" */
-  index: string;
+  /** Optional numerical index */
+  index?: string;
   /** The tag or category label */
   tag: string;
   /** The main title or description */
@@ -40,7 +40,7 @@ const colorVariants = {
 const AnimatedFeatureCard = React.forwardRef<
   HTMLDivElement,
   AnimatedFeatureCardProps
->(({ className, index, tag, title, imageSrc, color, ...props }, ref) => {
+>(({ className, tag, title, imageSrc, color, ...props }, ref) => {
   const cardStyle = colorVariants[color] as React.CSSProperties;
 
   return (
@@ -73,9 +73,17 @@ const AnimatedFeatureCard = React.forwardRef<
         }}
       />
 
-      {/* Index Number */}
-      <div className="absolute top-5 left-5 z-10 font-mono text-base font-bold text-muted-foreground">
-        {index}
+      {/* Feature Title Pill at Top */}
+      <div className="absolute top-4 left-5 right-5 z-10 flex items-center">
+        <span
+          className="inline-block rounded-full px-3.5 py-1 text-xs font-bold tracking-wide"
+          style={{
+            backgroundColor: "var(--feature-color-dark)",
+            color: "var(--feature-color)",
+          }}
+        >
+          {tag}
+        </span>
       </div>
 
       {/* Main Image */}
@@ -100,15 +108,6 @@ const AnimatedFeatureCard = React.forwardRef<
 
       {/* Content */}
       <div className="relative z-20 rounded-xl border border-border bg-background/90 p-4 backdrop-blur-sm">
-        <span
-          className="mb-2 inline-block rounded-full px-3 py-1 text-[11px] font-bold tracking-wide"
-          style={{
-            backgroundColor: "var(--feature-color-dark)",
-            color: "var(--feature-color)",
-          }}
-        >
-          {tag}
-        </span>
         <p className="text-sm font-semibold text-card-foreground leading-snug">
           {title}
         </p>
