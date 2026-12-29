@@ -142,6 +142,13 @@ async function ensurePgSchema(pool: Pool): Promise<void> {
           position TEXT NOT NULL,
           resume_filename TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS career_resumes (
+          career_id TEXT PRIMARY KEY REFERENCES careers(id) ON DELETE CASCADE,
+          filename TEXT NOT NULL,
+          mime_type TEXT NOT NULL DEFAULT 'application/octet-stream',
+          data BYTEA NOT NULL,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
       `);
     })();
   }
@@ -409,6 +416,63 @@ export async function addCareerApplication(
     ]
   );
   return record;
+}
+
+export async function saveCareerResume(
+  careerId: string,
+  filename: string,
+  mimeType: string,
+  data: Buffer
+): Promise<void> {
+  const pool = getPool();
+  if (pool) {
+    await ensurePgSchema(pool);
+    await pool.query(
+      `INSERT INTO career_resumes (career_id, filename, mime_type, data)
+       VALUES ($1, $2, $3, $4)
+       ON CONFLICT (career_id) DO UPDATE
+       SET filename = EXCLUDED.filename,
+           mime_type = EXCLUDED.mime_type,
+           data = EXCLUDED.data`,
+      [careerId, filename, mimeType || "application/octet-stream", data]
+    );
+    return;
+  }
+
+  const baseDir = getWritableDataDir();
+  if (!baseDir) return;
+  const resumeDir = path.join(baseDir, "resumes");
+  if (!fs.existsSync(resumeDir)) {
+    fs.mkdirSync(resumeDir, { recursive: true });
+  }
+  const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, "_");
+  fs.writeFileSync(path.join(resumeDir, `${careerId}-${safeName}`), data);
+}
+
+export async function getCareerResume(
+  careerId: string
+): Promise<{ filename: string; mimeType: string; data: Buffer } | null> {
+  const pool = getPool();
+  if (pool) {
+    await ensurePgSchema(pool);
+    const res = await pool.query<{
+      filename: string;
+      mime_type: string;
+      data: Buffer;
+    }>(
+      `SELECT filename, mime_type, data FROM career_resumes WHERE career_id = $1 LIMIT 1`,
+      [careerId]
+    );
+    const row = res.rows[0];
+    if (row) {
+      return {
+        filename: row.filename,
+        mimeType: row.mime_type || "application/octet-stream",
+        data: Buffer.isBuffer(row.data) ? row.data : Buffer.from(row.data),
+      };
+    }
+  }
+  return null;
 }
 
 export async function updateSubmissionStatus(

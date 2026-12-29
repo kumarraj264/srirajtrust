@@ -3,7 +3,7 @@ import path from "path";
 import { get } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/adminAuth";
-import { getAllSubmissions } from "@/lib/submissions";
+import { getAllSubmissions, getCareerResume } from "@/lib/submissions";
 
 const RESUME_DIR = path.join(process.cwd(), "data", "resumes");
 
@@ -27,6 +27,17 @@ export async function GET(req: Request) {
   const safeName = career.resumeFilename.replace(/[^a-zA-Z0-9._-]/g, "_");
   const storageKey = `${career.id}-${safeName}`;
 
+  const dbResume = await getCareerResume(career.id);
+  if (dbResume) {
+    return new NextResponse(new Uint8Array(dbResume.data), {
+      status: 200,
+      headers: {
+        "Content-Type": dbResume.mimeType,
+        "Content-Disposition": `attachment; filename="${safeName}"`,
+      },
+    });
+  }
+
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     try {
       const blobFile = await get(`resumes/${storageKey}`, { access: "private" });
@@ -49,7 +60,10 @@ export async function GET(req: Request) {
 
   if (!fs.existsSync(filePath)) {
     return NextResponse.json(
-      { error: "Resume file not found in storage (check HR email attachment)." },
+      {
+        error:
+          "Resume file not found in storage (if submitted before this update, please check the HR email attachment).",
+      },
       { status: 404 }
     );
   }

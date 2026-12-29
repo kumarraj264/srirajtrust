@@ -1,10 +1,8 @@
-import fs from "fs";
-import path from "path";
 import { put } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { escapeHtml, sendHospitalEmail } from "@/lib/email";
-import { addCareerApplication } from "@/lib/submissions";
+import { addCareerApplication, saveCareerResume } from "@/lib/submissions";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ALLOWED_EXTENSIONS = [".pdf", ".doc", ".docx"];
@@ -79,29 +77,22 @@ export async function POST(req: Request) {
 
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
     const storageKey = `${created.id}-${safeName}`;
+    const mimeType = file.type || "application/octet-stream";
+
+    await saveCareerResume(created.id, file.name, mimeType, buffer);
 
     if (process.env.BLOB_READ_WRITE_TOKEN) {
       try {
         await put(`resumes/${storageKey}`, buffer, {
           access: "private",
-          contentType: file.type || "application/octet-stream",
+          contentType: mimeType,
         });
       } catch (blobErr) {
         console.error("Could not persist resume file to Vercel Blob:", blobErr);
       }
-    } else {
-      try {
-        const resumeDir = path.join(process.cwd(), "data", "resumes");
-        if (!fs.existsSync(resumeDir)) {
-          fs.mkdirSync(resumeDir, { recursive: true });
-        }
-        fs.writeFileSync(path.join(resumeDir, storageKey), buffer);
-      } catch (fsErr) {
-        console.warn("Could not persist resume file locally:", fsErr);
-      }
     }
 
-    await sendHospitalEmail({
+    const emailResult = await sendHospitalEmail({
       subject: `[Career Application] ${parsed.data.position} — ${parsed.data.name}`,
       replyTo: parsed.data.email,
       html: `
@@ -116,8 +107,13 @@ export async function POST(req: Request) {
       attachments: [{ filename: file.name, content: buffer }],
     });
 
+    if (!emailResult.delivered) {
+      console.error("[Career Email Failed]", emailResult.error);
+    }
+
     return NextResponse.json({
       success: true,
+      emailDelivered: emailResult.delivered,
       message:
         "Your application and resume have been submitted successfully. Our HR department will review them shortly.",
     });
