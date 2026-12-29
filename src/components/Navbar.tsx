@@ -3,10 +3,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, MessageCircle, ChevronDown, Languages } from "lucide-react";
+import { Menu, X, ChevronDown, Languages } from "lucide-react";
 import { HospitalLogo } from "./HospitalLogo";
 import { useLanguage } from "./LanguageContext";
-import { HOSPITAL_INFO } from "@/data/hospital";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -22,12 +21,6 @@ export function Navbar() {
     setMobileOpen(false);
     setOpenDropdown(null);
   };
-
-  const whatsappHref = `https://wa.me/${
-    HOSPITAL_INFO.whatsappNumber
-  }?text=${encodeURIComponent(
-    "Hello Sri Raj Trust Hospital, I would like to inquire about an appointment."
-  )}`;
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-[0_0_8px_rgba(0,0,0,0.12)]">
@@ -137,6 +130,17 @@ export function Navbar() {
             >
               {isHi ? "गैलरी" : "Gallery"}
             </Link>
+
+            <Link
+              href="/career"
+              className={`whitespace-nowrap text-sm font-semibold py-2 border-b-2 transition-colors ${
+                isActive("/career")
+                  ? "text-[#005450] border-[#005450]"
+                  : "text-[#004D49] border-transparent hover:text-[#005450]"
+              }`}
+            >
+              {isHi ? "करियर" : "Careers"}
+            </Link>
           </nav>
 
           {/* Right Action Pills + Mobile Menu Toggle */}
@@ -150,16 +154,6 @@ export function Navbar() {
               <Languages className="w-3.5 h-3.5 text-[#005450]" />
               <span>{isHi ? "EN" : "हिं"}</span>
             </button>
-
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-2 rounded-full border border-[#005450]/25 bg-[#EFF4F2] hover:bg-[#E2ECE8] text-[#004D49] text-xs sm:text-sm font-semibold transition-colors"
-            >
-              <MessageCircle className="w-4 h-4 text-[#005450] shrink-0" />
-              <span>WhatsApp</span>
-            </a>
 
             <Link
               href="/book-appointment"
@@ -217,21 +211,11 @@ export function Navbar() {
               </Link>
             ))}
 
-            <div className="pt-3 grid grid-cols-2 gap-2.5">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={closeAll}
-                className="inline-flex items-center justify-center gap-1.5 border border-[#005450]/25 bg-[#EFF4F2] text-[#004D49] font-semibold px-3 py-2.5 rounded-full text-sm"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp</span>
-              </a>
+            <div className="pt-3">
               <Link
                 href="/book-appointment"
                 onClick={closeAll}
-                className="inline-flex items-center justify-center bg-[#005450] text-white font-semibold px-3 py-2.5 rounded-full text-sm"
+                className="w-full inline-flex items-center justify-center bg-[#005450] text-white font-semibold px-3 py-2.5 rounded-full text-sm"
               >
                 Book Appointment
               </Link>
