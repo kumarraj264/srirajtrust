@@ -14,7 +14,7 @@ export function PageHeader({
   breadcrumbLabel,
 }: PageHeaderProps) {
   return (
-    <section className="bg-[#F8F7F4] border-b border-[#E5E3DC] text-[#004D49] py-12 sm:py-16">
+    <section className="bg-[#F8F7F4] border-b border-[#E5E3DC] text-[#004D49] py-7 sm:py-9">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav
           aria-label="Breadcrumb"
