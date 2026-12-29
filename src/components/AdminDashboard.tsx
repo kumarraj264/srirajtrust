@@ -54,6 +54,55 @@ export function AdminDashboard({
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [refreshing, setRefreshing] = useState(false);
+  const [testingEmail, setTestingEmail] = useState(false);
+  const [emailTestResult, setEmailTestResult] = useState<{
+    delivered: boolean;
+    message: string;
+  } | null>(null);
+
+  const handleTestEmail = async () => {
+    setTestingEmail(true);
+    setEmailTestResult(null);
+    try {
+      const res = await fetch("/api/admin/test-email", { method: "POST" });
+      if (res.status === 401) {
+        setAuthenticated(false);
+        return;
+      }
+      const json = (await res.json()) as {
+        delivered?: boolean;
+        error?: string;
+        config?: {
+          provider?: string;
+          recipient?: string;
+          smtpHost?: string;
+          smtpPort?: number;
+          hasSmtpUser?: boolean;
+          hasSmtpPass?: boolean;
+        };
+      };
+      if (json.delivered) {
+        setEmailTestResult({
+          delivered: true,
+          message: `Test email sent to ${json.config?.recipient || "hospital email"} via ${json.config?.provider?.toUpperCase() || "SMTP"}.`,
+        });
+      } else {
+        setEmailTestResult({
+          delivered: false,
+          message:
+            json.error ||
+            `Email failed (provider: ${json.config?.provider || "none"}, SMTP_USER set: ${json.config?.hasSmtpUser ? "yes" : "no"}, SMTP_PASS set: ${json.config?.hasSmtpPass ? "yes" : "no"}).`,
+        });
+      }
+    } catch {
+      setEmailTestResult({
+        delivered: false,
+        message: "Network error while testing email delivery.",
+      });
+    } finally {
+      setTestingEmail(false);
+    }
+  };
 
   const fetchSubmissions = async () => {
     setRefreshing(true);
@@ -359,6 +408,15 @@ export function AdminDashboard({
           </button>
           <button
             type="button"
+            onClick={handleTestEmail}
+            disabled={testingEmail}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E5E3DC] hover:border-[#005450] text-xs sm:text-sm font-semibold text-[#004D49] disabled:opacity-60"
+          >
+            <Mail className="w-4 h-4" />
+            <span>{testingEmail ? "Sending..." : "Test Email"}</span>
+          </button>
+          <button
+            type="button"
             onClick={fetchSubmissions}
             disabled={refreshing}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E5E3DC] hover:border-[#005450] text-xs sm:text-sm font-semibold text-[#004D49]"
@@ -378,6 +436,24 @@ export function AdminDashboard({
           </button>
         </div>
       </div>
+
+      {emailTestResult && (
+        <div
+          role="status"
+          className={`rounded-2xl border p-4 text-xs sm:text-sm ${
+            emailTestResult.delivered
+              ? "border-emerald-300 bg-emerald-50 text-emerald-950"
+              : "border-red-300 bg-red-50 text-red-950"
+          }`}
+        >
+          <strong>
+            {emailTestResult.delivered
+              ? "Email Delivery Working:"
+              : "Email Delivery Failed:"}
+          </strong>{" "}
+          {emailTestResult.message}
+        </div>
+      )}
 
       {/* KPI Summary Cards */}
       {storageMode === "local-json" && (
