@@ -140,37 +140,25 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
           </div>
         </div>
 
-        {/* Phase 2: Scroll-Revealed Integrated Campus Story Panels */}
+        {/* Phase 2: Scroll-Revealed Integrated Campus Story Cards hovering over the Hero Photo */}
         <div
-          className="absolute inset-0 z-20 overflow-hidden bg-[#002D2A] flex flex-col justify-center py-4 lg:py-0"
+          className="absolute inset-0 z-20 overflow-hidden bg-[#002D2A]/45 backdrop-blur-[2px] flex flex-col justify-center py-4 lg:py-0"
           style={{
             opacity: storyReveal,
-            transform: `translateY(${((1 - storyReveal) * 28).toFixed(1)}px)`,
+            transform: `translateY(${((1 - storyReveal) * 32).toFixed(1)}px)`,
             pointerEvents: storyReveal < 0.25 ? "none" : "auto",
           }}
         >
-          <Image
-            src="/images/hospital-building-bg.jpg"
-            alt="Sri Raj Trust Hospital Building"
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[#002D2A]/65 backdrop-blur-[2px]"
-          />
-
           <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-3 sm:space-y-6">
             <div className="text-center max-w-2xl mx-auto">
-              <h2 className="text-xl sm:text-4xl font-medium text-white drop-shadow-sm">
+              <h2 className="text-xl sm:text-4xl font-medium text-white drop-shadow-md">
                 One integrated campus for care &amp; training
               </h2>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 items-stretch">
               {/* Left Story Panel */}
-              <div className="lg:col-span-6 bg-white rounded-xl border border-[#E5E3DC] p-4 sm:p-7 flex flex-col justify-between shadow-xs">
+              <div className="lg:col-span-6 bg-white/95 backdrop-blur-md rounded-xl border border-[#E5E3DC] p-4 sm:p-7 flex flex-col justify-between shadow-xl">
                 <div>
                   <div className="flex flex-wrap gap-2 border-b border-[#E5E3DC] pb-3 sm:pb-4">
                     <button
