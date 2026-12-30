@@ -100,7 +100,7 @@ export default function AboutUsPage() {
               ].map((stat) => (
                 <div
                   key={stat.value}
-                  className="bg-white border border-[#E5E3DC] rounded-xl p-4 sm:p-5"
+                  className="bg-white border border-[#E5E3DC] rounded-xl p-4 sm:p-5 text-center"
                 >
                   <p className="text-2xl font-bold text-[#004D49]">
                     {stat.value}
@@ -131,7 +131,7 @@ export default function AboutUsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Link
               href="/specialties"
-              className="bg-[#005450]/65 hover:bg-[#005450] border border-teal-700/50 rounded-xl p-6 space-y-3 transition-colors"
+              className="bg-[#005450]/65 hover:bg-[#005450] border border-teal-700/50 rounded-xl p-6 space-y-3 text-center flex flex-col items-center transition-colors"
             >
               <Building2 className="w-6 h-6 text-teal-300" />
               <h3 className="text-lg font-bold">Sri Raj Trust Hospital</h3>
@@ -143,7 +143,7 @@ export default function AboutUsPage() {
 
             <Link
               href="/nursing-paramedical"
-              className="bg-[#005450]/65 hover:bg-[#005450] border border-teal-700/50 rounded-xl p-6 space-y-3 transition-colors"
+              className="bg-[#005450]/65 hover:bg-[#005450] border border-teal-700/50 rounded-xl p-6 space-y-3 text-center flex flex-col items-center transition-colors"
             >
               <GraduationCap className="w-6 h-6 text-teal-300" />
               <h3 className="text-lg font-bold">Nursing Training Institute</h3>
@@ -155,7 +155,7 @@ export default function AboutUsPage() {
 
             <Link
               href="/nursing-paramedical"
-              className="bg-[#005450]/65 hover:bg-[#005450] border border-teal-700/50 rounded-xl p-6 space-y-3 transition-colors"
+              className="bg-[#005450]/65 hover:bg-[#005450] border border-teal-700/50 rounded-xl p-6 space-y-3 text-center flex flex-col items-center transition-colors"
             >
               <Microscope className="w-6 h-6 text-teal-300" />
               <h3 className="text-lg font-bold">Paramedical Institute</h3>

@@ -109,8 +109,8 @@ export function SpecialtiesDirectory() {
                     />
                   </Link>
 
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2">
+                  <div className="space-y-1.5 text-center">
+                    <div className="flex items-center justify-center gap-2">
                       <span className="inline-block px-2 py-0.5 rounded-md bg-[#EFF4F2] text-[#005450] text-[11px] font-semibold">
                         {spec.category}
                       </span>
@@ -124,7 +124,7 @@ export function SpecialtiesDirectory() {
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-[#E5E3DC]/70 flex items-center justify-between gap-3">
+                <div className="pt-2 border-t border-[#E5E3DC]/70 flex flex-wrap items-center justify-center gap-3 text-center">
                   <Link
                     href={`/book-appointment?specialty=${encodeURIComponent(
                       spec.name
@@ -177,7 +177,7 @@ export function SpecialtiesDirectory() {
                   />
                 </Link>
 
-                <div className="space-y-1">
+                <div className="space-y-1 text-center">
                   <h3 className="text-sm sm:text-base font-bold text-[#004D49] leading-snug">
                     {spec.name}
                   </h3>
@@ -191,7 +191,7 @@ export function SpecialtiesDirectory() {
                 href={`/book-appointment?specialty=${encodeURIComponent(
                   spec.name
                 )}`}
-                className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#005450] hover:text-[#003D3A] transition-colors pt-1"
+                className="inline-flex items-center justify-center gap-1 text-xs sm:text-sm font-semibold text-[#005450] hover:text-[#003D3A] transition-colors pt-1"
               >
                 <span>Book OPD</span>
                 <ArrowRight className="w-3.5 h-3.5" />

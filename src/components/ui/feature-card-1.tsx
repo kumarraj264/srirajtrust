@@ -69,8 +69,8 @@ const AnimatedFeatureCard = React.forwardRef<
       </div>
 
       {/* Content Below Image */}
-      <div className="flex flex-1 flex-col gap-2.5 p-5">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-1 flex-col items-center text-center gap-2.5 p-5">
+        <div className="flex items-center justify-center gap-2">
           {index && (
             <span className="text-xs font-bold tabular-nums text-[#005450]/70">
               {index}

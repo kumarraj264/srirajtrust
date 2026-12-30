@@ -9,10 +9,10 @@ export function DoctorsDirectory() {
       {DOCTORS.map((doc) => (
         <article
           key={doc.id}
-          className="bg-white rounded-xl border border-[#E5E3DC] p-5 sm:p-6 shadow-xs hover:border-[#005450]/40 hover:shadow-md transition-all flex flex-col justify-between"
+          className="bg-white rounded-xl border border-[#E5E3DC] p-5 sm:p-6 shadow-xs hover:border-[#005450]/40 hover:shadow-md transition-all flex flex-col justify-between text-center"
         >
           <div className="space-y-4">
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-col items-center gap-2.5">
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#005450] to-[#004D49] text-white flex items-center justify-center font-bold text-base shrink-0">
                 {doc.name
                   .replace("Dr. ", "")
@@ -21,7 +21,7 @@ export function DoctorsDirectory() {
                   .map((p) => p[0])
                   .join("")}
               </div>
-              <div className="flex flex-col items-end gap-1.5">
+              <div className="flex flex-wrap items-center justify-center gap-1.5">
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-[#EFF4F2] text-[#005450]">
                   {doc.department}
                 </span>
@@ -42,21 +42,21 @@ export function DoctorsDirectory() {
             </div>
 
             <div className="space-y-2 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600">
-              <p className="flex items-center gap-2">
+              <p className="flex items-center justify-center gap-2">
                 <GraduationCap className="w-4 h-4 text-[#005450] shrink-0" />
                 <span>
                   {doc.qualification}
                   {doc.experience ? ` (${doc.experience})` : ""}
                 </span>
               </p>
-              <p className="flex items-start gap-2">
-                <Clock className="w-4 h-4 text-[#005450] shrink-0 mt-0.5" />
+              <p className="flex items-center justify-center gap-2">
+                <Clock className="w-4 h-4 text-[#005450] shrink-0" />
                 <span>{doc.opdTimings || "OPD & On-Call Consultation"}</span>
               </p>
             </div>
           </div>
 
-          <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+          <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-center gap-3">
             <Link
               href={`/book-appointment?specialty=${encodeURIComponent(
                 doc.department

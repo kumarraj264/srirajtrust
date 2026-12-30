@@ -366,7 +366,7 @@ export function NursingParamedicalView() {
             return (
               <div
                 key={item.title}
-                className="bg-white rounded-xl border border-[#E5E3DC] p-6 shadow-xs space-y-3"
+                className="bg-white rounded-xl border border-[#E5E3DC] p-6 shadow-xs space-y-3 text-center flex flex-col items-center"
               >
                 <div className="w-11 h-11 rounded-lg bg-[#EFF4F2] text-[#005450] flex items-center justify-center">
                   <Icon className="w-5 h-5" />
@@ -436,7 +436,7 @@ export function NursingParamedicalView() {
           {programs.map((prog) => (
             <div
               key={prog.title}
-              className="bg-white rounded-xl border border-[#E5E3DC] p-5 shadow-xs flex flex-col justify-between"
+              className="bg-white rounded-xl border border-[#E5E3DC] p-5 shadow-xs flex flex-col justify-between text-center"
             >
               <div className="space-y-2">
                 <p className="text-xs font-bold text-[#005450]">{prog.badge}</p>
@@ -447,7 +447,7 @@ export function NursingParamedicalView() {
                   {prog.desc}
                 </p>
               </div>
-              <div className="mt-5 pt-3 border-t border-slate-100 flex justify-end">
+              <div className="mt-5 pt-3 border-t border-slate-100 flex justify-center">
                 <a
                   href="#admission-inquiry"
                   onClick={() => setCourse(prog.optionValue)}
@@ -476,9 +476,9 @@ export function NursingParamedicalView() {
           {STUDENT_TESTIMONIALS.map((t) => (
             <article
               key={t.name}
-              className="bg-white rounded-xl border border-[#E5E3DC] p-6 sm:p-8 flex items-start gap-4 shadow-xs"
+              className="bg-white rounded-xl border border-[#E5E3DC] p-6 sm:p-8 flex flex-col items-center text-center gap-3 shadow-xs"
             >
-              <Quote className="w-7 h-7 text-[#005450]/30 shrink-0 mt-1" />
+              <Quote className="w-7 h-7 text-[#005450]/30 shrink-0" />
               <div className="space-y-3">
                 <p className="text-sm text-[#004D49]/85 leading-relaxed">
                   &ldquo;{t.quote}&rdquo;

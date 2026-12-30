@@ -51,7 +51,7 @@ export default function HomePage() {
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 text-center">
                   <h3 className="text-2xl font-medium text-[#004D49] group-hover:text-[#005450]">
                     {card.title}
                   </h3>
@@ -113,7 +113,7 @@ export default function HomePage() {
               ].map((stat) => (
                 <div
                   key={stat.value}
-                  className="bg-white/10 border border-white/15 rounded-xl p-5"
+                  className="bg-white/10 border border-white/15 rounded-xl p-5 text-center"
                 >
                   <p className="text-3xl font-semibold text-white">
                     {stat.value}
@@ -162,7 +162,7 @@ export default function HomePage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                <div className="p-5 rounded-xl bg-[#F8F7F4] border border-[#E5E3DC]">
+                <div className="p-5 rounded-xl bg-[#F8F7F4] border border-[#E5E3DC] text-center">
                   <h3 className="font-semibold text-base text-[#004D49]">
                     Charitable &amp; Ethical Care
                   </h3>
@@ -171,7 +171,7 @@ export default function HomePage() {
                     round-the-clock trauma response.
                   </p>
                 </div>
-                <div className="p-5 rounded-xl bg-[#F8F7F4] border border-[#E5E3DC]">
+                <div className="p-5 rounded-xl bg-[#F8F7F4] border border-[#E5E3DC] text-center">
                   <h3 className="font-semibold text-base text-[#004D49]">
                     Clinical Teaching Campus
                   </h3>
@@ -253,7 +253,7 @@ export default function HomePage() {
                     } transition-transform duration-300`}
                   />
                 </div>
-                <div className="p-4">
+                <div className="p-4 text-center">
                   <h3 className="font-semibold text-base text-[#004D49]">
                     {card.title}
                   </h3>
