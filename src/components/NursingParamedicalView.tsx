@@ -433,7 +433,7 @@ export function NursingParamedicalView() {
                   <h3 className="text-lg sm:text-xl font-bold text-[#004D49] leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
