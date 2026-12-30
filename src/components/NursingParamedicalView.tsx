@@ -147,7 +147,7 @@ const SPECIAL_FEATURES = [
     tag: "PRIME LOCATION",
     title:
       "Hospital & Institute established in the heart of Mithapur, Patna with easy rail & road access.",
-    imageSrc: "/images/uploads/SAI_4648-1.webp",
+    imageSrc: "/images/hospital-building-bg.jpg",
     color: "blue" as const,
   },
   {
