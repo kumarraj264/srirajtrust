@@ -13,6 +13,7 @@ import {
   CreditCard,
 } from "lucide-react";
 import { AnimatedFeatureCard } from "@/components/ui/feature-card-1";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 const ALL_COURSE_OPTIONS = [
   "GNM (General Nursing & Midwifery)",
@@ -285,7 +286,8 @@ export function NursingParamedicalView() {
   return (
     <div className="space-y-14">
       {/* Motto + Special Features */}
-      <section className="space-y-6">
+      <ScrollReveal>
+        <section className="space-y-6">
         <div className="bg-gradient-to-r from-[#005450] to-[#1F4E46] rounded-xl p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#FFC776]">
@@ -347,10 +349,12 @@ export function NursingParamedicalView() {
             </div>
           </div>
         </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* Student Facilities: Hostels, Own Hospital, BSCC */}
-      <section className="space-y-6">
+      <ScrollReveal>
+        <section className="space-y-6">
         <div>
           <p className="text-xs font-bold uppercase tracking-widest text-[#005450]">
             Campus &amp; Student Support
@@ -381,10 +385,12 @@ export function NursingParamedicalView() {
             );
           })}
         </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* Courses */}
-      <section id="courses-offered" className="space-y-6 scroll-mt-24">
+      <ScrollReveal>
+        <section id="courses-offered" className="space-y-6 scroll-mt-24">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#004D49]">
@@ -459,10 +465,12 @@ export function NursingParamedicalView() {
             </div>
           ))}
         </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* Student Testimonials */}
-      <section className="space-y-6">
+      <ScrollReveal>
+        <section className="space-y-6">
         <div className="text-center max-w-2xl mx-auto">
           <p className="text-[11px] font-bold uppercase tracking-widest text-[#005450]">
             Our Students Testimonial
@@ -490,7 +498,8 @@ export function NursingParamedicalView() {
             </article>
           ))}
         </div>
-      </section>
+        </section>
+      </ScrollReveal>
 
       {/* Admission Inquiry Form */}
       <section

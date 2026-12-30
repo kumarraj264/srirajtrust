@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { NursingParamedicalView } from "@/components/NursingParamedicalView";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export const metadata: Metadata = {
   title: "Nursing & Paramedical Institutes",
@@ -13,7 +14,7 @@ export default function NursingParamedicalPage() {
   return (
     <>
       <section className="bg-white py-12 sm:py-16 border-b border-[#E5E3DC]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
             <span className="inline-flex items-center px-3 py-1 rounded-md bg-[#EFF4F2] border border-[#DCE6E1] text-[#005450] text-xs font-semibold">
               Est. 2013 &bull; Admission Open (Call +91 91624 13233)
@@ -57,7 +58,7 @@ export default function NursingParamedicalPage() {
               />
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       <section className="py-14 sm:py-18 bg-[#F8F7F4]">

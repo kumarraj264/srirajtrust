@@ -4,6 +4,7 @@ import Image from "next/image";
 import { HOSPITAL_INFO } from "@/data/hospital";
 import { CareHubTabs } from "@/components/CareHubTabs";
 import { FlooLandingScroll } from "@/components/ui/floo-landing-scroll";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export default function HomePage() {
   return (
@@ -13,7 +14,7 @@ export default function HomePage() {
 
       {/* 2. 3-Column Feature Cards (One Medical Overlapping Strip) */}
       <section className="bg-white py-14 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
@@ -62,12 +63,12 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 3. Interactive Care Hub ("The care you need, all in one place") */}
       <section className="py-16 sm:py-20 bg-[#F8F7F4] border-y border-[#E5E3DC]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="text-3xl sm:text-4xl font-medium text-[#004D49]">
               The care you need, all in one place
@@ -79,12 +80,12 @@ export default function HomePage() {
           </div>
 
           <CareHubTabs />
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 4. Dark Forest Jade Callout Band (One Medical Membership Pattern) */}
       <section className="bg-gradient-to-br from-[#1F4E46] to-[#005450] text-white py-16 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 space-y-5">
               <h2 className="text-3xl sm:text-4xl font-medium leading-tight">
@@ -123,12 +124,12 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 5. About & Director Portrait Section */}
       <section className="py-16 sm:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative w-full max-w-[320px] aspect-[4/5] rounded-xl overflow-hidden shadow-lg border border-[#E5E3DC] bg-[#EFF4F2]">
@@ -192,12 +193,12 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* 6. Soft Sage Campus Strip */}
       <section className="py-16 sm:py-20 bg-[#EFF4F2] border-t border-[#DCE6E1]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <h2 className="text-3xl font-medium text-[#004D49]">
@@ -264,7 +265,7 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </>
   );

@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SPECIALTIES, type Specialty } from "@/data/specialties";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 function SpecialtyCardImage({
   src,
@@ -75,7 +76,7 @@ export function SpecialtiesDirectory() {
   return (
     <div className="space-y-10 sm:space-y-12">
       {/* Flagship 2-column row */}
-      <div className="space-y-4">
+      <ScrollReveal className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
           <h2 className="text-lg sm:text-xl font-bold text-[#004D49]">
             Flagship Departments
@@ -142,10 +143,10 @@ export function SpecialtiesDirectory() {
             );
           })}
         </div>
-      </div>
+      </ScrollReveal>
 
       {/* Balanced 3x4 grid of remaining 12 departments (2-column on mobile) */}
-      <div className="space-y-4">
+      <ScrollReveal className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
           <h2 className="text-lg sm:text-xl font-bold text-[#004D49]">
             All Clinical Departments
@@ -199,7 +200,7 @@ export function SpecialtiesDirectory() {
             </article>
           ))}
         </div>
-      </div>
+      </ScrollReveal>
     </div>
   );
 }

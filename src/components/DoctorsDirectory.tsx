@@ -2,15 +2,20 @@ import React from "react";
 import Link from "next/link";
 import { Clock, GraduationCap, ArrowRight, Award } from "lucide-react";
 import { DOCTORS } from "@/data/doctors";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export function DoctorsDirectory() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {DOCTORS.map((doc) => (
-        <article
+      {DOCTORS.map((doc, idx) => (
+        <ScrollReveal
           key={doc.id}
-          className="bg-white rounded-xl border border-[#E5E3DC] p-5 sm:p-6 shadow-xs hover:border-[#005450]/40 hover:shadow-md transition-all flex flex-col justify-between text-center"
+          delay={Math.min((idx % 3) * 0.08, 0.24)}
+          className="flex"
         >
+          <article
+            className="w-full bg-white rounded-xl border border-[#E5E3DC] p-5 sm:p-6 shadow-xs hover:border-[#005450]/40 hover:shadow-md transition-all flex flex-col justify-between text-center"
+          >
           <div className="space-y-4">
             <div className="flex flex-col items-center gap-2.5">
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#005450] to-[#004D49] text-white flex items-center justify-center font-bold text-base shrink-0">
@@ -67,7 +72,8 @@ export function DoctorsDirectory() {
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-        </article>
+          </article>
+        </ScrollReveal>
       ))}
     </div>
   );

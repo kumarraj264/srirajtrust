@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Building2, GraduationCap, Microscope } from "lucide-react";
 import { HOSPITAL_INFO } from "@/data/hospital";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -16,7 +17,7 @@ export default function AboutUsPage() {
     <>
       {/* Hero Split */}
       <section className="bg-white py-12 sm:py-16 border-b border-[#E5E3DC]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
             <span className="inline-flex items-center px-3 py-1 rounded-md bg-[#EFF4F2] border border-[#DCE6E1] text-[#005450] text-xs font-semibold">
               Established {HOSPITAL_INFO.establishedYear} &bull; Patna, Bihar
@@ -45,7 +46,7 @@ export default function AboutUsPage() {
               />
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Leadership Message */}
@@ -53,7 +54,7 @@ export default function AboutUsPage() {
         id="vision-mission"
         className="py-16 sm:py-20 bg-[#F8F7F4] scroll-mt-24"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 flex justify-center">
             <figure className="w-full max-w-[280px] sm:max-w-[300px] rounded-xl overflow-hidden shadow-md border border-[#E5E3DC] bg-white">
               <div className="relative w-full aspect-[4/5] bg-[#EFF4F2]">
@@ -110,7 +111,7 @@ export default function AboutUsPage() {
               ))}
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* Three Pillars Dark Navy Section */}
@@ -118,7 +119,7 @@ export default function AboutUsPage() {
         id="why-choose-us"
         className="bg-[#004D49] text-white py-16 sm:py-20 scroll-mt-24"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-widest text-teal-300">
               Our Three Pillars
@@ -166,7 +167,7 @@ export default function AboutUsPage() {
               </p>
             </Link>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </>
   );

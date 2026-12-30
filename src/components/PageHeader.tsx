@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ChevronRight, Home } from "lucide-react";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 interface PageHeaderProps {
   title: string;
@@ -15,7 +16,7 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <section className="bg-[#F8F7F4] border-b border-[#E5E3DC] text-[#004D49] py-7 sm:py-9">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ScrollReveal y={18} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav
           aria-label="Breadcrumb"
           className="flex items-center gap-2 text-xs sm:text-sm text-[#005450]/75 mb-4 font-medium"
@@ -39,7 +40,7 @@ export function PageHeader({
             {description}
           </p>
         )}
-      </div>
+      </ScrollReveal>
     </section>
   );
 }
