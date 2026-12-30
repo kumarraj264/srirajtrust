@@ -3,31 +3,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { HOSPITAL_INFO } from "@/data/hospital";
 import { CareHubTabs } from "@/components/CareHubTabs";
-import { HomeHeroText } from "@/components/HomeHeroText";
+import { FlooLandingScroll } from "@/components/ui/floo-landing-scroll";
 
 export default function HomePage() {
   return (
     <>
-      {/* 1. One Medical Asymmetric Editorial Hero */}
-      <section className="bg-[#F8F7F4] py-14 sm:py-20 lg:py-24 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <HomeHeroText />
-
-            <div className="lg:col-span-6">
-              <div className="relative h-72 sm:h-96 lg:h-[420px] rounded-xl overflow-hidden shadow-md border border-[#E5E3DC] bg-[#EFF4F2]">
-                <Image
-                  src="/images/campus-main.png"
-                  alt="Sri Raj Trust Hospital Main Campus in Mithapur, Patna"
-                  fill
-                  priority
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. Interactive Scroll-Story Hero with Nursing Students Showcase */}
+      <FlooLandingScroll />
 
       {/* 2. 3-Column Feature Cards (One Medical Overlapping Strip) */}
       <section className="bg-white py-14 sm:py-16">
