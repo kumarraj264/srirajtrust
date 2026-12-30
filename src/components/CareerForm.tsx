@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Link from "next/link";
 import {
   Briefcase,
   Upload,
@@ -13,10 +14,24 @@ import {
   HeartHandshake,
   FlaskConical,
   ArrowUpRight,
+  Check,
 } from "lucide-react";
 
 const MAX_RESUME_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
 const ALLOWED_RESUME_EXTENSIONS = [".pdf", ".doc", ".docx"] as const;
+
+const ROLE_SUGGESTIONS = [
+  "Medical Officers & Consultants",
+  "Nursing & Ward Care",
+  "Paramedical & Diagnostics",
+  "Staff Nurse",
+  "Duty Medical Officer",
+  "Lab Technician",
+  "OT Technician",
+  "X-Ray Technician",
+  "Pharmacist",
+  "Hospital Administrator",
+] as const;
 
 const HIRING_DEPARTMENTS = [
   {
@@ -69,6 +84,14 @@ export function CareerForm({
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [message, setMessage] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<{
+    name?: string;
+    email?: string;
+    phone?: string;
+    position?: string;
+    address?: string;
+    resume?: string;
+  }>({});
 
   const position =
     controlledPosition !== undefined ? controlledPosition : internalPosition;
@@ -130,24 +153,66 @@ export function CareerForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === "submitting") return;
+
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedPhone = phone.trim();
+    const trimmedPosition = position.trim();
+    const trimmedAddress = address.trim();
+
+    const nextErrors: {
+      name?: string;
+      email?: string;
+      phone?: string;
+      position?: string;
+      address?: string;
+      resume?: string;
+    } = {};
+
+    if (!trimmedName) {
+      nextErrors.name = "Please enter your full name.";
+    }
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      nextErrors.email = "Please enter a valid email address.";
+    }
+    const phoneDigits = trimmedPhone.replace(/\D/g, "");
+    if (!trimmedPhone || phoneDigits.length < 10 || phoneDigits.length > 15) {
+      nextErrors.phone = "Please enter a valid 10 to 15 digit phone number.";
+    }
+    if (!trimmedPosition) {
+      nextErrors.position = "Please select or enter the post you are applying for.";
+    }
+    if (!trimmedAddress) {
+      nextErrors.address = "Please enter your street address.";
+    }
     if (!resume) {
+      nextErrors.resume = "Please attach your resume (PDF, DOC, or DOCX).";
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
       setStatus("error");
-      setMessage("Please attach your resume (PDF, DOC, or DOCX).");
+      setMessage(
+        Object.values(nextErrors)[0] ||
+          "Please review the highlighted fields before submitting."
+      );
       return;
     }
 
+    setFieldErrors({});
     setStatus("submitting");
     setMessage("");
 
     try {
       const formData = new FormData();
-      formData.append("name", name);
-      formData.append("email", email);
-      formData.append("phone", phone);
-      formData.append("address", address);
-      formData.append("position", position);
+      formData.append("name", trimmedName);
+      formData.append("email", trimmedEmail);
+      formData.append("phone", trimmedPhone);
+      formData.append("address", trimmedAddress);
+      formData.append("position", trimmedPosition);
       formData.append("website", website);
-      formData.append("resume", resume);
+      formData.append("resume", resume as File);
 
       const res = await fetch("/api/career", {
         method: "POST",
@@ -198,6 +263,7 @@ export function CareerForm({
       {status === "success" && (
         <div
           role="status"
+          aria-live="polite"
           className="mt-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3"
         >
           <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
@@ -208,6 +274,7 @@ export function CareerForm({
       {status === "error" && (
         <div
           role="alert"
+          aria-live="assertive"
           className="mt-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 flex items-start gap-3"
         >
           <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
@@ -215,7 +282,7 @@ export function CareerForm({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
         <input
           type="text"
           name="website"
@@ -241,11 +308,20 @@ export function CareerForm({
               type="text"
               required
               autoComplete="name"
+              aria-invalid={Boolean(fieldErrors.name)}
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                setName(e.target.value);
+                if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: undefined }));
+              }}
               placeholder="Your full name"
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#005450]"
+              className={`w-full h-11 px-4 rounded-xl border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#005450] focus:border-[#005450] ${
+                fieldErrors.name ? "border-red-400 bg-red-50/30" : "border-slate-300"
+              }`}
             />
+            {fieldErrors.name && (
+              <p className="mt-1 text-xs text-red-600">{fieldErrors.name}</p>
+            )}
           </div>
 
           <div>
@@ -261,11 +337,20 @@ export function CareerForm({
               type="email"
               required
               autoComplete="email"
+              aria-invalid={Boolean(fieldErrors.email)}
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: undefined }));
+              }}
               placeholder="you@example.com"
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#005450]"
+              className={`w-full h-11 px-4 rounded-xl border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#005450] focus:border-[#005450] ${
+                fieldErrors.email ? "border-red-400 bg-red-50/30" : "border-slate-300"
+              }`}
             />
+            {fieldErrors.email && (
+              <p className="mt-1 text-xs text-red-600">{fieldErrors.email}</p>
+            )}
           </div>
         </div>
 
@@ -284,11 +369,20 @@ export function CareerForm({
               required
               autoComplete="tel"
               pattern="[0-9+\-\s]{10,15}"
+              aria-invalid={Boolean(fieldErrors.phone)}
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              onChange={(e) => {
+                setPhone(e.target.value);
+                if (fieldErrors.phone) setFieldErrors((prev) => ({ ...prev, phone: undefined }));
+              }}
               placeholder="10-digit mobile number"
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#005450]"
+              className={`w-full h-11 px-4 rounded-xl border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#005450] focus:border-[#005450] ${
+                fieldErrors.phone ? "border-red-400 bg-red-50/30" : "border-slate-300"
+              }`}
             />
+            {fieldErrors.phone && (
+              <p className="mt-1 text-xs text-red-600">{fieldErrors.phone}</p>
+            )}
           </div>
 
           <div>
@@ -301,13 +395,29 @@ export function CareerForm({
             <input
               ref={positionInputRef}
               id="career-position"
+              name="position"
               type="text"
+              list="career-role-options"
               required
+              aria-invalid={Boolean(fieldErrors.position)}
               value={position}
-              onChange={(e) => setPosition(e.target.value)}
-              placeholder="e.g., Staff Nurse, Duty Medical Officer, Lab Technician"
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#005450]"
+              onChange={(e) => {
+                setPosition(e.target.value);
+                if (fieldErrors.position) setFieldErrors((prev) => ({ ...prev, position: undefined }));
+              }}
+              placeholder="Select or type role (e.g., Staff Nurse)"
+              className={`w-full h-11 px-4 rounded-xl border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#005450] focus:border-[#005450] ${
+                fieldErrors.position ? "border-red-400 bg-red-50/30" : "border-slate-300"
+              }`}
             />
+            <datalist id="career-role-options">
+              {ROLE_SUGGESTIONS.map((role) => (
+                <option key={role} value={role} />
+              ))}
+            </datalist>
+            {fieldErrors.position && (
+              <p className="mt-1 text-xs text-red-600">{fieldErrors.position}</p>
+            )}
           </div>
         </div>
 
@@ -324,11 +434,20 @@ export function CareerForm({
             type="text"
             required
             autoComplete="street-address"
+            aria-invalid={Boolean(fieldErrors.address)}
             value={address}
-            onChange={(e) => setAddress(e.target.value)}
+            onChange={(e) => {
+              setAddress(e.target.value);
+              if (fieldErrors.address) setFieldErrors((prev) => ({ ...prev, address: undefined }));
+            }}
             placeholder="City, District, State"
-            className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#005450]"
+            className={`w-full h-11 px-4 rounded-xl border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#005450] focus:border-[#005450] ${
+              fieldErrors.address ? "border-red-400 bg-red-50/30" : "border-slate-300"
+            }`}
           />
+          {fieldErrors.address && (
+            <p className="mt-1 text-xs text-red-600">{fieldErrors.address}</p>
+          )}
         </div>
 
         <div>
@@ -397,7 +516,11 @@ export function CareerForm({
                       {resume.name}
                     </p>
                     <p className="text-xs text-slate-600">
-                      {formatFileSize(resume.size)} — Click or drop to replace
+                      {formatFileSize(resume.size)} &middot;{" "}
+                      <span className="font-medium text-emerald-700">
+                        Ready to upload
+                      </span>{" "}
+                      &mdash; Click or drop to replace
                     </p>
                   </div>
                 </div>
@@ -436,25 +559,42 @@ export function CareerForm({
               </div>
             )}
           </div>
+          {fieldErrors.resume && (
+            <p className="mt-1.5 text-xs text-red-600">{fieldErrors.resume}</p>
+          )}
         </div>
 
-        <button
-          type="submit"
-          disabled={status === "submitting"}
-          className="inline-flex items-center justify-center gap-2 bg-[#005450] hover:bg-[#003D3A] disabled:opacity-60 text-white font-bold px-7 py-3.5 rounded-full transition-colors text-sm sm:text-base"
-        >
-          {status === "submitting" ? (
-            <>
-              <Loader2 className="w-5 h-5 animate-spin" />
-              <span>Sending Application...</span>
-            </>
-          ) : (
-            <>
-              <Briefcase className="w-5 h-5" />
-              <span>Send Application</span>
-            </>
-          )}
-        </button>
+        <div className="pt-1 space-y-3">
+          <button
+            type="submit"
+            disabled={status === "submitting"}
+            className="inline-flex items-center justify-center gap-2 bg-[#005450] hover:bg-[#003D3A] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold px-7 py-3.5 rounded-full transition-colors text-sm sm:text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] focus-visible:ring-offset-2"
+          >
+            {status === "submitting" ? (
+              <>
+                <Loader2 className="w-5 h-5 animate-spin" />
+                <span>Submitting Application...</span>
+              </>
+            ) : (
+              <>
+                <Briefcase className="w-5 h-5" />
+                <span>Submit Application</span>
+              </>
+            )}
+          </button>
+
+          <p className="text-xs text-slate-500 leading-relaxed">
+            Your application and resume are used solely for recruitment review
+            by Sri Raj Trust Hospital HR. Read our{" "}
+            <Link
+              href="/privacy-policy"
+              className="font-medium text-[#005450] underline underline-offset-2 hover:text-[#003D3A]"
+            >
+              Privacy Policy
+            </Link>
+            .
+          </p>
+        </div>
       </form>
     </div>
   );
@@ -495,6 +635,19 @@ export function CareerSection() {
             </p>
           </div>
 
+          {HIRING_DEPARTMENTS.some((d) => d.title === selectedPosition) && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="flex items-center gap-2 rounded-lg border border-[#005450]/20 bg-[#EFF4F2] px-3 py-2 text-xs font-medium text-[#004D49]"
+            >
+              <Check className="w-3.5 h-3.5 shrink-0 text-[#005450]" />
+              <span className="truncate">
+                Selected: <strong>{selectedPosition}</strong>
+              </span>
+            </div>
+          )}
+
           <div className="space-y-3 text-sm">
             {HIRING_DEPARTMENTS.map((dept) => {
               const Icon = dept.icon;
@@ -505,9 +658,9 @@ export function CareerSection() {
                   type="button"
                   onClick={() => handleSelectDepartment(dept.title)}
                   aria-pressed={isSelected}
-                  className={`w-full text-left flex items-start gap-3 p-3.5 rounded-xl border transition-colors cursor-pointer ${
+                  className={`w-full text-left flex items-start gap-3 p-3.5 rounded-xl border transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] ${
                     isSelected
-                      ? "border-[#005450] bg-[#EFF4F2] ring-1 ring-[#005450]/25"
+                      ? "border-[#005450] bg-[#EFF4F2] ring-1 ring-[#005450]/25 shadow-xs"
                       : "border-[#E5E3DC] bg-[#F8F7F4] hover:bg-[#EFF4F2]/70 hover:border-[#005450]/40"
                   }`}
                 >
@@ -525,11 +678,13 @@ export function CareerSection() {
                       <p className="font-semibold text-[#004D49]">
                         {dept.title}
                       </p>
-                      <ArrowUpRight
-                        className={`w-4 h-4 shrink-0 transition-colors ${
-                          isSelected ? "text-[#005450]" : "text-slate-400"
-                        }`}
-                      />
+                      {isSelected ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#005450] px-2 py-0.5 text-[10px] font-semibold text-white shrink-0">
+                          Selected
+                        </span>
+                      ) : (
+                        <ArrowUpRight className="w-4 h-4 shrink-0 text-slate-400" />
+                      )}
                     </div>
                     <p className="text-slate-600 text-xs mt-0.5">
                       {dept.description}

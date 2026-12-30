@@ -18,7 +18,13 @@ export default function CareerPage() {
         breadcrumbLabel="Career"
       />
 
-      <section className="py-12 sm:py-16 bg-[#F8F7F4]">
+      <section className="py-8 sm:py-12 pb-20 bg-[#F8F7F4]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-6 sm:mb-8">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#20574F]/15 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#20574F] shadow-xs">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#20574F]" aria-hidden="true" />
+            Hospital &amp; Institute Recruitment
+          </div>
+        </div>
         <CareerSection />
       </section>
     </>
