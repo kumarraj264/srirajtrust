@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   CheckCircle2,
   AlertCircle,
@@ -10,11 +11,12 @@ import {
   Hospital,
   GraduationCap,
   CreditCard,
+  Users,
+  ArrowRight,
 } from "lucide-react";
 import { AnimatedFeatureCard } from "@/components/ui/feature-card-1";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { TestimonialsSection } from "@/components/ui/testimonials-with-marquee";
-import { NURSING_FACULTY, PARAMEDICAL_FACULTY } from "@/data/faculty";
 
 const ALL_COURSE_OPTIONS = [
   "GNM (General Nursing & Midwifery)",
@@ -242,9 +244,6 @@ export function NursingParamedicalView() {
   const [wing, setWing] = useState<
     "nursing" | "paramedical-degree" | "paramedical-diploma"
   >("nursing");
-  const [facultyTab, setFacultyTab] = useState<"nursing" | "paramedical">(
-    "nursing"
-  );
   const [studentName, setStudentName] = useState("");
   const [phone, setPhone] = useState("");
   const [course, setCourse] = useState<string>(ALL_COURSE_OPTIONS[0]);
@@ -482,87 +481,31 @@ export function NursingParamedicalView() {
         />
       </ScrollReveal>
 
-      {/* Know Your Faculty */}
+      {/* Know Your Faculty CTA */}
       <ScrollReveal>
-        <section id="know-your-faculty" className="space-y-6 scroll-mt-24">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <section className="bg-white rounded-xl border border-[#E5E3DC] p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start sm:items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-[#EFF4F2] text-[#005450] flex items-center justify-center shrink-0">
+              <Users className="w-6 h-6" />
+            </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#005450]">
-                Teaching Staff Directory
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#004D49] mt-1">
+              <h2 className="text-xl sm:text-2xl font-bold text-[#004D49]">
                 Know Your Faculty
               </h2>
-              <p className="mt-1 text-sm text-slate-600">
-                Experienced principals, professors, tutors, and clinical
-                instructors guiding our Nursing &amp; Paramedical batches.
+              <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                View our complete Nursing &amp; Paramedical teaching staff list
+                with designations and experience.
               </p>
             </div>
-
-            <div className="inline-flex flex-wrap gap-1.5 bg-white p-1.5 rounded-xl border border-[#E5E3DC] self-start">
-              <button
-                type="button"
-                onClick={() => setFacultyTab("nursing")}
-                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
-                  facultyTab === "nursing"
-                    ? "bg-[#005450] text-white"
-                    : "text-slate-700 hover:text-[#005450]"
-                }`}
-              >
-                Nursing Faculty ({NURSING_FACULTY.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setFacultyTab("paramedical")}
-                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
-                  facultyTab === "paramedical"
-                    ? "bg-[#005450] text-white"
-                    : "text-slate-700 hover:text-[#005450]"
-                }`}
-              >
-                Paramedical Faculty ({PARAMEDICAL_FACULTY.length})
-              </button>
-            </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-[#E5E3DC] shadow-xs overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-[#EFF4F2] border-b border-[#DCE6E1] text-[#004D49] text-xs font-bold uppercase tracking-wider">
-                    <th className="py-3.5 px-4 w-16">S.No</th>
-                    <th className="py-3.5 px-4">Faculty Name</th>
-                    <th className="py-3.5 px-4">Designation</th>
-                    <th className="py-3.5 px-4">Experience</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#E5E3DC]/70 text-xs sm:text-sm">
-                  {(facultyTab === "nursing"
-                    ? NURSING_FACULTY
-                    : PARAMEDICAL_FACULTY
-                  ).map((member) => (
-                    <tr
-                      key={`${facultyTab}-${member.sno}`}
-                      className="hover:bg-[#F8F7F4]/80 transition-colors"
-                    >
-                      <td className="py-3 px-4 font-semibold text-[#005450] tabular-nums">
-                        {member.sno}
-                      </td>
-                      <td className="py-3 px-4 font-bold text-[#004D49]">
-                        {member.name}
-                      </td>
-                      <td className="py-3 px-4 text-slate-700">
-                        {member.designation}
-                      </td>
-                      <td className="py-3 px-4 text-slate-600 font-medium">
-                        {member.experience}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <Link
+            href="/faculty"
+            className="inline-flex items-center justify-center gap-2 bg-[#005450] hover:bg-[#003D3A] text-white font-semibold px-6 py-3 rounded-full text-sm transition-colors shrink-0 self-start sm:self-auto"
+          >
+            <span>Know Your Faculty</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </section>
       </ScrollReveal>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { NursingParamedicalView } from "@/components/NursingParamedicalView";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
@@ -44,6 +45,12 @@ export default function NursingParamedicalPage() {
               >
                 Compare Courses
               </a>
+              <Link
+                href="/faculty"
+                className="inline-flex items-center justify-center bg-[#EFF4F2] hover:bg-[#DCE6E1] border border-[#DCE6E1] text-[#004D49] font-semibold px-6 py-3 rounded-full text-sm transition-colors"
+              >
+                Know Your Faculty
+              </Link>
             </div>
           </div>
 

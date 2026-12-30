@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/specialties",
     "/doctors",
     "/nursing-paramedical",
+    "/faculty",
     "/book-appointment",
     "/health-insurance-policy",
     "/gallery",
