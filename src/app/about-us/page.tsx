@@ -37,8 +37,8 @@ export default function AboutUsPage() {
           <div className="lg:col-span-6">
             <div className="relative h-72 sm:h-88 rounded-xl overflow-hidden shadow-lg border border-[#E5E3DC] bg-[#EFF4F2]">
               <Image
-                src="/images/uploads/SAI_4647-1.webp"
-                alt="Sri Raj Trust Hospital Exterior Signage in Mithapur, Patna"
+                src="/images/hospital-building-bg.jpg"
+                alt="Sri Raj Trust Hospital Building in Mithapur, Patna"
                 fill
                 priority
                 className="object-cover"
