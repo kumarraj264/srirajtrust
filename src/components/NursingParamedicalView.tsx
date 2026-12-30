@@ -61,7 +61,7 @@ const NURSING_PROGRAMS: ProgramItem[] = [
     title: "GNM (General Nursing & Midwifery)",
     optionValue: "GNM (General Nursing & Midwifery)",
     desc: "Includes ICU, maternity, and surgical ward rotations inside our 24/7 hospital.",
-    image: "/images/skills-lab.png",
+    image: "/images/courses/gnm-nursing.jpg",
   },
   {
     duration: "2 Years",
@@ -70,7 +70,7 @@ const NURSING_PROGRAMS: ProgramItem[] = [
     title: "ANM (Auxiliary Nurse Midwifery)",
     optionValue: "ANM (Auxiliary Nurse Midwifery)",
     desc: "Maternal-child health, immunization, and community clinics with ward practice.",
-    image: "/images/nursing-students-hero.webp",
+    image: "/images/courses/anm-nursing.jpg",
   },
   {
     duration: "4 Years",
@@ -79,7 +79,7 @@ const NURSING_PROGRAMS: ProgramItem[] = [
     title: "B.Sc. Nursing",
     optionValue: "B.Sc. Nursing",
     desc: "Undergraduate nursing degree with supervised hospital clinical training.",
-    image: "/images/institute-library.jpg",
+    image: "/images/courses/bsc-nursing.webp",
   },
 ];
 
@@ -522,7 +522,7 @@ export function NursingParamedicalView() {
                       alt={prog.title}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      className="object-cover object-[center_22%] group-hover:scale-105 transition-transform duration-300"
                     />
                     <div
                       aria-hidden="true"
