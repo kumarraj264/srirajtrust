@@ -187,7 +187,7 @@ const SPECIAL_FEATURES = [
     tag: "LIBRARY AVAILABLE",
     title:
       "Well-stocked nursing and paramedical library with textbooks, reference journals, and quiet study space.",
-    imageSrc: "/images/nursing-students-hero.webp",
+    imageSrc: "/images/institute-library.jpg",
     color: "purple" as const,
   },
 ];
