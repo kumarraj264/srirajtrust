@@ -199,52 +199,64 @@ const PARAMEDICAL_DIPLOMA_PROGRAMS: ProgramItem[] = [
 
 const SPECIAL_FEATURES = [
   {
-    index: "001",
-    tag: "PRIME LOCATION",
+    index: "01",
+    category: "Campus",
+    tag: "Prime Location",
     title:
       "Hospital & Institute established in the heart of Mithapur, Patna with easy rail & road access.",
     imageSrc: "/images/hospital-building-bg.jpg",
-    color: "blue" as const,
+    imagePosition: "object-center",
+    color: "forest" as const,
   },
   {
-    index: "002",
-    tag: "OWN HOSPITAL PRACTICALS",
+    index: "02",
+    category: "Clinical",
+    tag: "Own Hospital Practicals",
     title:
       "Well-equipped own 24/7 multispecialty hospital for daily hands-on clinical & OT training.",
     imageSrc: "/images/emergency-wing.png",
-    color: "orange" as const,
+    imagePosition: "object-center",
+    color: "emerald" as const,
   },
   {
-    index: "003",
-    tag: "QUALIFIED FACULTY",
+    index: "03",
+    category: "Faculty",
+    tag: "Qualified Faculty",
     title:
       "Well-qualified doctors, nursing professors, and clinical tutors mentoring every batch.",
     imageSrc: "/images/uploads/WhatsApp-Image-2023-04-28-at-1.18.36-AM-1.webp",
-    color: "purple" as const,
+    imagePosition: "object-[center_20%]",
+    color: "forest" as const,
   },
   {
-    index: "004",
+    index: "04",
+    category: "Labs & OT",
     tag: "Modern Equipment",
     title:
       "All modern equipment across laboratories, OT, radiology, pathology, and nursing skill labs.",
     imageSrc: "/images/modern-equipment.jpg",
-    color: "blue" as const,
+    imagePosition: "object-center",
+    color: "neutral" as const,
   },
   {
-    index: "005",
-    tag: "REGULAR CLASSES",
+    index: "05",
+    category: "Academics",
+    tag: "Regular Classes",
     title:
       "Regular classes in all disciplines with structured theory lectures and practical assessments.",
     imageSrc: "/images/uploads/IMG-20240426-WA0003.webp",
-    color: "orange" as const,
+    imagePosition: "object-[center_20%]",
+    color: "forest" as const,
   },
   {
-    index: "006",
-    tag: "LIBRARY AVAILABLE",
+    index: "06",
+    category: "Resources",
+    tag: "Library Available",
     title:
       "Well-stocked nursing and paramedical library with textbooks, reference journals, and quiet study space.",
     imageSrc: "/images/institute-library.jpg",
-    color: "purple" as const,
+    imagePosition: "object-center",
+    color: "emerald" as const,
   },
 ];
 
@@ -373,30 +385,36 @@ export function NursingParamedicalView() {
           </a>
         </div>
 
-        <div className="bg-white rounded-xl border border-[#E5E3DC] p-6 sm:p-8 shadow-xs space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-[#005450]">
+        <div className="bg-white rounded-2xl border border-[#E5E3DC] p-5 sm:p-8 shadow-xs space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div className="space-y-1">
+              <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
                 Why Choose Sri Raj Institute
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#004D49] mt-1">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#004D49]">
                 Special Features
               </h2>
+              <p className="text-xs sm:text-sm text-slate-600 max-w-xl">
+                Practical hospital exposure, experienced faculty, and campus
+                facilities built for nursing and paramedical students.
+              </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#005450] self-start">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EFF4F2] border border-[#DCE6E1] text-xs font-semibold text-[#005450] self-start sm:self-end shrink-0">
               <GraduationCap className="w-4 h-4" />
               <span>15 Nursing &amp; Paramedical Programs</span>
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {SPECIAL_FEATURES.map((feat) => (
               <AnimatedFeatureCard
                 key={feat.index}
                 index={feat.index}
+                category={feat.category}
                 tag={feat.tag}
                 title={feat.title}
                 imageSrc={feat.imageSrc}
+                imagePosition={feat.imagePosition}
                 color={feat.color}
               />
             ))}
