@@ -42,7 +42,7 @@ export function Navbar() {
     },
     { name: isHi ? "डॉक्टर्स" : "Doctors", url: "/doctors", icon: UserRound },
     {
-      name: isHi ? "नर्सिंग" : "Nursing",
+      name: isHi ? "संस्थान" : "Institution",
       url: "/nursing-paramedical",
       icon: GraduationCap,
     },
