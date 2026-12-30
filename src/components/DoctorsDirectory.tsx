@@ -1,80 +1,104 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Clock, GraduationCap, ArrowRight, Award } from "lucide-react";
 import { DOCTORS } from "@/data/doctors";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export function DoctorsDirectory() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {DOCTORS.map((doc, idx) => (
-        <ScrollReveal
-          key={doc.id}
-          delay={Math.min((idx % 3) * 0.08, 0.24)}
-          className="flex"
-        >
-          <article
-            className="w-full bg-white rounded-xl border border-[#E5E3DC] p-5 sm:p-6 shadow-xs hover:border-[#005450]/40 hover:shadow-md transition-all flex flex-col justify-between text-center"
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      {DOCTORS.map((doc, idx) => {
+        const initials = doc.name
+          .replace("Dr. ", "")
+          .split(" ")
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((p) => p[0])
+          .join("")
+          .toUpperCase();
+
+        return (
+          <ScrollReveal
+            key={doc.id}
+            delay={Math.min((idx % 3) * 0.06, 0.18)}
+            className="flex"
           >
-          <div className="space-y-4">
-            <div className="flex flex-col items-center gap-2.5">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#005450] to-[#004D49] text-white flex items-center justify-center font-bold text-base shrink-0">
-                {doc.name
-                  .replace("Dr. ", "")
-                  .split(" ")
-                  .slice(0, 2)
-                  .map((p) => p[0])
-                  .join("")}
-              </div>
-              <div className="flex flex-wrap items-center justify-center gap-1.5">
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-[#EFF4F2] text-[#005450]">
-                  {doc.department}
-                </span>
-                {doc.isDirector && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
-                    <Award className="w-3 h-3" />
-                    Director
+            <article className="group w-full bg-white rounded-xl border border-[#E5E3DC] p-4 shadow-xs hover:-translate-y-1 hover:shadow-md hover:border-[#005450]/40 transition-all duration-200 flex flex-col justify-between gap-3">
+              <div className="space-y-3">
+                {/* Top Row: Circular Avatar + Name/Designation */}
+                <div className="flex items-center gap-3">
+                  {doc.isDirector ? (
+                    <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#DCE6E1] bg-[#EFF4F2] shrink-0">
+                      <Image
+                        src="/images/director-portrait.jpg"
+                        alt={doc.name}
+                        fill
+                        sizes="48px"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-11 h-11 rounded-full bg-[#EFF4F2] border border-[#DCE6E1] text-[#005450] flex items-center justify-center font-bold text-xs tracking-wide shrink-0">
+                      {initials}
+                    </div>
+                  )}
+
+                  <div className="min-w-0 flex-1">
+                    <h2 className="text-base font-bold text-[#004D49] leading-snug truncate">
+                      {doc.name}
+                    </h2>
+                    <p className="text-xs font-semibold text-[#005450] truncate">
+                      {doc.role}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Compact Badges */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#EFF4F2] text-[#005450] border border-[#DCE6E1]/70">
+                    {doc.department}
                   </span>
-                )}
+                  {doc.isDirector && (
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                      <Award className="w-3 h-3" />
+                      Director
+                    </span>
+                  )}
+                </div>
+
+                {/* Left-Aligned Details */}
+                <div className="space-y-1.5 pt-2 border-t border-slate-100 text-xs text-slate-600 text-left">
+                  <p className="flex items-start gap-2">
+                    <GraduationCap className="w-3.5 h-3.5 text-[#005450] shrink-0 mt-0.5" />
+                    <span>
+                      {doc.qualification}
+                      {doc.experience ? ` (${doc.experience})` : ""}
+                    </span>
+                  </p>
+                  <p className="flex items-start gap-2">
+                    <Clock className="w-3.5 h-3.5 text-[#005450] shrink-0 mt-0.5" />
+                    <span>{doc.opdTimings || "OPD & On-Call Consultation"}</span>
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <div>
-              <h2 className="text-lg sm:text-xl font-bold text-[#004D49]">
-                {doc.name}
-              </h2>
-              <p className="text-sm font-semibold text-[#005450]">{doc.role}</p>
-            </div>
-
-            <div className="space-y-2 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600">
-              <p className="flex items-center justify-center gap-2">
-                <GraduationCap className="w-4 h-4 text-[#005450] shrink-0" />
-                <span>
-                  {doc.qualification}
-                  {doc.experience ? ` (${doc.experience})` : ""}
-                </span>
-              </p>
-              <p className="flex items-center justify-center gap-2">
-                <Clock className="w-4 h-4 text-[#005450] shrink-0" />
-                <span>{doc.opdTimings || "OPD & On-Call Consultation"}</span>
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-center gap-3">
-            <Link
-              href={`/book-appointment?specialty=${encodeURIComponent(
-                doc.department
-              )}&doctor=${encodeURIComponent(doc.name)}`}
-              className="inline-flex items-center gap-1.5 border border-[#005450]/30 text-[#005450] hover:bg-[#EFF4F2] hover:border-[#005450] rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors"
-            >
-              <span>Book OPD</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-          </article>
-        </ScrollReveal>
-      ))}
+              {/* Action Area */}
+              <div className="pt-2.5 border-t border-slate-100 flex items-center justify-end">
+                <Link
+                  href={`/book-appointment?specialty=${encodeURIComponent(
+                    doc.department
+                  )}&doctor=${encodeURIComponent(doc.name)}`}
+                  className="inline-flex items-center gap-1.5 bg-[#005450] hover:bg-[#003D3A] text-white rounded-full px-4 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] focus-visible:ring-offset-2"
+                >
+                  <span>Book OPD</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
+            </article>
+          </ScrollReveal>
+        );
+      })}
     </div>
   );
 }

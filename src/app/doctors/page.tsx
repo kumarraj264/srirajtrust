@@ -17,7 +17,7 @@ export default function DoctorsPage() {
         description="Experienced specialists and consultants dedicated to compassionate, evidence-based care."
         breadcrumbLabel="Doctors"
       />
-      <section className="py-8 sm:py-12 bg-white">
+      <section className="py-8 sm:py-10 pb-20 bg-[#F8F7F4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <DoctorsDirectory />
         </div>
