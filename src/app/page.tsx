@@ -44,7 +44,7 @@ export default function HomePage() {
               {
                 eyebrow: "14+ SPECIALTIES",
                 title: "Surgical & Medical Wings",
-                image: "/images/uploads/Image_20230102_0028.webp",
+                image: "/images/departments/GENERAL-SURGERY.webp",
                 href: "/specialties",
                 cta: "Explore specialties",
               },
