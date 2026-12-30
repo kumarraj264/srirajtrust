@@ -14,61 +14,74 @@ export const metadata: Metadata = {
 export default function NursingParamedicalPage() {
   return (
     <>
-      <section className="bg-white py-12 sm:py-16 border-b border-[#E5E3DC]">
-        <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <span className="inline-flex items-center px-3 py-1 rounded-md bg-[#EFF4F2] border border-[#DCE6E1] text-[#005450] text-xs font-semibold">
-              Est. 2013 &bull; Admission Open (Call +91 91624 13233)
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-bold text-[#004D49] leading-[1.12]">
+      <section className="bg-white py-10 sm:py-12 border-b border-[#E5E3DC]">
+        <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold uppercase tracking-widest text-emerald-700">
+              <span>About Our Institute</span>
+              <span aria-hidden="true" className="text-slate-300">
+                &bull;
+              </span>
+              <span className="text-[#005450] normal-case tracking-normal font-semibold">
+                Est. 2013 &bull; Admission Open (+91 91624 13233)
+              </span>
+            </div>
+
+            <h1 className="text-2xl sm:text-4xl font-bold text-[#004D49] leading-[1.15]">
               Nursing &amp; Paramedical Training in Patna
             </h1>
-            <p className="text-base text-slate-600 leading-relaxed">
+            <div className="w-14 h-1 rounded-full bg-gradient-to-r from-[#005450] to-emerald-500" />
+
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
               Established in <strong>2013</strong> under{" "}
-              <strong>Sri Raj Aspatal Educational Welfare And Charitable Trust</strong>,{" "}
-              <strong>Sri Raj Nursing Training Institute</strong> and{" "}
+              <strong>
+                Sri Raj Aspatal Educational Welfare And Charitable Trust
+              </strong>
+              , <strong>Sri Raj Nursing Training Institute</strong> and{" "}
               <strong>Sri Raj Paramedical Institute</strong> combine classroom
               instruction with daily clinical rotations inside our own 24/7
               multispecialty hospital, separate hostels for boys &amp; girls, and{" "}
               <strong>Bihar Student Credit Card (BSCC)</strong> loan support.
             </p>
-            <div className="flex flex-wrap gap-3 pt-1">
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#admission-inquiry"
-                className="inline-flex items-center justify-center bg-[#005450] hover:bg-[#003D3A] text-white font-semibold px-6 py-3 rounded-full text-sm transition-colors"
+                className="inline-flex items-center justify-center bg-[#005450] hover:bg-[#003D3A] text-white font-semibold px-6 py-2.5 rounded-full text-sm transition-colors shadow-xs"
               >
                 Apply for Admission
               </a>
               <a
                 href="#courses-offered"
-                className="inline-flex items-center justify-center bg-white hover:bg-slate-50 border border-slate-300 text-[#004D49] font-semibold px-6 py-3 rounded-xl text-sm transition-colors"
+                className="inline-flex items-center justify-center bg-white hover:bg-[#EFF4F2] border border-[#DCE6E1] text-[#004D49] font-semibold px-5 py-2.5 rounded-full text-sm transition-colors"
               >
                 Compare Courses
               </a>
               <Link
                 href="/faculty"
-                className="inline-flex items-center justify-center bg-[#EFF4F2] hover:bg-[#DCE6E1] border border-[#DCE6E1] text-[#004D49] font-semibold px-6 py-3 rounded-full text-sm transition-colors"
+                className="inline-flex items-center justify-center bg-[#EFF4F2] hover:bg-[#DCE6E1] border border-[#DCE6E1] text-[#004D49] font-semibold px-5 py-2.5 rounded-full text-sm transition-colors"
               >
                 Know Your Faculty
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative w-full aspect-[5/4] rounded-xl overflow-hidden shadow-lg border border-[#E5E3DC] bg-[#EFF4F2]">
+          <div className="lg:col-span-5">
+            <div className="group relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-md border border-[#DCE6E1] bg-[#EFF4F2]">
               <Image
                 src="/images/skills-lab.png"
                 alt="Sri Raj Nursing & Paramedical Students with Faculty in Patna"
                 fill
                 priority
-                className="object-cover object-center"
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </div>
           </div>
         </ScrollReveal>
       </section>
 
-      <section className="py-14 sm:py-18 bg-[#F8F7F4]">
+      <section className="py-10 sm:py-14 bg-[#F8F7F4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <NursingParamedicalView />
         </div>
