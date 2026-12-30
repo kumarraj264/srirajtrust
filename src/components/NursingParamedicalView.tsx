@@ -91,7 +91,7 @@ const PARAMEDICAL_DEGREE_PROGRAMS: ProgramItem[] = [
     title: "Bachelor in Medical Lab. Technology (BMLT)",
     optionValue: "BMLT (Bachelor in Medical Lab. Technology)",
     desc: "Clinical pathology, hematology, microbiology, and biochemistry training.",
-    image: "/images/modern-equipment.jpg",
+    image: "/images/courses/Bachelor-in-Medical-Lab.-Technology-BMLT.webp",
   },
   {
     duration: "Degree",
@@ -100,7 +100,7 @@ const PARAMEDICAL_DEGREE_PROGRAMS: ProgramItem[] = [
     title: "Bachelor in Physiotherapy Technology (BPT)",
     optionValue: "BPT (Bachelor in Physiotherapy Technology)",
     desc: "Orthopedic, neurological, and post-surgical physical rehabilitation.",
-    image: "/images/departments/Physiotherapy.webp",
+    image: "/images/courses/Bachelor-in-Physiotherapy-Technology-DPT.webp",
   },
   {
     duration: "Degree",
@@ -109,7 +109,7 @@ const PARAMEDICAL_DEGREE_PROGRAMS: ProgramItem[] = [
     title: "Bachelor in Radiology & Imaging Technology (BRIT)",
     optionValue: "BRIT (Bachelor in Radiology & Imaging Technology)",
     desc: "Diagnostic radiography, X-Ray, and medical imaging workflows.",
-    image: "/images/departments/Polytrauma-900x604.webp",
+    image: "/images/courses/Bachelor-in-Radiology-and-Imaging-Technology-BRIT.webp",
   },
   {
     duration: "Degree",
@@ -118,7 +118,7 @@ const PARAMEDICAL_DEGREE_PROGRAMS: ProgramItem[] = [
     title: "Bachelor of Hospital Management (BHM)",
     optionValue: "BHM (Bachelor of Hospital Management)",
     desc: "Hospital operations, patient administration, and healthcare management.",
-    image: "/images/hospital-building-bg.jpg",
+    image: "/images/courses/Bachelor-of-Hospital-Management-BHM.webp",
   },
   {
     duration: "Degree",
@@ -127,7 +127,7 @@ const PARAMEDICAL_DEGREE_PROGRAMS: ProgramItem[] = [
     title: "Bachelor of Occupational Therapy (BOPT)",
     optionValue: "BOPT (Bachelor of Occupational Therapy)",
     desc: "Therapeutic rehabilitation for daily living and functional recovery.",
-    image: "/images/departments/Orthopedics-750x604.webp",
+    image: "/images/courses/Bachelor-of-Occupational-Therapy-BOPT.webp",
   },
   {
     duration: "4 Years",
@@ -148,7 +148,7 @@ const PARAMEDICAL_DIPLOMA_PROGRAMS: ProgramItem[] = [
     title: "Diploma in Medical Laboratory Technology (DMLT)",
     optionValue: "DMLT (Diploma in Medical Laboratory Technology)",
     desc: "Practical hematology and diagnostic sample analysis in hospital labs.",
-    image: "/images/modern-equipment.jpg",
+    image: "/images/courses/dmlt.webp",
   },
   {
     duration: "Diploma",
@@ -157,7 +157,7 @@ const PARAMEDICAL_DIPLOMA_PROGRAMS: ProgramItem[] = [
     title: "Diploma in Operation Theatre Assistant (DOTA)",
     optionValue: "DOTA (Diploma in Operation Theatre Assistant)",
     desc: "OT preparation, instrument sterilization, and surgical assistance.",
-    image: "/images/emergency-wing.png",
+    image: "/images/courses/Diploma-in-Operation-Theatre-Assistant-DOTA.webp",
   },
   {
     duration: "Diploma",
@@ -166,7 +166,7 @@ const PARAMEDICAL_DIPLOMA_PROGRAMS: ProgramItem[] = [
     title: "Diploma in Physiotherapy Technology (DPT)",
     optionValue: "DPT (Diploma in Physiotherapy Technology)",
     desc: "Electrotherapy, exercise therapy, and trauma mobility support.",
-    image: "/images/departments/Physiotherapy.webp",
+    image: "/images/courses/Diploma-in-Physiotherapy-Technology-DPT.avif",
   },
   {
     duration: "Diploma",
@@ -175,7 +175,7 @@ const PARAMEDICAL_DIPLOMA_PROGRAMS: ProgramItem[] = [
     title: "Diploma in Radiology & Imaging Technology (DMRT)",
     optionValue: "DMRT (Diploma in Radiology & Imaging / X-Ray)",
     desc: "X-Ray positioning, digital imaging, and radiation safety.",
-    image: "/images/departments/Polytrauma-900x604.webp",
+    image: "/images/courses/Diploma-in-Radiology-Imaging-Technology-X-Ray-DMRT.webp",
   },
   {
     duration: "Diploma",
@@ -184,7 +184,7 @@ const PARAMEDICAL_DIPLOMA_PROGRAMS: ProgramItem[] = [
     title: "Diploma in Sanitary Inspector (DSI)",
     optionValue: "DSI (Diploma in Sanitary Inspector)",
     desc: "Hospital hygiene, infection control, and public sanitation.",
-    image: "/images/departments/medicine.webp",
+    image: "/images/courses/Diploma-in-Sanitary-Inspector-DSI.webp",
   },
   {
     duration: "Certificate",
@@ -193,7 +193,7 @@ const PARAMEDICAL_DIPLOMA_PROGRAMS: ProgramItem[] = [
     title: "Certificate in Medical Dresser (CMD)",
     optionValue: "CMD (Certificate in Medical Dresser)",
     desc: "First-aid, wound dressing, and outpatient dressing room support.",
-    image: "/images/departments/GENERAL-SURGERY.webp",
+    image: "/images/courses/Certificate-in-Medical-Dresser-CMD-1.webp",
   },
 ];
 
