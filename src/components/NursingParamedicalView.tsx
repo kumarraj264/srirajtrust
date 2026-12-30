@@ -70,7 +70,7 @@ const NURSING_PROGRAMS: ProgramItem[] = [
     title: "ANM (Auxiliary Nurse Midwifery)",
     optionValue: "ANM (Auxiliary Nurse Midwifery)",
     desc: "Maternal-child health, immunization, and community clinics with ward practice.",
-    image: "/images/courses/anm-nursing.jpg",
+    image: "/images/courses/anm-nursing.webp",
   },
   {
     duration: "4 Years",
@@ -79,7 +79,7 @@ const NURSING_PROGRAMS: ProgramItem[] = [
     title: "B.Sc. Nursing",
     optionValue: "B.Sc. Nursing",
     desc: "Undergraduate nursing degree with supervised hospital clinical training.",
-    image: "/images/courses/bsc-nursing.webp",
+    image: "/images/courses/bsc-nursing.jpg",
   },
 ];
 
