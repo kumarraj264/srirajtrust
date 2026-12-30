@@ -85,10 +85,10 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
         ref={stickyRef}
         className="sticky top-18 sm:top-20 h-[calc(100dvh-8rem)] sm:h-[calc(100dvh-8.5rem)] lg:h-[calc(100vh-5rem)] w-full overflow-hidden bg-[#003D3A]"
       >
-        {/* Phase 1: Mobile = Photo on top + Text below; Desktop (md+) = Full-bleed background + Left-aligned copy */}
-        <div className="relative h-full w-full overflow-hidden bg-[#003D3A] flex flex-col md:flex-row md:items-center">
+        {/* Phase 1: Full-bleed background photo + gradient overlay on both mobile and desktop */}
+        <div className="relative h-full w-full overflow-hidden bg-[#003D3A] flex items-end md:items-center">
           <div
-            className="relative h-[48%] min-h-[220px] md:h-auto md:absolute md:inset-0 w-full shrink-0 overflow-hidden transition-transform duration-150 will-change-transform"
+            className="absolute inset-0 w-full overflow-hidden transition-transform duration-150 will-change-transform"
             style={{
               transform: `scale(${(1 + 0.04 * range(progress, 0, 0.35)).toFixed(4)})`,
             }}
@@ -107,12 +107,12 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
             />
             <div
               aria-hidden="true"
-              className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#002D2A]/75 via-transparent to-[#002D2A]/25"
+              className="absolute inset-0 bg-gradient-to-t from-[#002D2A]/95 via-[#003D3A]/55 to-[#002D2A]/15 md:from-[#002D2A]/75 md:via-transparent md:to-[#002D2A]/25"
             />
           </div>
 
           <div
-            className="relative z-10 flex-1 md:flex-none w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-0 flex flex-col justify-center gap-4 sm:gap-5 bg-[#003D3A] md:bg-transparent"
+            className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 pt-20 md:py-0 flex flex-col justify-end md:justify-center gap-4 sm:gap-5"
             style={{
               opacity: heroFade,
               transform: `translateY(${heroLift.toFixed(1)}px)`,
