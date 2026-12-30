@@ -133,29 +133,29 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
 
         {/* Phase 2: Scroll-Revealed Integrated Campus Story Panels */}
         <div
-          className="absolute inset-0 z-20 bg-[#F8F7F4]/95 backdrop-blur-md flex flex-col justify-center"
+          className="absolute inset-0 z-20 bg-[#F8F7F4]/95 backdrop-blur-md flex flex-col justify-start pt-4 pb-20 lg:justify-center lg:py-0"
           style={{
             opacity: storyReveal,
             transform: `translateY(${((1 - storyReveal) * 28).toFixed(1)}px)`,
             pointerEvents: storyReveal < 0.25 ? "none" : "auto",
           }}
         >
-          <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-5 sm:space-y-6">
+          <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-3 sm:space-y-6">
             <div className="text-center max-w-2xl mx-auto">
-              <h2 className="text-2xl sm:text-4xl font-medium text-[#004D49]">
+              <h2 className="text-xl sm:text-4xl font-medium text-[#004D49]">
                 One integrated campus for care &amp; training
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 items-stretch">
               {/* Left Story Panel */}
-              <div className="lg:col-span-6 bg-white rounded-xl border border-[#E5E3DC] p-5 sm:p-7 flex flex-col justify-between shadow-xs">
+              <div className="lg:col-span-6 bg-white rounded-xl border border-[#E5E3DC] p-4 sm:p-7 flex flex-col justify-between shadow-xs">
                 <div>
-                  <div className="flex flex-wrap gap-2 border-b border-[#E5E3DC] pb-4">
+                  <div className="flex flex-wrap gap-2 border-b border-[#E5E3DC] pb-3 sm:pb-4">
                     <button
                       type="button"
                       onClick={() => scrollToStoryPoint(0.48, "nursing")}
-                      className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
+                      className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
                         activeTab === "nursing"
                           ? "bg-[#005450] text-white"
                           : "bg-[#F8F7F4] text-[#004D49] hover:bg-[#EFF4F2]"
@@ -166,7 +166,7 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
                     <button
                       type="button"
                       onClick={() => scrollToStoryPoint(0.82, "hospital")}
-                      className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
+                      className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
                         activeTab === "hospital"
                           ? "bg-[#005450] text-white"
                           : "bg-[#F8F7F4] text-[#004D49] hover:bg-[#EFF4F2]"
@@ -177,14 +177,14 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
                   </div>
 
                   {activeTab === "nursing" ? (
-                    <div className="mt-5 space-y-3">
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#005450]">
+                    <div className="mt-3.5 sm:mt-5 space-y-2 sm:space-y-3">
+                      <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#005450]">
                         Est. 2013 &bull; Mithapur, Patna
                       </p>
-                      <h3 className="text-2xl sm:text-3xl font-medium text-[#004D49]">
+                      <h3 className="text-xl sm:text-3xl font-medium text-[#004D49]">
                         &ldquo;Least Investment, Best Performance&rdquo;
                       </h3>
-                      <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                      <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
                         GNM, ANM, B.Sc. Nursing, BOTT (4 Years), BMLT, BPT, and
                         Diploma programs with daily practicals in our own
                         hospital, separate boys &amp; girls hostels, and Bihar
@@ -192,14 +192,14 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
                       </p>
                     </div>
                   ) : (
-                    <div className="mt-5 space-y-3">
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#005450]">
+                    <div className="mt-3.5 sm:mt-5 space-y-2 sm:space-y-3">
+                      <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#005450]">
                         Est. 1985 &bull; 24/7 Multispecialty
                       </p>
-                      <h3 className="text-2xl sm:text-3xl font-medium text-[#004D49]">
+                      <h3 className="text-xl sm:text-3xl font-medium text-[#004D49]">
                         Round-the-Clock Surgical &amp; Trauma Care
                       </h3>
-                      <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                      <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
                         24/7 Trauma &amp; Emergency, General &amp; Laparoscopic
                         Surgery, Orthopedics, Maternity, and In-House
                         Pathology &amp; Pharmacy with 20 specialist doctors.
@@ -208,14 +208,14 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
                   )}
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#E5E3DC] flex flex-wrap gap-3">
+                <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-[#E5E3DC] flex flex-wrap gap-2.5 sm:gap-3">
                   <Link
                     href={
                       activeTab === "nursing"
                         ? "/nursing-paramedical"
                         : "/book-appointment"
                     }
-                    className="inline-flex items-center justify-center rounded-full bg-[#005450] hover:bg-[#003D3A] text-white font-semibold px-6 py-2.5 text-sm transition-colors"
+                    className="inline-flex items-center justify-center rounded-full bg-[#005450] hover:bg-[#003D3A] text-white font-semibold px-5 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm transition-colors"
                   >
                     {activeTab === "nursing"
                       ? "Apply for Admission"
@@ -227,7 +227,7 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
                         ? "/nursing-paramedical"
                         : "/specialties"
                     }
-                    className="inline-flex items-center justify-center rounded-full border border-[#DCE6E1] hover:bg-[#EFF4F2] text-[#004D49] font-semibold px-5 py-2.5 text-sm transition-colors"
+                    className="inline-flex items-center justify-center rounded-full border border-[#DCE6E1] hover:bg-[#EFF4F2] text-[#004D49] font-semibold px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm transition-colors"
                   >
                     {activeTab === "nursing"
                       ? "View All 15 Courses"
@@ -236,8 +236,19 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
                 </div>
               </div>
 
-              {/* Right Story Visual Panel */}
-              <div className="lg:col-span-6 relative rounded-xl overflow-hidden border border-[#E5E3DC] min-h-[260px] sm:min-h-[340px] bg-[#003D3A] flex flex-col justify-between p-5 sm:p-6">
+              {/* Compact Mobile Highlight Strip (< lg) */}
+              <div className="lg:hidden rounded-xl bg-[#005450] text-white p-4 border border-[#003D3A] space-y-1.5">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#FFC776]">
+                  Own Hospital for Practicals &bull; Hostels &bull; BSCC
+                </p>
+                <p className="text-xs text-[#E2ECE8] leading-relaxed">
+                  Daily practicals inside our 24/7 hospital, separate boys &amp;
+                  girls hostels, and Bihar Student Credit Card (BSCC) support.
+                </p>
+              </div>
+
+              {/* Desktop Right Story Visual Panel (lg+) */}
+              <div className="hidden lg:flex lg:col-span-6 relative rounded-xl overflow-hidden border border-[#E5E3DC] min-h-[340px] bg-[#003D3A] flex-col justify-between p-6">
                 <Image
                   src="/images/skills-lab.png"
                   alt="Sri Raj Nursing & Paramedical Campus"
