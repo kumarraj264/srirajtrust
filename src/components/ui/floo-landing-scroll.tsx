@@ -138,7 +138,7 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 items-stretch">
               {/* Left Card: Nursing & Paramedical */}
-              <div className="lg:col-span-6 bg-white/95 backdrop-blur-md rounded-xl border border-[#E5E3DC] p-4 sm:p-7 flex flex-col justify-between shadow-xl">
+              <div className="lg:col-span-6 bg-white/95 backdrop-blur-md rounded-xl border border-[#E5E3DC] p-4 sm:p-7 flex flex-col justify-between text-center shadow-xl">
                 <div className="space-y-2 sm:space-y-3">
                   <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#005450]">
                     Nursing &amp; Paramedical (15) &bull; Est. 2013
@@ -147,7 +147,7 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
                     &ldquo;Least Investment,
                     <span className="block">Best Performance&rdquo;</span>
                   </h3>
-                  <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
+                  <p className="text-xs sm:text-base text-slate-600 leading-relaxed max-w-lg mx-auto">
                     GNM, ANM, B.Sc. Nursing, BOTT (4 Years), BMLT, BPT, and
                     Diploma programs with daily practicals in our own hospital,
                     separate boys &amp; girls hostels, and Bihar Student Credit
@@ -155,7 +155,7 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
                   </p>
                 </div>
 
-                <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-[#E5E3DC] flex flex-wrap gap-2.5 sm:gap-3">
+                <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-[#E5E3DC] flex flex-wrap justify-center gap-2.5 sm:gap-3">
                   <Link
                     href="/nursing-paramedical"
                     className="inline-flex items-center justify-center rounded-full bg-[#005450] hover:bg-[#003D3A] text-white font-semibold px-5 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm transition-colors"
@@ -172,7 +172,7 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
               </div>
 
               {/* Right Card: 24/7 Hospital Care */}
-              <div className="lg:col-span-6 bg-white/95 backdrop-blur-md rounded-xl border border-[#E5E3DC] p-4 sm:p-7 flex flex-col justify-between shadow-xl">
+              <div className="lg:col-span-6 bg-white/95 backdrop-blur-md rounded-xl border border-[#E5E3DC] p-4 sm:p-7 flex flex-col justify-between text-center shadow-xl">
                 <div className="space-y-2 sm:space-y-3">
                   <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#005450]">
                     24/7 Hospital Care (14+) &bull; Est. 1985
@@ -180,14 +180,14 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
                   <h3 className="text-lg sm:text-3xl font-medium text-[#004D49] leading-tight">
                     Round-the-Clock Surgical &amp; Trauma Care
                   </h3>
-                  <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
+                  <p className="text-xs sm:text-base text-slate-600 leading-relaxed max-w-lg mx-auto">
                     24/7 Trauma &amp; Emergency, General &amp; Laparoscopic
                     Surgery, Orthopedics, Maternity, and In-House Pathology
                     &amp; Pharmacy with 20 specialist doctors.
                   </p>
                 </div>
 
-                <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-[#E5E3DC] flex flex-wrap gap-2.5 sm:gap-3">
+                <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-[#E5E3DC] flex flex-wrap justify-center gap-2.5 sm:gap-3">
                   <Link
                     href="/book-appointment"
                     className="inline-flex items-center justify-center rounded-full bg-[#005450] hover:bg-[#003D3A] text-white font-semibold px-5 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm transition-colors"
