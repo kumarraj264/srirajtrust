@@ -22,9 +22,6 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
   const trackRef = useRef<HTMLElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
-  const [manualTab, setManualTab] = useState<"nursing" | "hospital" | null>(
-    null
-  );
 
   useEffect(() => {
     let raf = 0;
@@ -58,23 +55,6 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
   const heroFade = 1 - easeOut(range(progress, 0.04, 0.24));
   const heroLift = -40 * easeOut(range(progress, 0.04, 0.26));
   const storyReveal = easeOut(range(progress, 0.26, 0.44));
-  const tabSwitch = easeOut(range(progress, 0.62, 0.72));
-  const activeTab: "nursing" | "hospital" =
-    manualTab ?? (tabSwitch > 0.5 ? "hospital" : "nursing");
-
-  const scrollToStoryPoint = (
-    targetProgress: number,
-    tab: "nursing" | "hospital"
-  ) => {
-    setManualTab(tab);
-    const el = trackRef.current;
-    const sticky = stickyRef.current;
-    if (!el || !sticky) return;
-    const topOffset = window.innerWidth >= 640 ? 80 : 72;
-    const total = Math.max(1, el.offsetHeight - sticky.offsetHeight);
-    const top = el.offsetTop - topOffset + total * targetProgress;
-    window.scrollTo({ top, behavior: "smooth" });
-  };
 
   return (
     <section
@@ -157,150 +137,69 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 items-stretch">
-              {/* Left Story Panel */}
+              {/* Left Card: Nursing & Paramedical */}
               <div className="lg:col-span-6 bg-white/95 backdrop-blur-md rounded-xl border border-[#E5E3DC] p-4 sm:p-7 flex flex-col justify-between shadow-xl">
-                <div>
-                  <div className="flex flex-wrap gap-2 border-b border-[#E5E3DC] pb-3 sm:pb-4">
-                    <button
-                      type="button"
-                      onClick={() => scrollToStoryPoint(0.48, "nursing")}
-                      className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
-                        activeTab === "nursing"
-                          ? "bg-[#005450] text-white"
-                          : "bg-[#F8F7F4] text-[#004D49] hover:bg-[#EFF4F2]"
-                      }`}
-                    >
-                      Nursing &amp; Paramedical (15)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => scrollToStoryPoint(0.82, "hospital")}
-                      className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
-                        activeTab === "hospital"
-                          ? "bg-[#005450] text-white"
-                          : "bg-[#F8F7F4] text-[#004D49] hover:bg-[#EFF4F2]"
-                      }`}
-                    >
-                      24/7 Hospital Care (14+)
-                    </button>
-                  </div>
-
-                  {activeTab === "nursing" ? (
-                    <div className="mt-3.5 sm:mt-5 space-y-2 sm:space-y-3">
-                      <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#005450]">
-                        Est. 2013 &bull; Mithapur, Patna
-                      </p>
-                      <h3 className="text-xl sm:text-3xl font-medium text-[#004D49]">
-                        &ldquo;Least Investment, Best Performance&rdquo;
-                      </h3>
-                      <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
-                        GNM, ANM, B.Sc. Nursing, BOTT (4 Years), BMLT, BPT, and
-                        Diploma programs with daily practicals in our own
-                        hospital, separate boys &amp; girls hostels, and Bihar
-                        Student Credit Card (BSCC) support.
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="mt-3.5 sm:mt-5 space-y-2 sm:space-y-3">
-                      <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#005450]">
-                        Est. 1985 &bull; 24/7 Multispecialty
-                      </p>
-                      <h3 className="text-xl sm:text-3xl font-medium text-[#004D49]">
-                        Round-the-Clock Surgical &amp; Trauma Care
-                      </h3>
-                      <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
-                        24/7 Trauma &amp; Emergency, General &amp; Laparoscopic
-                        Surgery, Orthopedics, Maternity, and In-House
-                        Pathology &amp; Pharmacy with 20 specialist doctors.
-                      </p>
-                    </div>
-                  )}
+                <div className="space-y-2 sm:space-y-3">
+                  <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#005450]">
+                    Nursing &amp; Paramedical (15) &bull; Est. 2013
+                  </p>
+                  <h3 className="text-lg sm:text-3xl font-medium text-[#004D49] leading-tight">
+                    &ldquo;Least Investment,
+                    <span className="block">Best Performance&rdquo;</span>
+                  </h3>
+                  <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
+                    GNM, ANM, B.Sc. Nursing, BOTT (4 Years), BMLT, BPT, and
+                    Diploma programs with daily practicals in our own hospital,
+                    separate boys &amp; girls hostels, and Bihar Student Credit
+                    Card (BSCC) support.
+                  </p>
                 </div>
 
                 <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-[#E5E3DC] flex flex-wrap gap-2.5 sm:gap-3">
                   <Link
-                    href={
-                      activeTab === "nursing"
-                        ? "/nursing-paramedical"
-                        : "/book-appointment"
-                    }
+                    href="/nursing-paramedical"
                     className="inline-flex items-center justify-center rounded-full bg-[#005450] hover:bg-[#003D3A] text-white font-semibold px-5 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm transition-colors"
                   >
-                    {activeTab === "nursing"
-                      ? "Apply for Admission"
-                      : "Book OPD Appointment"}
+                    Apply for Admission
                   </Link>
                   <Link
-                    href={
-                      activeTab === "nursing"
-                        ? "/nursing-paramedical"
-                        : "/specialties"
-                    }
+                    href="/nursing-paramedical"
                     className="inline-flex items-center justify-center rounded-full border border-[#DCE6E1] hover:bg-[#EFF4F2] text-[#004D49] font-semibold px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm transition-colors"
                   >
-                    {activeTab === "nursing"
-                      ? "View All 15 Courses"
-                      : "Explore Specialties"}
+                    View All 15 Courses
                   </Link>
                 </div>
               </div>
 
-              {/* Compact Mobile Highlight Strip (< lg) */}
-              <div className="lg:hidden rounded-xl bg-[#005450] text-white p-4 border border-[#003D3A] space-y-1.5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#FFC776]">
-                  Own Hospital for Practicals &bull; Hostels &bull; BSCC
-                </p>
-                <p className="text-xs text-[#E2ECE8] leading-relaxed">
-                  Daily practicals inside our 24/7 hospital, separate boys &amp;
-                  girls hostels, and Bihar Student Credit Card (BSCC) support.
-                </p>
-              </div>
-
-              {/* Desktop Right Story Visual Panel (lg+) */}
-              <div className="hidden lg:flex lg:col-span-6 relative rounded-xl overflow-hidden border border-[#E5E3DC] min-h-[340px] bg-[#003D3A] flex-col justify-between p-6">
-                <Image
-                  src="/images/skills-lab.png"
-                  alt="Sri Raj Nursing & Paramedical Campus"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#002D2A]/90 via-[#003D3A]/45 to-[#003D3A]/30"
-                />
-
-                <div className="relative z-10 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                  {[
-                    { k: "24/7", v: "Trauma & ICU" },
-                    { k: "14+", v: "Specialties" },
-                    { k: "BSCC", v: "Loan Support" },
-                    { k: "Hostels", v: "Boys & Girls" },
-                    { k: "Own OT", v: "Live Practicals" },
-                    { k: "15", v: "Courses" },
-                  ].map((item) => (
-                    <div
-                      key={item.v}
-                      className="rounded-lg bg-white/95 px-3 py-2.5 border border-[#DCE6E1]"
-                    >
-                      <p className="text-xs font-bold text-[#005450]">
-                        {item.k}
-                      </p>
-                      <p className="text-[11px] font-medium text-slate-600">
-                        {item.v}
-                      </p>
-                    </div>
-                  ))}
+              {/* Right Card: 24/7 Hospital Care */}
+              <div className="lg:col-span-6 bg-white/95 backdrop-blur-md rounded-xl border border-[#E5E3DC] p-4 sm:p-7 flex flex-col justify-between shadow-xl">
+                <div className="space-y-2 sm:space-y-3">
+                  <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#005450]">
+                    24/7 Hospital Care (14+) &bull; Est. 1985
+                  </p>
+                  <h3 className="text-lg sm:text-3xl font-medium text-[#004D49] leading-tight">
+                    Round-the-Clock Surgical &amp; Trauma Care
+                  </h3>
+                  <p className="text-xs sm:text-base text-slate-600 leading-relaxed">
+                    24/7 Trauma &amp; Emergency, General &amp; Laparoscopic
+                    Surgery, Orthopedics, Maternity, and In-House Pathology
+                    &amp; Pharmacy with 20 specialist doctors.
+                  </p>
                 </div>
 
-                <div className="relative z-10 mt-4 rounded-xl bg-white/95 backdrop-blur-sm p-4 border border-[#DCE6E1]">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#005450]">
-                    Own Hospital for Practicals
-                  </p>
-                  <p className="text-sm font-semibold text-[#004D49] mt-1">
-                    Students train directly inside Sri Raj Trust Hospital&apos;s
-                    live OPD, OT, ICU, and diagnostic labs.
-                  </p>
+                <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-[#E5E3DC] flex flex-wrap gap-2.5 sm:gap-3">
+                  <Link
+                    href="/book-appointment"
+                    className="inline-flex items-center justify-center rounded-full bg-[#005450] hover:bg-[#003D3A] text-white font-semibold px-5 sm:px-6 py-2 sm:py-2.5 text-xs sm:text-sm transition-colors"
+                  >
+                    Book OPD Appointment
+                  </Link>
+                  <Link
+                    href="/specialties"
+                    className="inline-flex items-center justify-center rounded-full border border-[#DCE6E1] hover:bg-[#EFF4F2] text-[#004D49] font-semibold px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm transition-colors"
+                  >
+                    Explore Specialties
+                  </Link>
                 </div>
               </div>
             </div>
