@@ -171,7 +171,7 @@ const SPECIAL_FEATURES = [
     tag: "Modern Equipment",
     title:
       "All modern equipment across laboratories, OT, radiology, pathology, and nursing skill labs.",
-    imageSrc: "/images/uploads/Image_20230102_0003.webp",
+    imageSrc: "/images/modern-equipment.jpg",
     color: "blue" as const,
   },
   {
