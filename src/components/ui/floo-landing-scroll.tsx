@@ -21,7 +21,6 @@ const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
 export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
   const trackRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
-  const [isDesktop, setIsDesktop] = useState(false);
   const [manualTab, setManualTab] = useState<"nursing" | "hospital" | null>(
     null
   );
@@ -31,9 +30,6 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
 
     const update = () => {
       raf = 0;
-      const desktop = window.innerWidth >= 1024;
-      setIsDesktop(desktop);
-      if (!desktop) return;
       const el = trackRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -56,10 +52,10 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
     };
   }, []);
 
-  const heroFade = isDesktop ? 1 - easeOut(range(progress, 0.04, 0.24)) : 1;
-  const heroLift = isDesktop ? -40 * easeOut(range(progress, 0.04, 0.26)) : 0;
-  const storyReveal = isDesktop ? easeOut(range(progress, 0.26, 0.44)) : 1;
-  const tabSwitch = isDesktop ? easeOut(range(progress, 0.62, 0.72)) : 0;
+  const heroFade = 1 - easeOut(range(progress, 0.04, 0.24));
+  const heroLift = -40 * easeOut(range(progress, 0.04, 0.26));
+  const storyReveal = easeOut(range(progress, 0.26, 0.44));
+  const tabSwitch = easeOut(range(progress, 0.62, 0.72));
   const activeTab: "nursing" | "hospital" =
     manualTab ?? (tabSwitch > 0.5 ? "hospital" : "nursing");
 
@@ -68,7 +64,6 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
     tab: "nursing" | "hospital"
   ) => {
     setManualTab(tab);
-    if (!isDesktop) return;
     const el = trackRef.current;
     if (!el) return;
     const total = Math.max(1, el.offsetHeight - window.innerHeight);
@@ -79,17 +74,15 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
   return (
     <section
       ref={trackRef}
-      className={`relative lg:h-[210vh] bg-[#F8F7F4] ${className}`}
+      className={`relative h-[185vh] lg:h-[210vh] bg-[#F8F7F4] ${className}`}
     >
-      <div className="lg:sticky lg:top-20 lg:h-[calc(100vh-5rem)] w-full lg:overflow-hidden">
+      <div className="sticky top-18 sm:top-20 h-[540px] sm:h-[600px] lg:h-[calc(100vh-5rem)] w-full overflow-hidden bg-[#003D3A]">
         {/* Phase 1: Full-bleed Hero Background + Left-Aligned Copy */}
-        <div className="relative min-h-[420px] sm:min-h-[480px] lg:h-full w-full overflow-hidden bg-[#003D3A] flex items-center py-14 lg:py-0">
+        <div className="relative h-full w-full overflow-hidden bg-[#003D3A] flex items-center">
           <div
             className="absolute inset-0 transition-transform duration-150 will-change-transform"
             style={{
-              transform: isDesktop
-                ? `scale(${(1 + 0.04 * range(progress, 0, 0.35)).toFixed(4)})`
-                : "none",
+              transform: `scale(${(1 + 0.04 * range(progress, 0, 0.35)).toFixed(4)})`,
             }}
           >
             <Image
@@ -139,14 +132,12 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
           </div>
         </div>
 
-        {/* Phase 2: Integrated Campus Story Panels (Normal flow on mobile, scroll-revealed overlay on desktop) */}
+        {/* Phase 2: Scroll-Revealed Integrated Campus Story Panels */}
         <div
-          className="relative lg:absolute lg:inset-0 z-20 bg-[#F8F7F4] lg:bg-[#F8F7F4]/95 lg:backdrop-blur-md flex flex-col justify-center py-8 lg:py-0"
+          className="absolute inset-0 z-20 bg-[#F8F7F4]/95 backdrop-blur-md flex flex-col justify-center py-4 lg:py-0"
           style={{
             opacity: storyReveal,
-            transform: isDesktop
-              ? `translateY(${((1 - storyReveal) * 28).toFixed(1)}px)`
-              : "none",
+            transform: `translateY(${((1 - storyReveal) * 28).toFixed(1)}px)`,
             pointerEvents: storyReveal < 0.25 ? "none" : "auto",
           }}
         >
