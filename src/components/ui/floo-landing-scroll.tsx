@@ -21,6 +21,7 @@ const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
 export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
   const trackRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(false);
   const [manualTab, setManualTab] = useState<"nursing" | "hospital" | null>(
     null
   );
@@ -30,6 +31,9 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
 
     const update = () => {
       raf = 0;
+      const desktop = window.innerWidth >= 1024;
+      setIsDesktop(desktop);
+      if (!desktop) return;
       const el = trackRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -52,10 +56,10 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
     };
   }, []);
 
-  const heroFade = 1 - easeOut(range(progress, 0.04, 0.24));
-  const heroLift = -40 * easeOut(range(progress, 0.04, 0.26));
-  const storyReveal = easeOut(range(progress, 0.26, 0.44));
-  const tabSwitch = easeOut(range(progress, 0.62, 0.72));
+  const heroFade = isDesktop ? 1 - easeOut(range(progress, 0.04, 0.24)) : 1;
+  const heroLift = isDesktop ? -40 * easeOut(range(progress, 0.04, 0.26)) : 0;
+  const storyReveal = isDesktop ? easeOut(range(progress, 0.26, 0.44)) : 1;
+  const tabSwitch = isDesktop ? easeOut(range(progress, 0.62, 0.72)) : 0;
   const activeTab: "nursing" | "hospital" =
     manualTab ?? (tabSwitch > 0.5 ? "hospital" : "nursing");
 
@@ -64,6 +68,7 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
     tab: "nursing" | "hospital"
   ) => {
     setManualTab(tab);
+    if (!isDesktop) return;
     const el = trackRef.current;
     if (!el) return;
     const total = Math.max(1, el.offsetHeight - window.innerHeight);
@@ -74,69 +79,74 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
   return (
     <section
       ref={trackRef}
-      className={`relative h-[190vh] sm:h-[210vh] bg-[#F8F7F4] ${className}`}
+      className={`relative lg:h-[210vh] bg-[#F8F7F4] ${className}`}
     >
-      <div className="sticky top-18 sm:top-20 h-[calc(100vh-4.5rem)] sm:h-[calc(100vh-5rem)] w-full overflow-hidden bg-[#003D3A]">
-        {/* Full-bleed Hero Background */}
-        <div
-          className="absolute inset-0 transition-transform duration-150 will-change-transform"
-          style={{
-            transform: `scale(${(1 + 0.04 * range(progress, 0, 0.35)).toFixed(4)})`,
-          }}
-        >
-          <Image
-            src="/images/nursing-students-hero.webp"
-            alt="Sri Raj Nursing and Paramedical Students"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[center_20%]"
-          />
+      <div className="lg:sticky lg:top-20 lg:h-[calc(100vh-5rem)] w-full lg:overflow-hidden">
+        {/* Phase 1: Full-bleed Hero Background + Left-Aligned Copy */}
+        <div className="relative min-h-[420px] sm:min-h-[480px] lg:h-full w-full overflow-hidden bg-[#003D3A] flex items-center py-14 lg:py-0">
           <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#002D2A]/95 via-[#003D3A]/80 to-[#003D3A]/25"
-          />
+            className="absolute inset-0 transition-transform duration-150 will-change-transform"
+            style={{
+              transform: isDesktop
+                ? `scale(${(1 + 0.04 * range(progress, 0, 0.35)).toFixed(4)})`
+                : "none",
+            }}
+          >
+            <Image
+              src="/images/nursing-students-hero.webp"
+              alt="Sri Raj Nursing and Paramedical Students"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-[center_20%]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-r from-[#002D2A]/95 via-[#003D3A]/80 to-[#003D3A]/25"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#002D2A]/75 via-transparent to-[#002D2A]/25"
+            />
+          </div>
+
           <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#002D2A]/75 via-transparent to-[#002D2A]/25"
-          />
-        </div>
+            className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center gap-4 sm:gap-5"
+            style={{
+              opacity: heroFade,
+              transform: `translateY(${heroLift.toFixed(1)}px)`,
+              pointerEvents: heroFade < 0.15 ? "none" : "auto",
+            }}
+          >
+            <h1 className="max-w-2xl text-3xl sm:text-5xl lg:text-6xl font-medium text-white leading-[1.08] tracking-tight drop-shadow-sm">
+              Compassionate care &amp; clinical nursing education in Patna.
+            </h1>
 
-        {/* Phase 1: Left-Aligned Hero Copy (Flexbox — zero overlap) */}
-        <div
-          className="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center gap-4 sm:gap-5"
-          style={{
-            opacity: heroFade,
-            transform: `translateY(${heroLift.toFixed(1)}px)`,
-            pointerEvents: heroFade < 0.15 ? "none" : "auto",
-          }}
-        >
-          <h1 className="max-w-2xl text-3xl sm:text-5xl lg:text-6xl font-medium text-white leading-[1.08] tracking-tight drop-shadow-sm">
-            Compassionate care &amp; clinical nursing education in Patna.
-          </h1>
-
-          <div className="pt-1 flex flex-wrap items-center gap-3">
-            <Link
-              href="/nursing-paramedical"
-              className="inline-flex items-center justify-center rounded-full bg-[#FFC776] hover:bg-[#f7b95e] text-[#004D49] font-bold px-6 py-3 text-sm sm:text-base shadow-md transition-colors"
-            >
-              Explore 15 Courses
-            </Link>
-            <Link
-              href="/book-appointment"
-              className="inline-flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold px-6 py-3 text-sm sm:text-base backdrop-blur-xs transition-colors"
-            >
-              Book OPD
-            </Link>
+            <div className="pt-1 flex flex-wrap items-center gap-3">
+              <Link
+                href="/nursing-paramedical"
+                className="inline-flex items-center justify-center rounded-full bg-[#FFC776] hover:bg-[#f7b95e] text-[#004D49] font-bold px-6 py-3 text-sm sm:text-base shadow-md transition-colors"
+              >
+                Explore 15 Courses
+              </Link>
+              <Link
+                href="/book-appointment"
+                className="inline-flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold px-6 py-3 text-sm sm:text-base backdrop-blur-xs transition-colors"
+              >
+                Book OPD
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* Phase 2: Scroll-Revealed Integrated Campus Story Panels */}
+        {/* Phase 2: Integrated Campus Story Panels (Normal flow on mobile, scroll-revealed overlay on desktop) */}
         <div
-          className="absolute inset-0 z-20 bg-[#F8F7F4]/95 backdrop-blur-md flex flex-col justify-start pt-4 pb-20 lg:justify-center lg:py-0"
+          className="relative lg:absolute lg:inset-0 z-20 bg-[#F8F7F4] lg:bg-[#F8F7F4]/95 lg:backdrop-blur-md flex flex-col justify-center py-8 lg:py-0"
           style={{
             opacity: storyReveal,
-            transform: `translateY(${((1 - storyReveal) * 28).toFixed(1)}px)`,
+            transform: isDesktop
+              ? `translateY(${((1 - storyReveal) * 28).toFixed(1)}px)`
+              : "none",
             pointerEvents: storyReveal < 0.25 ? "none" : "auto",
           }}
         >
