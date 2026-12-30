@@ -2,17 +2,22 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   CheckCircle2,
   AlertCircle,
   Loader2,
   Phone,
-  Building2,
+  BedDouble,
   Hospital,
   GraduationCap,
   CreditCard,
   Users,
   ArrowRight,
+  Clock,
+  Award,
+  BookOpenCheck,
+  X,
 } from "lucide-react";
 import { AnimatedFeatureCard } from "@/components/ui/feature-card-1";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
@@ -39,108 +44,156 @@ const ALL_COURSE_OPTIONS = [
 type CourseOption = (typeof ALL_COURSE_OPTIONS)[number];
 
 interface ProgramItem {
-  badge: string;
+  duration: string;
+  affiliation: string;
+  eligibility: string;
   title: string;
   optionValue: CourseOption;
   desc: string;
+  image: string;
 }
 
 const NURSING_PROGRAMS: ProgramItem[] = [
   {
-    badge: "3 Years • Bihar Nursing Council",
+    duration: "3 Years",
+    affiliation: "Bihar Nursing Council",
+    eligibility: "10+2 (40% aggregate)",
     title: "GNM (General Nursing & Midwifery)",
     optionValue: "GNM (General Nursing & Midwifery)",
-    desc: "10+2 (40% aggregate). Includes ICU, maternity, and surgical ward rotations.",
+    desc: "Includes ICU, maternity, and surgical ward rotations inside our 24/7 hospital.",
+    image: "/images/skills-lab.png",
   },
   {
-    badge: "2 Years • Bihar Nursing Council",
+    duration: "2 Years",
+    affiliation: "Bihar Nursing Council",
+    eligibility: "10+2 (Any Stream)",
     title: "ANM (Auxiliary Nurse Midwifery)",
     optionValue: "ANM (Auxiliary Nurse Midwifery)",
-    desc: "10+2 in any stream. Maternal-child health, immunization, and community clinics.",
+    desc: "Maternal-child health, immunization, and community clinics with ward practice.",
+    image: "/images/nursing-students-hero.webp",
   },
   {
-    badge: "4 Years • Degree",
+    duration: "4 Years",
+    affiliation: "Degree Program",
+    eligibility: "10+2 Science (PCB)",
     title: "B.Sc. Nursing",
     optionValue: "B.Sc. Nursing",
     desc: "Undergraduate nursing degree with supervised hospital clinical training.",
+    image: "/images/institute-library.jpg",
   },
 ];
 
 const PARAMEDICAL_DEGREE_PROGRAMS: ProgramItem[] = [
   {
-    badge: "Degree • AKU Affiliated",
+    duration: "Degree",
+    affiliation: "AKU Affiliated",
+    eligibility: "10+2 Science (PCB / PCM)",
     title: "Bachelor in Medical Lab. Technology (BMLT)",
     optionValue: "BMLT (Bachelor in Medical Lab. Technology)",
     desc: "Clinical pathology, hematology, microbiology, and biochemistry training.",
+    image: "/images/modern-equipment.jpg",
   },
   {
-    badge: "Degree • Rehab",
+    duration: "Degree",
+    affiliation: "AKU / Rehab",
+    eligibility: "10+2 Science (PCB)",
     title: "Bachelor in Physiotherapy Technology (BPT)",
     optionValue: "BPT (Bachelor in Physiotherapy Technology)",
     desc: "Orthopedic, neurological, and post-surgical physical rehabilitation.",
+    image: "/images/departments/Physiotherapy.webp",
   },
   {
-    badge: "Degree • Imaging",
+    duration: "Degree",
+    affiliation: "Imaging Sciences",
+    eligibility: "10+2 Science (PCB / PCM)",
     title: "Bachelor in Radiology & Imaging Technology (BRIT)",
     optionValue: "BRIT (Bachelor in Radiology & Imaging Technology)",
     desc: "Diagnostic radiography, X-Ray, and medical imaging workflows.",
+    image: "/images/departments/Polytrauma-900x604.webp",
   },
   {
-    badge: "Degree • Management",
+    duration: "Degree",
+    affiliation: "Hospital Management",
+    eligibility: "10+2 (Any Stream)",
     title: "Bachelor of Hospital Management (BHM)",
     optionValue: "BHM (Bachelor of Hospital Management)",
     desc: "Hospital operations, patient administration, and healthcare management.",
+    image: "/images/hospital-building-bg.jpg",
   },
   {
-    badge: "Degree • Therapy",
+    duration: "Degree",
+    affiliation: "Rehabilitation Therapy",
+    eligibility: "10+2 Science (PCB)",
     title: "Bachelor of Occupational Therapy (BOPT)",
     optionValue: "BOPT (Bachelor of Occupational Therapy)",
     desc: "Therapeutic rehabilitation for daily living and functional recovery.",
+    image: "/images/departments/Orthopedics-750x604.webp",
   },
   {
-    badge: "4 Years • Degree",
+    duration: "4 Years",
+    affiliation: "Degree • Surgical OT",
+    eligibility: "10+2 Science (PCB / PCM)",
     title: "Bachelor in Operation Technology (BOTT)",
     optionValue: "BOTT (Bachelor in Operation Technology)",
     desc: "4-year undergraduate degree covering operation theatre management, surgical instrumentation, sterilization, and anaesthesia assistance.",
+    image: "/images/emergency-wing.png",
   },
 ];
 
 const PARAMEDICAL_DIPLOMA_PROGRAMS: ProgramItem[] = [
   {
-    badge: "Diploma • Lab",
+    duration: "Diploma",
+    affiliation: "Diagnostic Lab",
+    eligibility: "10+2 Science",
     title: "Diploma in Medical Laboratory Technology (DMLT)",
     optionValue: "DMLT (Diploma in Medical Laboratory Technology)",
     desc: "Practical hematology and diagnostic sample analysis in hospital labs.",
+    image: "/images/modern-equipment.jpg",
   },
   {
-    badge: "Diploma • Surgical",
+    duration: "Diploma",
+    affiliation: "Surgical OT",
+    eligibility: "10+2 Science",
     title: "Diploma in Operation Theatre Assistant (DOTA)",
     optionValue: "DOTA (Diploma in Operation Theatre Assistant)",
     desc: "OT preparation, instrument sterilization, and surgical assistance.",
+    image: "/images/emergency-wing.png",
   },
   {
-    badge: "Diploma • Rehab",
+    duration: "Diploma",
+    affiliation: "Physiotherapy",
+    eligibility: "10+2 Science",
     title: "Diploma in Physiotherapy Technology (DPT)",
     optionValue: "DPT (Diploma in Physiotherapy Technology)",
     desc: "Electrotherapy, exercise therapy, and trauma mobility support.",
+    image: "/images/departments/Physiotherapy.webp",
   },
   {
-    badge: "Diploma • X-Ray",
+    duration: "Diploma",
+    affiliation: "Radiology & X-Ray",
+    eligibility: "10+2 Science",
     title: "Diploma in Radiology & Imaging Technology (DMRT)",
     optionValue: "DMRT (Diploma in Radiology & Imaging / X-Ray)",
     desc: "X-Ray positioning, digital imaging, and radiation safety.",
+    image: "/images/departments/Polytrauma-900x604.webp",
   },
   {
-    badge: "Diploma • Public Health",
+    duration: "Diploma",
+    affiliation: "Public Health",
+    eligibility: "10+2 (Any Stream)",
     title: "Diploma in Sanitary Inspector (DSI)",
     optionValue: "DSI (Diploma in Sanitary Inspector)",
     desc: "Hospital hygiene, infection control, and public sanitation.",
+    image: "/images/departments/medicine.webp",
   },
   {
-    badge: "Certificate",
+    duration: "Certificate",
+    affiliation: "Clinical Support",
+    eligibility: "10th / 10+2",
     title: "Certificate in Medical Dresser (CMD)",
     optionValue: "CMD (Certificate in Medical Dresser)",
     desc: "First-aid, wound dressing, and outpatient dressing room support.",
+    image: "/images/departments/GENERAL-SURGERY.webp",
   },
 ];
 
@@ -197,13 +250,13 @@ const SPECIAL_FEATURES = [
 
 const INSTITUTE_FACILITIES = [
   {
-    icon: Building2,
+    icon: BedDouble,
     title: "Separate Hostels for Boys & Girls",
     desc: "Safe, well-managed, and separate hostel facilities available for both boys and girls so outstation students can focus on their studies comfortably.",
   },
   {
     icon: Hospital,
-    title: "Own Hospital for Practical Training",
+    title: "Practical Training at Our Own Hospital",
     desc: "Unlike standalone colleges, students practice directly in Sri Raj Trust's own 24/7 multispecialty hospital across OPD, ICU, OT, and diagnostic labs.",
   },
   {
@@ -244,6 +297,9 @@ export function NursingParamedicalView() {
   const [wing, setWing] = useState<
     "nursing" | "paramedical-degree" | "paramedical-diploma"
   >("nursing");
+  const [selectedProgram, setSelectedProgram] = useState<ProgramItem | null>(
+    null
+  );
   const [studentName, setStudentName] = useState("");
   const [phone, setPhone] = useState("");
   const [course, setCourse] = useState<string>(ALL_COURSE_OPTIONS[0]);
@@ -351,119 +407,258 @@ export function NursingParamedicalView() {
 
       {/* Student Facilities: Hostels, Own Hospital, BSCC */}
       <ScrollReveal>
-        <section className="space-y-6">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-[#005450]">
-            Campus &amp; Student Support
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#004D49] mt-1">
-            Hostels, Practical Hospital &amp; Bihar Student Credit Card
-          </h2>
-        </div>
+        <section className="space-y-8">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+              Campus &amp; Student Support
+            </p>
+            <h2 className="text-2xl sm:text-4xl font-bold text-[#004D49]">
+              Hostels, Practical Hospital &amp; Bihar Student Credit Card
+            </h2>
+            <div className="mx-auto w-16 h-1 rounded-full bg-gradient-to-r from-[#005450] to-emerald-500" />
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {INSTITUTE_FACILITIES.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className="bg-white rounded-xl border border-[#E5E3DC] p-6 shadow-xs space-y-3 text-center flex flex-col items-center"
-              >
-                <div className="w-11 h-11 rounded-lg bg-[#EFF4F2] text-[#005450] flex items-center justify-center">
-                  <Icon className="w-5 h-5" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {INSTITUTE_FACILITIES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="group relative bg-gradient-to-b from-white to-[#F3F8F5] rounded-2xl border border-[#DCE6E1] p-7 shadow-xs hover:-translate-y-1.5 hover:shadow-lg hover:border-[#005450]/35 transition-all duration-300 text-center flex flex-col items-center space-y-4 overflow-hidden"
+                >
+                  <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#005450] via-emerald-500 to-[#005450] opacity-75 group-hover:opacity-100 transition-opacity" />
+                  <div className="w-14 h-14 rounded-2xl bg-[#EFF4F2] border border-[#DCE6E1] text-[#005450] group-hover:bg-[#005450] group-hover:text-white group-hover:scale-110 transition-all duration-300 flex items-center justify-center shadow-xs">
+                    <Icon className="w-7 h-7" />
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-bold text-[#004D49] leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {item.desc}
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold text-[#004D49]">
-                  {item.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
         </section>
       </ScrollReveal>
 
       {/* Courses */}
       <ScrollReveal>
-        <section id="courses-offered" className="space-y-6 scroll-mt-24">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#004D49]">
+        <section id="courses-offered" className="space-y-8 scroll-mt-24">
+          <div className="flex flex-col items-center text-center max-w-3xl mx-auto space-y-3">
+            <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+              Build Your Future In Healthcare
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#004D49]">
               Courses Offered (Est. 2013)
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
-              Bihar Nursing Council recognized &amp; AKU affiliated programs.
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Bihar Nursing Council recognized &amp; Aryabhatta Knowledge
+              University (AKU) affiliated programs combining classroom theory
+              with live hospital training.
             </p>
+            <div className="w-20 h-1 rounded-full bg-gradient-to-r from-[#005450] to-emerald-500" />
           </div>
 
-          <div className="inline-flex flex-wrap gap-1.5 bg-white p-1.5 rounded-xl border border-[#E5E3DC] self-start">
-            <button
-              type="button"
-              onClick={() => setWing("nursing")}
-              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
-                wing === "nursing"
-                  ? "bg-[#005450] text-white"
-                  : "text-slate-700 hover:text-[#005450]"
-              }`}
-            >
-              Nursing (3)
-            </button>
-            <button
-              type="button"
-              onClick={() => setWing("paramedical-degree")}
-              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
-                wing === "paramedical-degree"
-                  ? "bg-[#005450] text-white"
-                  : "text-slate-700 hover:text-[#005450]"
-              }`}
-            >
-              Paramedical Degree (6)
-            </button>
-            <button
-              type="button"
-              onClick={() => setWing("paramedical-diploma")}
-              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
-                wing === "paramedical-diploma"
-                  ? "bg-[#005450] text-white"
-                  : "text-slate-700 hover:text-[#005450]"
-              }`}
-            >
-              Diploma &amp; Certificate (6)
-            </button>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {programs.map((prog) => (
+          <div className="flex justify-center">
             <div
-              key={prog.title}
-              className="bg-white rounded-xl border border-[#E5E3DC] p-5 shadow-xs flex flex-col justify-between text-center"
+              role="tablist"
+              aria-label="Course Categories"
+              className="inline-flex flex-wrap justify-center gap-1.5 bg-white p-1.5 rounded-2xl border border-[#DCE6E1] shadow-xs"
             >
-              <div className="space-y-2">
-                <p className="text-xs font-bold text-[#005450]">{prog.badge}</p>
-                <h3 className="text-base sm:text-lg font-bold text-[#004D49]">
-                  {prog.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  {prog.desc}
+              <button
+                type="button"
+                role="tab"
+                aria-selected={wing === "nursing"}
+                onClick={() => setWing("nursing")}
+                className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] ${
+                  wing === "nursing"
+                    ? "bg-[#005450] text-white shadow-sm"
+                    : "text-slate-700 hover:text-[#005450] hover:bg-[#EFF4F2]/60"
+                }`}
+              >
+                Nursing (3)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={wing === "paramedical-degree"}
+                onClick={() => setWing("paramedical-degree")}
+                className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] ${
+                  wing === "paramedical-degree"
+                    ? "bg-[#005450] text-white shadow-sm"
+                    : "text-slate-700 hover:text-[#005450] hover:bg-[#EFF4F2]/60"
+                }`}
+              >
+                Paramedical Degree (6)
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={wing === "paramedical-diploma"}
+                onClick={() => setWing("paramedical-diploma")}
+                className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] ${
+                  wing === "paramedical-diploma"
+                    ? "bg-[#005450] text-white shadow-sm"
+                    : "text-slate-700 hover:text-[#005450] hover:bg-[#EFF4F2]/60"
+                }`}
+              >
+                Diploma &amp; Certificate (6)
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {programs.map((prog) => (
+              <article
+                key={prog.title}
+                className="group bg-white rounded-2xl border border-[#DCE6E1] shadow-xs hover:-translate-y-1 hover:shadow-lg hover:border-[#005450]/35 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+              >
+                <div>
+                  <div className="relative h-36 w-full bg-[#EFF4F2] overflow-hidden">
+                    <Image
+                      src={prog.image}
+                      alt={prog.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#002D2A]/55 via-transparent to-transparent"
+                    />
+                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 text-[#004D49] text-[11px] font-bold shadow-xs">
+                      <Clock className="w-3 h-3 text-emerald-700" />
+                      {prog.duration}
+                    </span>
+                  </div>
+                  <div className="h-1 w-full bg-gradient-to-r from-[#005450] via-emerald-500 to-[#005450]" />
+
+                  <div className="p-5 sm:p-6 text-center space-y-2.5">
+                    <p className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+                      <Award className="w-3.5 h-3.5" />
+                      <span>{prog.affiliation}</span>
+                    </p>
+                    <h3 className="text-lg sm:text-xl font-bold text-[#004D49] leading-snug">
+                      {prog.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {prog.desc}
+                    </p>
+                    <p className="pt-1 text-[11px] sm:text-xs font-semibold text-[#005450] bg-[#EFF4F2]/70 rounded-lg py-1.5 px-3 inline-block">
+                      Eligibility: {prog.eligibility}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProgram(prog)}
+                    className="text-xs font-semibold text-[#005450] hover:text-[#003D3A] underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] rounded"
+                  >
+                    View Course Details
+                  </button>
+                  <a
+                    href="#admission-inquiry"
+                    onClick={() => setCourse(prog.optionValue)}
+                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#005450] hover:bg-[#003D3A] text-white text-xs font-semibold transition-colors shadow-xs"
+                  >
+                    <span>Apply Now</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </ScrollReveal>
+
+      {selectedProgram && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="course-modal-title"
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setSelectedProgram(null)}
+        >
+          <div
+            className="bg-white rounded-2xl border border-[#DCE6E1] max-w-lg w-full overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative h-44 w-full bg-[#EFF4F2]">
+              <Image
+                src={selectedProgram.image}
+                alt={selectedProgram.title}
+                fill
+                className="object-cover"
+              />
+              <button
+                type="button"
+                onClick={() => setSelectedProgram(null)}
+                aria-label="Close course details"
+                className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 text-[#004D49] flex items-center justify-center shadow-sm hover:bg-white"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-6 space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-2.5 py-1 rounded-md bg-[#EFF4F2] text-[#005450] text-xs font-bold">
+                  {selectedProgram.duration}
+                </span>
+                <span className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 text-xs font-bold">
+                  {selectedProgram.affiliation}
+                </span>
+              </div>
+              <h3
+                id="course-modal-title"
+                className="text-xl font-bold text-[#004D49]"
+              >
+                {selectedProgram.title}
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {selectedProgram.desc}
+              </p>
+              <div className="rounded-xl bg-[#F8F7F4] border border-[#E5E3DC] p-4 space-y-2 text-xs sm:text-sm text-[#004D49]">
+                <p className="flex items-center gap-2 font-semibold">
+                  <BookOpenCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <span>Eligibility: {selectedProgram.eligibility}</span>
+                </p>
+                <p className="flex items-center gap-2 font-semibold">
+                  <Hospital className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <span>Practical Training: Own 24/7 Multispecialty Hospital</span>
+                </p>
+                <p className="flex items-center gap-2 font-semibold">
+                  <CreditCard className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <span>Bihar Student Credit Card (BSCC) &amp; Hostels Available</span>
                 </p>
               </div>
-              <div className="mt-5 pt-3 border-t border-slate-100 flex justify-center">
+              <div className="pt-2 flex justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProgram(null)}
+                  className="px-4 py-2 rounded-full border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                >
+                  Close
+                </button>
                 <a
                   href="#admission-inquiry"
-                  onClick={() => setCourse(prog.optionValue)}
-                  className="px-4 py-1.5 rounded-full bg-[#EFF4F2] hover:bg-[#005450] text-[#005450] hover:text-white text-xs font-semibold transition-colors"
+                  onClick={() => {
+                    setCourse(selectedProgram.optionValue);
+                    setSelectedProgram(null);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-6 py-2 rounded-full bg-[#005450] hover:bg-[#003D3A] text-white text-xs sm:text-sm font-semibold"
                 >
-                  Apply Now
+                  <span>Apply Now</span>
+                  <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
             </div>
-          ))}
+          </div>
         </div>
-        </section>
-      </ScrollReveal>
+      )}
 
       {/* Student Testimonials */}
       <ScrollReveal>
