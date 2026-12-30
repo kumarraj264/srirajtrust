@@ -142,16 +142,28 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
 
         {/* Phase 2: Scroll-Revealed Integrated Campus Story Panels */}
         <div
-          className="absolute inset-0 z-20 bg-[#F8F7F4]/95 backdrop-blur-md flex flex-col justify-center py-4 lg:py-0"
+          className="absolute inset-0 z-20 overflow-hidden bg-[#002D2A] flex flex-col justify-center py-4 lg:py-0"
           style={{
             opacity: storyReveal,
             transform: `translateY(${((1 - storyReveal) * 28).toFixed(1)}px)`,
             pointerEvents: storyReveal < 0.25 ? "none" : "auto",
           }}
         >
-          <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-3 sm:space-y-6">
+          <Image
+            src="/images/hospital-building-bg.jpg"
+            alt="Sri Raj Trust Hospital Building"
+            fill
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[#002D2A]/65 backdrop-blur-[2px]"
+          />
+
+          <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-3 sm:space-y-6">
             <div className="text-center max-w-2xl mx-auto">
-              <h2 className="text-xl sm:text-4xl font-medium text-[#004D49]">
+              <h2 className="text-xl sm:text-4xl font-medium text-white drop-shadow-sm">
                 One integrated campus for care &amp; training
               </h2>
             </div>
