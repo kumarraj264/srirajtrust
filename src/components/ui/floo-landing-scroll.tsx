@@ -24,22 +24,20 @@ const CSS = `
 .fld-body{width:1440px;height:3636px;margin:0 auto;position:relative;font-family:var(--font-sans),system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;background:#f8f7f4}
 .fld .stage{position:sticky;top:var(--st,0px);width:1440px;height:1036px;overflow:hidden}
 .fld .serif{font-family:var(--font-serif),Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.03em}
-.fld .sky{position:absolute;inset:0;background:linear-gradient(180deg,#dceef5 0%,#eef6f4 55%,#f8f7f4 100%);pointer-events:none}
-.fld .hero{position:absolute;left:16px;top:16px;width:1408px;height:1000px;border-radius:32px;overflow:hidden;background:#dceef5;z-index:2;border:1px solid #dce6e1}
+.fld .sky{position:absolute;inset:0;background:url(/images/nursing-students-hero.webp) center 20%/cover no-repeat;pointer-events:none}
+.fld .hero{position:absolute;left:16px;top:16px;width:1408px;height:1000px;border-radius:32px;overflow:hidden;background:#003d3a;z-index:2;border:1px solid #dce6e1}
 .fld .scene{position:absolute;left:0;top:0;width:1408px;height:1000px;transform-origin:50% 100%}
-.fld .grass{position:absolute;left:0;right:0;bottom:0;height:360px;background:linear-gradient(180deg,rgba(239,244,242,0) 0%,rgba(220,235,229,0.75) 45%,#005450 100%);z-index:3;pointer-events:none}
-.fld .badge{position:absolute;left:0;right:0;margin:0 auto;width:max-content;top:88px;height:34px;padding:0 16px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dce6e1;border-radius:999px;font-size:13px;font-weight:600;color:#005450;white-space:nowrap;z-index:4;box-shadow:0 2px 8px rgba(0,77,73,.06)}
-.fld .h1{position:absolute;left:0;right:0;top:148px;text-align:center;font-size:70px;line-height:76px;color:#004d49;z-index:4}
+.fld .grass{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,45,42,0.9) 0%,rgba(0,61,58,0.72) 44%,rgba(0,61,58,0.22) 76%,rgba(0,61,58,0.12) 100%),linear-gradient(180deg,rgba(0,45,42,0.2) 0%,rgba(0,45,42,0) 45%,rgba(0,45,42,0.55) 100%);z-index:3;pointer-events:none}
+.fld .badge{position:absolute;left:72px;top:220px;width:max-content;height:36px;padding:0 16px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.95);border:1px solid #dce6e1;border-radius:999px;font-size:13px;font-weight:700;color:#005450;white-space:nowrap;z-index:4;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.fld .h1{position:absolute;left:72px;top:284px;max-width:680px;text-align:left;font-size:74px;line-height:80px;color:#ffffff;z-index:4;text-shadow:0 4px 24px rgba(0,0,0,.28)}
 .fld .h1 span,.fld .h2 span{display:block}
-.fld .cta{position:absolute;left:0;right:0;margin:0 auto;top:402px;width:210px;height:54px;border-radius:999px;background:var(--btn);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600;z-index:4;cursor:pointer;text-decoration:none;box-shadow:0 8px 20px -8px rgba(0,84,80,.45)}
-.fld .h2{position:absolute;left:0;right:0;top:130px;text-align:center;font-size:50px;line-height:54px;color:#004d49;z-index:4;opacity:0}
-.fld .crm{position:absolute;left:244px;top:492px;width:920px;height:460px;border-radius:24px;background:#fff;border:1px solid #dce6e1;z-index:4;box-shadow:0 28px 60px -24px rgba(0,77,73,.28);overflow:hidden;display:flex;flex-direction:column}
-.fld .crm-img{position:relative;flex:1;width:100%;overflow:hidden;background:#eff4f2}
-.fld .crm-img img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
-.fld .crm-bar{height:64px;padding:0 24px;background:#fff;border-top:1px solid #e5e3dc;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.fld .crm-bar b{font-size:15px;font-weight:700;color:#004d49;display:block}
-.fld .crm-bar small{font-size:12.5px;color:#475569;display:block}
-.fld .crm-pill{padding:6px 14px;border-radius:999px;background:#eff4f2;color:#005450;font-size:12px;font-weight:700;white-space:nowrap}
+.fld .cta{position:absolute;left:72px;top:560px;width:220px;height:56px;border-radius:999px;background:#ffc776;color:#004d49;display:grid;place-items:center;font-size:15px;font-weight:700;z-index:4;cursor:pointer;text-decoration:none;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.fld .h2{position:absolute;left:0;right:0;top:130px;text-align:center;font-size:50px;line-height:54px;color:#ffffff;z-index:4;opacity:0;text-shadow:0 4px 20px rgba(0,0,0,.35)}
+.fld .crm{position:absolute;left:72px;top:648px;width:540px;border-radius:16px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border:1px solid #dce6e1;z-index:4;box-shadow:0 20px 45px -20px rgba(0,0,0,.35);overflow:hidden}
+.fld .crm-bar{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.fld .crm-bar b{font-size:14px;font-weight:700;color:#004d49;display:block}
+.fld .crm-bar small{font-size:12px;color:#475569;display:block;margin-top:2px}
+.fld .crm-pill{padding:6px 12px;border-radius:999px;background:#eff4f2;color:#005450;font-size:12px;font-weight:700;white-space:nowrap}
 .fld .hint{position:absolute;left:0;right:0;margin:0 auto;top:946px;width:24px;height:36px;border:2px solid rgba(255,255,255,.92);border-radius:12px;z-index:5;opacity:0}
 .fld .hint i{position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:fldWheel 1.6s cubic-bezier(.5,0,.3,1) infinite}
 @keyframes fldWheel{0%{transform:translateY(0);opacity:0}25%{opacity:1}70%{transform:translateY(9px);opacity:0}100%{opacity:0}}
@@ -76,15 +74,12 @@ const MARKUP = `
     <div class="scene" id="scene">
       <div class="sky"></div>
       <div class="crm" id="crm">
-        <div class="crm-img">
-          <img src="/images/nursing-students-hero.webp" alt="Sri Raj Nursing &amp; Paramedical Students" />
-        </div>
         <div class="crm-bar">
           <div>
             <b>Sri Raj Nursing &amp; Paramedical Institute • Est. 2013</b>
-            <small>Least Investment, Best Performance • Separate Boys &amp; Girls Hostels • BSCC Loan Support</small>
+            <small>Least Investment, Best Performance • Hostels &amp; BSCC Loan</small>
           </div>
-          <span class="crm-pill">15 Accredited Courses</span>
+          <span class="crm-pill">15 Courses</span>
         </div>
       </div>
       <div class="grass"></div>
