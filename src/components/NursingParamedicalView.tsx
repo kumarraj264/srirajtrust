@@ -182,6 +182,14 @@ const SPECIAL_FEATURES = [
     imageSrc: "/images/uploads/IMG-20240426-WA0003.webp",
     color: "orange" as const,
   },
+  {
+    index: "006",
+    tag: "LIBRARY AVAILABLE",
+    title:
+      "Well-stocked nursing and paramedical library with textbooks, reference journals, and quiet study space.",
+    imageSrc: "/images/nursing-students-hero.webp",
+    color: "purple" as const,
+  },
 ];
 
 const INSTITUTE_FACILITIES = [
@@ -322,31 +330,17 @@ export function NursingParamedicalView() {
             </span>
           </div>
 
-          <div className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {SPECIAL_FEATURES.slice(0, 2).map((feat) => (
-                <AnimatedFeatureCard
-                  key={feat.index}
-                  index={feat.index}
-                  tag={feat.tag}
-                  title={feat.title}
-                  imageSrc={feat.imageSrc}
-                  color={feat.color}
-                />
-              ))}
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {SPECIAL_FEATURES.slice(2).map((feat) => (
-                <AnimatedFeatureCard
-                  key={feat.index}
-                  index={feat.index}
-                  tag={feat.tag}
-                  title={feat.title}
-                  imageSrc={feat.imageSrc}
-                  color={feat.color}
-                />
-              ))}
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {SPECIAL_FEATURES.map((feat) => (
+              <AnimatedFeatureCard
+                key={feat.index}
+                index={feat.index}
+                tag={feat.tag}
+                title={feat.title}
+                imageSrc={feat.imageSrc}
+                color={feat.color}
+              />
+            ))}
           </div>
         </div>
         </section>
