@@ -52,24 +52,26 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
     };
   }, []);
 
-  const heroFade = 1 - easeOut(range(progress, 0.04, 0.24));
-  const heroLift = -40 * easeOut(range(progress, 0.04, 0.26));
-  const storyReveal = easeOut(range(progress, 0.26, 0.44));
+  const heroFade = 1 - easeOut(range(progress, 0.04, 0.28));
+  const heroLift = -40 * easeOut(range(progress, 0.04, 0.3));
+  const storyReveal = easeOut(range(progress, 0.28, 0.56));
+  const bgFade = 1 - easeOut(range(progress, 0.65, 1.0));
 
   return (
     <section
       ref={trackRef}
-      className={`relative h-[175dvh] lg:h-[210vh] bg-[#F8F7F4] ${className}`}
+      className={`relative h-[145dvh] lg:h-[160vh] bg-white ${className}`}
     >
       <div
         ref={stickyRef}
-        className="sticky top-18 sm:top-20 h-[calc(100dvh-8rem)] sm:h-[calc(100dvh-8.5rem)] lg:h-[calc(100vh-5rem)] w-full overflow-hidden bg-[#003D3A]"
+        className="sticky top-18 sm:top-20 h-[calc(100dvh-8rem)] sm:h-[calc(100dvh-8.5rem)] lg:h-[calc(100vh-5rem)] w-full overflow-hidden bg-white"
       >
-        {/* Phase 1: Full-bleed background photo + gradient overlay on both mobile and desktop */}
-        <div className="relative h-full w-full overflow-hidden bg-[#003D3A] flex items-end md:items-center">
+        {/* Phase 1: Full-bleed background photo + gradient overlay that fades out smoothly at end of scroll */}
+        <div className="relative h-full w-full overflow-hidden flex items-end md:items-center">
           <div
-            className="absolute inset-0 w-full overflow-hidden transition-transform duration-150 will-change-transform"
+            className="absolute inset-0 w-full overflow-hidden bg-[#003D3A] transition-transform duration-150 will-change-transform"
             style={{
+              opacity: bgFade,
               transform: `scale(${(1 + 0.04 * range(progress, 0, 0.35)).toFixed(4)})`,
             }}
           >
@@ -122,16 +124,25 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
 
         {/* Phase 2: Scroll-Revealed Integrated Campus Story Cards hovering over the Hero Photo */}
         <div
-          className="absolute inset-0 z-20 overflow-hidden bg-[#002D2A]/45 backdrop-blur-[2px] flex flex-col justify-center py-4 lg:py-0"
+          className="absolute inset-0 z-20 overflow-hidden flex flex-col justify-center py-4 lg:py-0"
           style={{
             opacity: storyReveal,
             transform: `translateY(${((1 - storyReveal) * 32).toFixed(1)}px)`,
             pointerEvents: storyReveal < 0.25 ? "none" : "auto",
           }}
         >
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[#002D2A]/45 backdrop-blur-[2px]"
+            style={{ opacity: bgFade }}
+          />
           <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-3 sm:space-y-6">
             <div className="text-center max-w-2xl mx-auto">
-              <h2 className="text-xl sm:text-4xl font-medium text-white drop-shadow-md">
+              <h2
+                className={`text-xl sm:text-4xl font-medium transition-colors duration-300 ${
+                  bgFade > 0.45 ? "text-white drop-shadow-md" : "text-[#004D49]"
+                }`}
+              >
                 One integrated campus for care &amp; training
               </h2>
             </div>
