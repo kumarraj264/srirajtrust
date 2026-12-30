@@ -9,6 +9,17 @@
   --color-muted: var(--surface-sage);
   --color-muted-foreground: #64748b;
   --color-border: #e5e3dc;
+  --spacing-container: 1280px;
+  --animate-marquee: marquee var(--duration, 40s) linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap, 1rem)));
+  }
 }
 
 :root {

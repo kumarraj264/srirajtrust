@@ -6,7 +6,6 @@ import {
   AlertCircle,
   Loader2,
   Phone,
-  Quote,
   Building2,
   Hospital,
   GraduationCap,
@@ -14,6 +13,7 @@ import {
 } from "lucide-react";
 import { AnimatedFeatureCard } from "@/components/ui/feature-card-1";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { TestimonialsSection } from "@/components/ui/testimonials-with-marquee";
 
 const ALL_COURSE_OPTIONS = [
   "GNM (General Nursing & Midwifery)",
@@ -464,35 +464,18 @@ export function NursingParamedicalView() {
 
       {/* Student Testimonials */}
       <ScrollReveal>
-        <section className="space-y-6">
-        <div className="text-center max-w-2xl mx-auto">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-[#005450]">
-            Our Students Testimonial
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-medium text-[#004D49] mt-1">
-            Voices from Sri Raj Paramedical &amp; Nursing Institute
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {STUDENT_TESTIMONIALS.map((t) => (
-            <article
-              key={t.name}
-              className="bg-white rounded-xl border border-[#E5E3DC] p-6 sm:p-8 flex flex-col items-center text-center gap-3 shadow-xs"
-            >
-              <Quote className="w-7 h-7 text-[#005450]/30 shrink-0" />
-              <div className="space-y-3">
-                <p className="text-sm text-[#004D49]/85 leading-relaxed">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <p className="text-xs font-bold text-[#004D49]">
-                  {t.name} &bull; {t.batch}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-        </section>
+        <TestimonialsSection
+          eyebrow="Our Students Testimonial"
+          title="Voices from Sri Raj Paramedical & Nursing Institute"
+          description="Hear directly from our alumni and current batches about practical hospital training, faculty support, and campus life."
+          testimonials={STUDENT_TESTIMONIALS.map((t) => ({
+            author: {
+              name: t.name,
+              handle: t.batch,
+            },
+            text: t.quote,
+          }))}
+        />
       </ScrollReveal>
 
       {/* Admission Inquiry Form */}
