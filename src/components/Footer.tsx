@@ -95,26 +95,6 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <a
-                  href={HOSPITAL_INFO.groupInstitutions[0].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
-                >
-                  Sri Raj Nursing Institute
-                </a>
-              </li>
-              <li>
-                <a
-                  href={HOSPITAL_INFO.groupInstitutions[1].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
-                >
-                  Sri Raj Paramedical Institute
-                </a>
-              </li>
-              <li>
                 <Link
                   href="/gallery"
                   className="hover:text-white transition-colors"
