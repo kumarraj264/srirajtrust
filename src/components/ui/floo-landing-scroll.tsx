@@ -100,7 +100,7 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
             }}
           >
             <h1 className="max-w-2xl text-3xl sm:text-5xl lg:text-6xl font-medium text-white leading-[1.08] tracking-tight drop-shadow-sm">
-              Compassionate care &amp; clinical nursing education in Patna.
+              Compassionate Care &amp; Clinical Nursing Education In Patna.
             </h1>
 
             <div className="pt-1 flex flex-wrap items-center gap-3">
