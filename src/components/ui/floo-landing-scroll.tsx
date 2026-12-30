@@ -20,6 +20,7 @@ const easeOut = (x: number) => 1 - Math.pow(1 - x, 3);
 
 export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
   const trackRef = useRef<HTMLElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
   const [manualTab, setManualTab] = useState<"nursing" | "hospital" | null>(
     null
@@ -31,10 +32,12 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
     const update = () => {
       raf = 0;
       const el = trackRef.current;
-      if (!el) return;
+      const sticky = stickyRef.current;
+      if (!el || !sticky) return;
       const rect = el.getBoundingClientRect();
-      const total = Math.max(1, el.offsetHeight - window.innerHeight);
-      const scrolled = clamp01(-rect.top / total);
+      const topOffset = window.innerWidth >= 640 ? 80 : 72;
+      const total = Math.max(1, el.offsetHeight - sticky.offsetHeight);
+      const scrolled = clamp01((topOffset - rect.top) / total);
       setProgress(scrolled);
     };
 
@@ -65,22 +68,27 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
   ) => {
     setManualTab(tab);
     const el = trackRef.current;
-    if (!el) return;
-    const total = Math.max(1, el.offsetHeight - window.innerHeight);
-    const top = el.offsetTop + total * targetProgress;
+    const sticky = stickyRef.current;
+    if (!el || !sticky) return;
+    const topOffset = window.innerWidth >= 640 ? 80 : 72;
+    const total = Math.max(1, el.offsetHeight - sticky.offsetHeight);
+    const top = el.offsetTop - topOffset + total * targetProgress;
     window.scrollTo({ top, behavior: "smooth" });
   };
 
   return (
     <section
       ref={trackRef}
-      className={`relative h-[185vh] lg:h-[210vh] bg-[#F8F7F4] ${className}`}
+      className={`relative h-[175dvh] lg:h-[210vh] bg-[#F8F7F4] ${className}`}
     >
-      <div className="sticky top-18 sm:top-20 h-[560px] sm:h-[600px] lg:h-[calc(100vh-5rem)] w-full overflow-hidden bg-[#003D3A]">
+      <div
+        ref={stickyRef}
+        className="sticky top-18 sm:top-20 h-[calc(100dvh-8rem)] sm:h-[calc(100dvh-8.5rem)] lg:h-[calc(100vh-5rem)] w-full overflow-hidden bg-[#003D3A]"
+      >
         {/* Phase 1: Mobile = Photo on top + Text below; Desktop (md+) = Full-bleed background + Left-aligned copy */}
         <div className="relative h-full w-full overflow-hidden bg-[#003D3A] flex flex-col md:flex-row md:items-center">
           <div
-            className="relative h-[250px] sm:h-[290px] md:h-auto md:absolute md:inset-0 w-full shrink-0 overflow-hidden transition-transform duration-150 will-change-transform"
+            className="relative h-[48%] min-h-[220px] md:h-auto md:absolute md:inset-0 w-full shrink-0 overflow-hidden transition-transform duration-150 will-change-transform"
             style={{
               transform: `scale(${(1 + 0.04 * range(progress, 0, 0.35)).toFixed(4)})`,
             }}
