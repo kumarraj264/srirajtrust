@@ -102,7 +102,7 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
           />
         </div>
 
-        {/* Phase 1: Left-Aligned Hero Copy + Institute Bar (Flexbox — zero overlap) */}
+        {/* Phase 1: Left-Aligned Hero Copy (Flexbox — zero overlap) */}
         <div
           className="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center gap-4 sm:gap-5"
           style={{
@@ -111,10 +111,6 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
             pointerEvents: heroFade < 0.15 ? "none" : "auto",
           }}
         >
-          <span className="inline-flex w-fit items-center px-3.5 py-1.5 rounded-full bg-white/95 border border-[#DCE6E1] text-[#005450] text-xs font-bold shadow-sm">
-            Hospital Est. 1985 &bull; Nursing &amp; Paramedical Est. 2013
-          </span>
-
           <h1 className="max-w-2xl text-3xl sm:text-5xl lg:text-6xl font-medium text-white leading-[1.08] tracking-tight drop-shadow-sm">
             Compassionate care &amp; clinical nursing education in Patna.
           </h1>
@@ -132,21 +128,6 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
             >
               Book OPD
             </Link>
-          </div>
-
-          <div className="mt-2 max-w-xl rounded-xl bg-white/95 backdrop-blur-md border border-[#DCE6E1] px-4 py-3.5 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div>
-              <p className="text-xs sm:text-sm font-bold text-[#004D49]">
-                Sri Raj Nursing &amp; Paramedical Institute &bull; Est. 2013
-              </p>
-              <p className="text-[11px] sm:text-xs text-slate-600 mt-0.5">
-                Least Investment, Best Performance &bull; Hostels &amp; BSCC
-                Loan
-              </p>
-            </div>
-            <span className="inline-flex w-fit items-center px-3 py-1 rounded-full bg-[#EFF4F2] text-[#005450] text-xs font-bold shrink-0">
-              15 Courses
-            </span>
           </div>
         </div>
 
