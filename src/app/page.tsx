@@ -15,7 +15,7 @@ export default function HomePage() {
             <HomeHeroText />
 
             <div className="lg:col-span-6">
-              <div className="relative h-72 sm:h-96 lg:h-[420px] rounded-3xl overflow-hidden shadow-md border border-[#E5E3DC] bg-[#EFF4F2]">
+              <div className="relative h-72 sm:h-96 lg:h-[420px] rounded-xl overflow-hidden shadow-md border border-[#E5E3DC] bg-[#EFF4F2]">
                 <Image
                   src="/images/campus-main.png"
                   alt="Sri Raj Trust Hospital Main Campus in Mithapur, Patna"
@@ -44,7 +44,7 @@ export default function HomePage() {
               {
                 eyebrow: "14+ SPECIALTIES",
                 title: "Surgical & Medical Wings",
-                image: "/images/campus-main.png",
+                image: "/images/uploads/Image_20230102_0028.webp",
                 href: "/specialties",
                 cta: "Explore specialties",
               },
@@ -61,7 +61,7 @@ export default function HomePage() {
                 href={card.href}
                 className="group space-y-4 block"
               >
-                <div className="relative h-56 rounded-2xl overflow-hidden bg-[#EFF4F2]">
+                <div className="relative h-56 rounded-xl overflow-hidden bg-[#EFF4F2]">
                   <Image
                     src={card.image}
                     alt={card.title}
@@ -131,7 +131,7 @@ export default function HomePage() {
               ].map((stat) => (
                 <div
                   key={stat.value}
-                  className="bg-white/10 border border-white/15 rounded-2xl p-5"
+                  className="bg-white/10 border border-white/15 rounded-xl p-5"
                 >
                   <p className="text-3xl font-semibold text-white">
                     {stat.value}
@@ -149,11 +149,12 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-[320px] aspect-[320/440] rounded-3xl overflow-hidden shadow-lg border border-[#E5E3DC] bg-[#F8F7F4]">
+              <div className="relative w-full max-w-[320px] aspect-[4/5] rounded-xl overflow-hidden shadow-lg border border-[#E5E3DC] bg-[#EFF4F2]">
                 <Image
                   src="/images/director-portrait.jpg"
                   alt="Dr. N.P. Priyedershy, Director of Sri Raj Trust Hospital"
                   fill
+                  loading="eager"
                   className="object-cover object-top"
                 />
               </div>
@@ -179,7 +180,7 @@ export default function HomePage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                <div className="p-5 rounded-2xl bg-[#F8F7F4] border border-[#E5E3DC]">
+                <div className="p-5 rounded-xl bg-[#F8F7F4] border border-[#E5E3DC]">
                   <h3 className="font-semibold text-base text-[#004D49]">
                     Charitable &amp; Ethical Care
                   </h3>
@@ -188,7 +189,7 @@ export default function HomePage() {
                     round-the-clock trauma response.
                   </p>
                 </div>
-                <div className="p-5 rounded-2xl bg-[#F8F7F4] border border-[#E5E3DC]">
+                <div className="p-5 rounded-xl bg-[#F8F7F4] border border-[#E5E3DC]">
                   <h3 className="font-semibold text-base text-[#004D49]">
                     Clinical Teaching Campus
                   </h3>
@@ -232,7 +233,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
-                image: "/images/campus-main.png",
+                image: "/images/uploads/SAI_4648-1.webp",
                 title: "Mithapur Campus",
                 subtitle: "Main Hospital & Academic Block",
               },
@@ -242,7 +243,7 @@ export default function HomePage() {
                 subtitle: "Trauma & Critical Care Triage",
               },
               {
-                image: "/images/skills-lab.png",
+                image: "/images/uploads/Image_20230102_0003.webp",
                 title: "Clinical Skills Lab",
                 subtitle: "GNM, ANM & Paramedical Training",
               },
@@ -255,16 +256,17 @@ export default function HomePage() {
               <Link
                 key={card.title}
                 href="/gallery"
-                className="group bg-white rounded-2xl border border-[#DCE6E1] overflow-hidden shadow-xs hover:shadow-md transition-all"
+                className="group bg-white rounded-xl border border-[#DCE6E1] overflow-hidden shadow-xs hover:shadow-md transition-all"
               >
-                <div className="relative h-44 bg-[#F8F7F4] overflow-hidden">
+                <div className="relative h-44 bg-[#EFF4F2] overflow-hidden">
                   <Image
                     src={card.image}
                     alt={card.title}
                     fill
+                    loading="eager"
                     className={`object-cover ${
                       card.image.includes("director-portrait")
-                        ? "object-[50%_15%]"
+                        ? "object-top"
                         : ""
                     } group-hover:scale-105 transition-transform duration-300`}
                   />

@@ -14,96 +14,6 @@ import {
 } from "lucide-react";
 import { AnimatedFeatureCard } from "@/components/ui/feature-card-1";
 
-interface ProgramItem {
-  badge: string;
-  title: string;
-  desc: string;
-}
-
-const NURSING_PROGRAMS: ProgramItem[] = [
-  {
-    badge: "3 Years • Bihar Nursing Council",
-    title: "GNM (General Nursing & Midwifery)",
-    desc: "10+2 (40% aggregate). Includes ICU, maternity, and surgical ward rotations.",
-  },
-  {
-    badge: "2 Years • Bihar Nursing Council",
-    title: "ANM (Auxiliary Nurse Midwifery)",
-    desc: "10+2 in any stream. Maternal-child health, immunization, and community clinics.",
-  },
-  {
-    badge: "4 Years • Degree",
-    title: "B.Sc. Nursing",
-    desc: "Undergraduate nursing degree with supervised hospital clinical training.",
-  },
-];
-
-const PARAMEDICAL_DEGREE_PROGRAMS: ProgramItem[] = [
-  {
-    badge: "Degree • AKU Affiliated",
-    title: "Bachelor in Medical Lab. Technology (BMLT)",
-    desc: "Clinical pathology, hematology, microbiology, and biochemistry training.",
-  },
-  {
-    badge: "Degree • Rehab",
-    title: "Bachelor in Physiotherapy Technology (BPT)",
-    desc: "Orthopedic, neurological, and post-surgical physical rehabilitation.",
-  },
-  {
-    badge: "Degree • Imaging",
-    title: "Bachelor in Radiology & Imaging Technology (BRIT)",
-    desc: "Diagnostic radiography, X-Ray, and medical imaging workflows.",
-  },
-  {
-    badge: "Degree • Management",
-    title: "Bachelor of Hospital Management (BHM)",
-    desc: "Hospital operations, patient administration, and healthcare management.",
-  },
-  {
-    badge: "Degree • Therapy",
-    title: "Bachelor of Occupational Therapy (BOPT)",
-    desc: "Therapeutic rehabilitation for daily living and functional recovery.",
-  },
-  {
-    badge: "4 Years • Degree",
-    title: "Bachelor in Operation Technology (BOTT)",
-    desc: "4-year undergraduate degree covering operation theatre management, surgical instrumentation, sterilization, and anaesthesia assistance.",
-  },
-];
-
-const PARAMEDICAL_DIPLOMA_PROGRAMS: ProgramItem[] = [
-  {
-    badge: "Diploma • Lab",
-    title: "Diploma in Medical Laboratory Technology (DMLT)",
-    desc: "Practical hematology and diagnostic sample analysis in hospital labs.",
-  },
-  {
-    badge: "Diploma • Surgical",
-    title: "Diploma in Operation Theatre Assistant (DOTA)",
-    desc: "OT preparation, instrument sterilization, and surgical assistance.",
-  },
-  {
-    badge: "Diploma • Rehab",
-    title: "Diploma in Physiotherapy Technology (DPT)",
-    desc: "Electrotherapy, exercise therapy, and trauma mobility support.",
-  },
-  {
-    badge: "Diploma • X-Ray",
-    title: "Diploma in Radiology & Imaging Technology (DMRT)",
-    desc: "X-Ray positioning, digital imaging, and radiation safety.",
-  },
-  {
-    badge: "Diploma • Public Health",
-    title: "Diploma in Sanitary Inspector (DSI)",
-    desc: "Hospital hygiene, infection control, and public sanitation.",
-  },
-  {
-    badge: "Certificate",
-    title: "Certificate in Medical Dresser (CMD)",
-    desc: "First-aid, wound dressing, and outpatient dressing room support.",
-  },
-];
-
 const ALL_COURSE_OPTIONS = [
   "GNM (General Nursing & Midwifery)",
   "ANM (Auxiliary Nurse Midwifery)",
@@ -120,6 +30,114 @@ const ALL_COURSE_OPTIONS = [
   "DMRT (Diploma in Radiology & Imaging / X-Ray)",
   "DSI (Diploma in Sanitary Inspector)",
   "CMD (Certificate in Medical Dresser)",
+] as const;
+
+type CourseOption = (typeof ALL_COURSE_OPTIONS)[number];
+
+interface ProgramItem {
+  badge: string;
+  title: string;
+  optionValue: CourseOption;
+  desc: string;
+}
+
+const NURSING_PROGRAMS: ProgramItem[] = [
+  {
+    badge: "3 Years • Bihar Nursing Council",
+    title: "GNM (General Nursing & Midwifery)",
+    optionValue: "GNM (General Nursing & Midwifery)",
+    desc: "10+2 (40% aggregate). Includes ICU, maternity, and surgical ward rotations.",
+  },
+  {
+    badge: "2 Years • Bihar Nursing Council",
+    title: "ANM (Auxiliary Nurse Midwifery)",
+    optionValue: "ANM (Auxiliary Nurse Midwifery)",
+    desc: "10+2 in any stream. Maternal-child health, immunization, and community clinics.",
+  },
+  {
+    badge: "4 Years • Degree",
+    title: "B.Sc. Nursing",
+    optionValue: "B.Sc. Nursing",
+    desc: "Undergraduate nursing degree with supervised hospital clinical training.",
+  },
+];
+
+const PARAMEDICAL_DEGREE_PROGRAMS: ProgramItem[] = [
+  {
+    badge: "Degree • AKU Affiliated",
+    title: "Bachelor in Medical Lab. Technology (BMLT)",
+    optionValue: "BMLT (Bachelor in Medical Lab. Technology)",
+    desc: "Clinical pathology, hematology, microbiology, and biochemistry training.",
+  },
+  {
+    badge: "Degree • Rehab",
+    title: "Bachelor in Physiotherapy Technology (BPT)",
+    optionValue: "BPT (Bachelor in Physiotherapy Technology)",
+    desc: "Orthopedic, neurological, and post-surgical physical rehabilitation.",
+  },
+  {
+    badge: "Degree • Imaging",
+    title: "Bachelor in Radiology & Imaging Technology (BRIT)",
+    optionValue: "BRIT (Bachelor in Radiology & Imaging Technology)",
+    desc: "Diagnostic radiography, X-Ray, and medical imaging workflows.",
+  },
+  {
+    badge: "Degree • Management",
+    title: "Bachelor of Hospital Management (BHM)",
+    optionValue: "BHM (Bachelor of Hospital Management)",
+    desc: "Hospital operations, patient administration, and healthcare management.",
+  },
+  {
+    badge: "Degree • Therapy",
+    title: "Bachelor of Occupational Therapy (BOPT)",
+    optionValue: "BOPT (Bachelor of Occupational Therapy)",
+    desc: "Therapeutic rehabilitation for daily living and functional recovery.",
+  },
+  {
+    badge: "4 Years • Degree",
+    title: "Bachelor in Operation Technology (BOTT)",
+    optionValue: "BOTT (Bachelor in Operation Technology)",
+    desc: "4-year undergraduate degree covering operation theatre management, surgical instrumentation, sterilization, and anaesthesia assistance.",
+  },
+];
+
+const PARAMEDICAL_DIPLOMA_PROGRAMS: ProgramItem[] = [
+  {
+    badge: "Diploma • Lab",
+    title: "Diploma in Medical Laboratory Technology (DMLT)",
+    optionValue: "DMLT (Diploma in Medical Laboratory Technology)",
+    desc: "Practical hematology and diagnostic sample analysis in hospital labs.",
+  },
+  {
+    badge: "Diploma • Surgical",
+    title: "Diploma in Operation Theatre Assistant (DOTA)",
+    optionValue: "DOTA (Diploma in Operation Theatre Assistant)",
+    desc: "OT preparation, instrument sterilization, and surgical assistance.",
+  },
+  {
+    badge: "Diploma • Rehab",
+    title: "Diploma in Physiotherapy Technology (DPT)",
+    optionValue: "DPT (Diploma in Physiotherapy Technology)",
+    desc: "Electrotherapy, exercise therapy, and trauma mobility support.",
+  },
+  {
+    badge: "Diploma • X-Ray",
+    title: "Diploma in Radiology & Imaging Technology (DMRT)",
+    optionValue: "DMRT (Diploma in Radiology & Imaging / X-Ray)",
+    desc: "X-Ray positioning, digital imaging, and radiation safety.",
+  },
+  {
+    badge: "Diploma • Public Health",
+    title: "Diploma in Sanitary Inspector (DSI)",
+    optionValue: "DSI (Diploma in Sanitary Inspector)",
+    desc: "Hospital hygiene, infection control, and public sanitation.",
+  },
+  {
+    badge: "Certificate",
+    title: "Certificate in Medical Dresser (CMD)",
+    optionValue: "CMD (Certificate in Medical Dresser)",
+    desc: "First-aid, wound dressing, and outpatient dressing room support.",
+  },
 ];
 
 const SPECIAL_FEATURES = [
@@ -128,7 +146,7 @@ const SPECIAL_FEATURES = [
     tag: "PRIME LOCATION",
     title:
       "Hospital & Institute established in the heart of Mithapur, Patna with easy rail & road access.",
-    imageSrc: "/images/campus-main.png",
+    imageSrc: "/images/uploads/SAI_4648-1.webp",
     color: "blue" as const,
   },
   {
@@ -144,15 +162,15 @@ const SPECIAL_FEATURES = [
     tag: "QUALIFIED FACULTY",
     title:
       "Well-qualified doctors, nursing professors, and clinical tutors mentoring every batch.",
-    imageSrc: "/images/skills-lab.png",
+    imageSrc: "/images/uploads/WhatsApp-Image-2023-04-28-at-1.18.36-AM-1.webp",
     color: "purple" as const,
   },
   {
     index: "004",
-    tag: "MODERN EQUIPMENTS",
+    tag: "Modern Equipment",
     title:
-      "All modern equipments across laboratories, OT, radiology, pathology, and nursing skill labs.",
-    imageSrc: "/images/departments/GENERAL-SURGERY.webp",
+      "All modern equipment across laboratories, OT, radiology, pathology, and nursing skill labs.",
+    imageSrc: "/images/uploads/Image_20230102_0003.webp",
     color: "blue" as const,
   },
   {
@@ -160,7 +178,7 @@ const SPECIAL_FEATURES = [
     tag: "REGULAR CLASSES",
     title:
       "Regular classes in all disciplines with structured theory lectures and practical assessments.",
-    imageSrc: "/images/departments/medicine.webp",
+    imageSrc: "/images/uploads/IMG-20240426-WA0003.webp",
     color: "orange" as const,
   },
 ];
@@ -168,19 +186,16 @@ const SPECIAL_FEATURES = [
 const INSTITUTE_FACILITIES = [
   {
     icon: Building2,
-    badge: "Accommodation",
     title: "Separate Hostels for Boys & Girls",
     desc: "Safe, well-managed, and separate hostel facilities available for both boys and girls so outstation students can focus on their studies comfortably.",
   },
   {
     icon: Hospital,
-    badge: "Clinical Practice",
     title: "Own Hospital for Practical Training",
     desc: "Unlike standalone colleges, students practice directly in Sri Raj Trust's own 24/7 multispecialty hospital across OPD, ICU, OT, and diagnostic labs.",
   },
   {
     icon: CreditCard,
-    badge: "Financial Support",
     title: "Bihar Student Credit Card (BSCC) Facility",
     desc: "Students can avail the Bihar Student Credit Card (BSCC) education loan scheme to fund their Nursing & Paramedical degree or diploma with minimal upfront burden.",
   },
@@ -219,7 +234,7 @@ export function NursingParamedicalView() {
   >("nursing");
   const [studentName, setStudentName] = useState("");
   const [phone, setPhone] = useState("");
-  const [course, setCourse] = useState(ALL_COURSE_OPTIONS[0]);
+  const [course, setCourse] = useState<string>(ALL_COURSE_OPTIONS[0]);
   const [qualification, setQualification] = useState("10+2 Science (PCB / PCM)");
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
@@ -271,7 +286,7 @@ export function NursingParamedicalView() {
     <div className="space-y-14">
       {/* Motto + Special Features */}
       <section className="space-y-6">
-        <div className="bg-gradient-to-r from-[#005450] to-[#1F4E46] rounded-3xl p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+        <div className="bg-gradient-to-r from-[#005450] to-[#1F4E46] rounded-xl p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#FFC776]">
               Sri Raj Nursing &amp; Paramedical Institute • Est. 2013
@@ -288,7 +303,7 @@ export function NursingParamedicalView() {
           </a>
         </div>
 
-        <div className="bg-white rounded-3xl border border-[#E5E3DC] p-6 sm:p-8 shadow-xs space-y-6">
+        <div className="bg-white rounded-xl border border-[#E5E3DC] p-6 sm:p-8 shadow-xs space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-[#005450]">
@@ -298,23 +313,37 @@ export function NursingParamedicalView() {
                 Special Features
               </h2>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#005450] bg-[#EFF4F2] px-3 py-1.5 rounded-full self-start">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#005450] self-start">
               <GraduationCap className="w-4 h-4" />
               <span>15 Nursing &amp; Paramedical Programs</span>
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SPECIAL_FEATURES.map((feat) => (
-              <AnimatedFeatureCard
-                key={feat.index}
-                index={feat.index}
-                tag={feat.tag}
-                title={feat.title}
-                imageSrc={feat.imageSrc}
-                color={feat.color}
-              />
-            ))}
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {SPECIAL_FEATURES.slice(0, 2).map((feat) => (
+                <AnimatedFeatureCard
+                  key={feat.index}
+                  index={feat.index}
+                  tag={feat.tag}
+                  title={feat.title}
+                  imageSrc={feat.imageSrc}
+                  color={feat.color}
+                />
+              ))}
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {SPECIAL_FEATURES.slice(2).map((feat) => (
+                <AnimatedFeatureCard
+                  key={feat.index}
+                  index={feat.index}
+                  tag={feat.tag}
+                  title={feat.title}
+                  imageSrc={feat.imageSrc}
+                  color={feat.color}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -336,15 +365,10 @@ export function NursingParamedicalView() {
             return (
               <div
                 key={item.title}
-                className="bg-white rounded-3xl border border-[#E5E3DC] p-6 shadow-xs space-y-3"
+                className="bg-white rounded-xl border border-[#E5E3DC] p-6 shadow-xs space-y-3"
               >
-                <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-2xl bg-[#EFF4F2] text-[#005450] flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#EFF4F2] text-[#005450]">
-                    {item.badge}
-                  </span>
+                <div className="w-11 h-11 rounded-lg bg-[#EFF4F2] text-[#005450] flex items-center justify-center">
+                  <Icon className="w-5 h-5" />
                 </div>
                 <h3 className="text-lg font-bold text-[#004D49]">
                   {item.title}
@@ -359,7 +383,7 @@ export function NursingParamedicalView() {
       </section>
 
       {/* Courses */}
-      <section className="space-y-6">
+      <section id="courses-offered" className="space-y-6 scroll-mt-24">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#004D49]">
@@ -370,11 +394,11 @@ export function NursingParamedicalView() {
             </p>
           </div>
 
-          <div className="inline-flex flex-wrap gap-1.5 bg-white p-1.5 rounded-2xl sm:rounded-full border border-[#E5E3DC] self-start">
+          <div className="inline-flex flex-wrap gap-1.5 bg-white p-1.5 rounded-xl border border-[#E5E3DC] self-start">
             <button
               type="button"
               onClick={() => setWing("nursing")}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
                 wing === "nursing"
                   ? "bg-[#005450] text-white"
                   : "text-slate-700 hover:text-[#005450]"
@@ -385,7 +409,7 @@ export function NursingParamedicalView() {
             <button
               type="button"
               onClick={() => setWing("paramedical-degree")}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
                 wing === "paramedical-degree"
                   ? "bg-[#005450] text-white"
                   : "text-slate-700 hover:text-[#005450]"
@@ -396,7 +420,7 @@ export function NursingParamedicalView() {
             <button
               type="button"
               onClick={() => setWing("paramedical-diploma")}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${
                 wing === "paramedical-diploma"
                   ? "bg-[#005450] text-white"
                   : "text-slate-700 hover:text-[#005450]"
@@ -411,7 +435,7 @@ export function NursingParamedicalView() {
           {programs.map((prog) => (
             <div
               key={prog.title}
-              className="bg-white rounded-2xl border border-[#E5E3DC] p-5 shadow-xs flex flex-col justify-between"
+              className="bg-white rounded-xl border border-[#E5E3DC] p-5 shadow-xs flex flex-col justify-between"
             >
               <div className="space-y-2">
                 <p className="text-xs font-bold text-[#005450]">{prog.badge}</p>
@@ -425,7 +449,7 @@ export function NursingParamedicalView() {
               <div className="mt-5 pt-3 border-t border-slate-100 flex justify-end">
                 <a
                   href="#admission-inquiry"
-                  onClick={() => setCourse(prog.title)}
+                  onClick={() => setCourse(prog.optionValue)}
                   className="px-4 py-1.5 rounded-full bg-[#EFF4F2] hover:bg-[#005450] text-[#005450] hover:text-white text-xs font-semibold transition-colors"
                 >
                   Apply Now
@@ -451,7 +475,7 @@ export function NursingParamedicalView() {
           {STUDENT_TESTIMONIALS.map((t) => (
             <article
               key={t.name}
-              className="bg-white rounded-3xl border border-[#E5E3DC] p-6 sm:p-8 flex items-start gap-4 shadow-xs"
+              className="bg-white rounded-xl border border-[#E5E3DC] p-6 sm:p-8 flex items-start gap-4 shadow-xs"
             >
               <Quote className="w-7 h-7 text-[#005450]/30 shrink-0 mt-1" />
               <div className="space-y-3">
@@ -470,7 +494,7 @@ export function NursingParamedicalView() {
       {/* Admission Inquiry Form */}
       <section
         id="admission-inquiry"
-        className="max-w-3xl mx-auto bg-white rounded-3xl border border-[#E5E3DC] shadow-xs p-6 sm:p-8 scroll-mt-24"
+        className="max-w-3xl mx-auto bg-white rounded-xl border border-[#E5E3DC] shadow-xs p-6 sm:p-8 scroll-mt-24"
       >
         <h2 className="text-2xl font-bold text-[#004D49]">
           Submit Admission Inquiry
@@ -481,14 +505,14 @@ export function NursingParamedicalView() {
         </p>
 
         {status === "success" && (
-          <div className="mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3 text-sm">
+          <div className="mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3 text-sm">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
             <p>{feedback}</p>
           </div>
         )}
 
         {status === "error" && (
-          <div className="mt-5 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 flex items-start gap-3 text-sm">
+          <div className="mt-5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 flex items-start gap-3 text-sm">
             <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
             <p>{feedback}</p>
           </div>

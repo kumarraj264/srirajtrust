@@ -110,8 +110,8 @@ const CARE_TABS: CareTab[] = [
     descriptionHi:
       "श्री राज नर्सिंग ट्रेनिंग और पैरामेडिकल इंस्टीट्यूट में थ्योरी के साथ-साथ अस्पताल में रोजाना प्रैक्टिकल प्रशिक्षण।",
     primaryCta: {
-      label: "Explore 14 Courses",
-      labelHi: "सभी 14 कोर्स देखें",
+      label: "Explore 15 Courses",
+      labelHi: "सभी 15 कोर्स देखें",
       href: "/nursing-paramedical",
     },
     secondaryCta: {
@@ -138,7 +138,7 @@ export function CareHubTabs() {
               key={tab.id}
               type="button"
               onClick={() => setActiveId(tab.id)}
-              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+              className={`px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
                 isActive
                   ? "bg-[#005450] text-white shadow-sm"
                   : "bg-white text-[#004D49] border border-[#E5E3DC] hover:border-[#005450]"
@@ -150,7 +150,7 @@ export function CareHubTabs() {
         })}
       </div>
 
-      <div className="max-w-3xl mx-auto bg-white rounded-3xl border border-[#E5E3DC] shadow-xs p-8 sm:p-10 text-center space-y-4">
+      <div className="max-w-3xl mx-auto bg-white rounded-xl border border-[#E5E3DC] shadow-xs p-8 sm:p-10 text-center space-y-4">
         <p className="text-xs font-bold uppercase tracking-widest text-[#005450]">
           {isHi ? activeTab.eyebrowHi : activeTab.eyebrow}
         </p>

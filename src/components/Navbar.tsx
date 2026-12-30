@@ -14,6 +14,7 @@ import {
   Info,
   Images,
   Briefcase,
+  Phone,
 } from "lucide-react";
 import { HospitalLogo } from "./HospitalLogo";
 import { useLanguage } from "./LanguageContext";
@@ -48,6 +49,7 @@ export function Navbar() {
     { name: isHi ? "हमारे बारे में" : "About", url: "/about-us", icon: Info },
     { name: isHi ? "गैलरी" : "Gallery", url: "/gallery", icon: Images },
     { name: isHi ? "करियर" : "Careers", url: "/career", icon: Briefcase },
+    { name: isHi ? "संपर्क" : "Contact", url: "/contact-us", icon: Phone },
   ];
 
   return (
@@ -66,7 +68,7 @@ export function Navbar() {
           {/* Desktop Tubelight Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center justify-center"
+            className="hidden xl:flex items-center justify-center"
           >
             <NavBar items={navItems} inline />
           </nav>
@@ -77,7 +79,7 @@ export function Navbar() {
               type="button"
               onClick={toggleLang}
               aria-label="Toggle English or Hindi"
-              className="inline-flex items-center gap-1 whitespace-nowrap px-3 py-2 rounded-full border border-[#E5E3DC] bg-[#F8F7F4] hover:bg-[#EFF4F2] text-[#004D49] text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-1 whitespace-nowrap px-3 py-2 rounded-lg border border-[#E5E3DC] bg-[#F8F7F4] hover:bg-[#EFF4F2] text-[#004D49] text-xs font-bold transition-colors"
             >
               <Languages className="w-3.5 h-3.5 text-[#005450]" />
               <span>{isHi ? "EN" : "हिं"}</span>
@@ -95,7 +97,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              className="lg:hidden inline-flex items-center justify-center p-2.5 rounded-full text-[#004D49] bg-[#F8F7F4] hover:bg-[#EFF4F2] border border-[#E5E3DC] transition-colors"
+              className="xl:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-[#004D49] bg-[#F8F7F4] hover:bg-[#EFF4F2] border border-[#E5E3DC] transition-colors"
             >
               {mobileOpen ? (
                 <X className="w-5 h-5" />
@@ -109,36 +111,23 @@ export function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-[#E5E3DC] shadow-xl">
+        <div className="xl:hidden bg-white border-t border-[#E5E3DC] shadow-xl">
           <nav
             aria-label="Mobile Navigation"
             className="max-w-7xl mx-auto px-4 py-4 space-y-1"
           >
-            {[
-              { label: "Home", href: "/" },
-              { label: "Specialties & Doctors", href: "/specialties" },
-              { label: "Doctors Directory", href: "/doctors" },
-              { label: "Nursing & Paramedical", href: "/nursing-paramedical" },
-              { label: "About Us", href: "/about-us" },
-              { label: "Gallery", href: "/gallery" },
-              {
-                label: "Health Insurance Policy",
-                href: "/health-insurance-policy",
-              },
-              { label: "Careers", href: "/career" },
-              { label: "Contact Us", href: "/contact-us" },
-            ].map((item) => (
+            {navItems.map((item) => (
               <Link
-                key={item.href}
-                href={item.href}
+                key={item.url}
+                href={item.url}
                 onClick={closeAll}
-                className={`block px-4 py-2.5 rounded-xl text-sm font-semibold ${
-                  isActive(item.href)
+                className={`block px-4 py-2.5 rounded-lg text-sm font-semibold ${
+                  isActive(item.url)
                     ? "bg-[#EFF4F2] text-[#005450]"
                     : "text-[#004D49] hover:bg-[#F8F7F4]"
                 }`}
               >
-                {item.label}
+                {item.name}
               </Link>
             ))}
 
@@ -148,7 +137,7 @@ export function Navbar() {
                 onClick={closeAll}
                 className="w-full inline-flex items-center justify-center bg-[#005450] text-white font-semibold px-3 py-2.5 rounded-full text-sm"
               >
-                Book Appointment
+                {isHi ? "अपॉइंटमेंट बुक करें" : "Book Appointment"}
               </Link>
             </div>
           </nav>

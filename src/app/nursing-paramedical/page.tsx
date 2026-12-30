@@ -15,15 +15,12 @@ export default function NursingParamedicalPage() {
       <section className="bg-white py-12 sm:py-16 border-b border-[#E5E3DC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EFF4F2] border border-[#DCE6E1] text-[#005450] text-xs font-semibold">
+            <span className="inline-flex items-center px-3 py-1 rounded-md bg-[#EFF4F2] border border-[#DCE6E1] text-[#005450] text-xs font-semibold">
               Est. 2013 &bull; Admission Open (Call +91 91624 13233)
             </span>
             <h1 className="text-3xl sm:text-5xl font-bold text-[#004D49] leading-[1.12]">
               Nursing &amp; Paramedical Training in Patna
             </h1>
-            <p className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-[#FFF8EB] border border-[#F3DFB8] text-[#7A4B00] text-sm font-bold">
-              <span>Institute Motto: &ldquo;Least Investment, Best Performance&rdquo;</span>
-            </p>
             <p className="text-base text-slate-600 leading-relaxed">
               Established in <strong>2013</strong> under{" "}
               <strong>Sri Raj Aspatal Educational Welfare And Charitable Trust</strong>,{" "}
@@ -41,8 +38,8 @@ export default function NursingParamedicalPage() {
                 Apply for Admission
               </a>
               <a
-                href="#admission-inquiry"
-                className="inline-flex items-center justify-center bg-white hover:bg-slate-50 border border-slate-300 text-[#004D49] font-semibold px-6 py-3 rounded-full text-sm transition-colors"
+                href="#courses-offered"
+                className="inline-flex items-center justify-center bg-white hover:bg-slate-50 border border-slate-300 text-[#004D49] font-semibold px-6 py-3 rounded-xl text-sm transition-colors"
               >
                 Compare Courses
               </a>
@@ -50,7 +47,7 @@ export default function NursingParamedicalPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative w-full aspect-[5/4] rounded-3xl overflow-hidden shadow-lg border border-[#E5E3DC] bg-white">
+            <div className="relative w-full aspect-[5/4] rounded-xl overflow-hidden shadow-lg border border-[#E5E3DC] bg-[#EFF4F2]">
               <Image
                 src="/images/skills-lab.png"
                 alt="Sri Raj Nursing & Paramedical Students with Faculty in Patna"

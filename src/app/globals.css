@@ -28,6 +28,12 @@ html {
   font-size: 94%;
 }
 
+@media (max-width: 639px) {
+  html {
+    scroll-padding-bottom: 4.5rem;
+  }
+}
+
 @media (min-width: 640px) {
   html {
     font-size: 96%;

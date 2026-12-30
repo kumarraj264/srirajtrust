@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { PlayCircle, Newspaper, X, Expand, ExternalLink } from "lucide-react";
 
 interface PhotoCard {
@@ -447,6 +447,64 @@ interface GalleryTabsProps {
   initialTab?: "photos" | "videos" | "news";
 }
 
+function GalleryCardImage({
+  src,
+  fallback,
+  alt,
+  className,
+}: {
+  src: string;
+  fallback?: string;
+  alt: string;
+  className?: string;
+}) {
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img?.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [src]);
+
+  return (
+    <>
+      {!loaded && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[#EFF4F2] animate-pulse"
+        />
+      )}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        ref={imgRef}
+        src={src}
+        alt={alt}
+        loading="eager"
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        onError={(e) => {
+          const img = e.currentTarget;
+          if (
+            fallback &&
+            typeof window !== "undefined" &&
+            img.src !== window.location.origin + fallback
+          ) {
+            img.src = fallback;
+          } else {
+            setLoaded(true);
+          }
+        }}
+        className={
+          className ||
+          "relative w-full h-full object-cover opacity-100 group-hover:scale-105 transition-transform duration-300"
+        }
+      />
+    </>
+  );
+}
+
 export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
   const [filter, setFilter] = useState<string>(
     initialTab === "videos"
@@ -490,7 +548,7 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
               key={pill}
               type="button"
               onClick={() => setFilter(pill)}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${active
+              className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors ${active
                 ? "bg-[#005450] text-white"
                 : "bg-white text-slate-700 border border-[#E5E3DC] hover:border-[#005450] hover:text-[#005450]"
                 }`}
@@ -516,23 +574,15 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                   title: card.title,
                 })
               }
-              className="group cursor-pointer bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden shadow-xs hover:shadow-md transition-all"
+              className="group cursor-pointer bg-white rounded-xl border border-[#E5E3DC] overflow-hidden shadow-xs hover:shadow-md transition-all"
             >
-              <div className="relative h-56 bg-slate-100 overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+              <div className="relative h-56 bg-[#EFF4F2] overflow-hidden">
+                <GalleryCardImage
                   src={card.thumb}
+                  fallback={card.fallback}
                   alt={card.title}
-                  loading="lazy"
-                  onError={(e) => {
-                    const img = e.currentTarget;
-                    if (img.src !== window.location.origin + card.fallback) {
-                      img.src = card.fallback;
-                    }
-                  }}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-                <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-black/50 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <Expand className="w-4 h-4" />
                 </span>
               </div>
@@ -556,16 +606,13 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
             <article
               key={video.id}
               onClick={() => setActiveVideo(video)}
-              className="group cursor-pointer bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+              className="group cursor-pointer bg-white rounded-xl border border-[#E5E3DC] overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
-                <div className="relative h-52 bg-slate-900 overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                <div className="relative h-52 bg-[#EFF4F2] overflow-hidden">
+                  <GalleryCardImage
                     src={video.thumbnail}
                     alt={video.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors flex items-center justify-center">
                     <PlayCircle className="w-14 h-14 text-white drop-shadow-lg" />
@@ -612,23 +659,15 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                   title: item.title,
                 })
               }
-              className="group cursor-pointer bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden shadow-xs hover:shadow-md transition-all"
+              className="group cursor-pointer bg-white rounded-xl border border-[#E5E3DC] overflow-hidden shadow-xs hover:shadow-md transition-all"
             >
-              <div className="relative h-60 bg-slate-100 overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+              <div className="relative h-60 bg-[#EFF4F2] overflow-hidden">
+                <GalleryCardImage
                   src={item.image}
+                  fallback={item.fallback}
                   alt={item.title}
-                  loading="lazy"
-                  onError={(e) => {
-                    const img = e.currentTarget;
-                    if (img.src !== window.location.origin + item.fallback) {
-                      img.src = item.fallback;
-                    }
-                  }}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-                <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-black/50 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <Expand className="w-4 h-4" />
                 </span>
               </div>
@@ -656,13 +695,13 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl"
+            className="relative max-w-4xl w-full bg-white rounded-xl overflow-hidden shadow-2xl"
           >
             <button
               type="button"
               onClick={() => setLightboxImage(null)}
               aria-label="Close image preview"
-              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center"
+              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-lg bg-black/60 hover:bg-black/80 text-white flex items-center justify-center"
             >
               <X className="w-5 h-5" />
             </button>
@@ -704,13 +743,13 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl"
+            className="relative max-w-4xl w-full bg-white rounded-xl overflow-hidden shadow-2xl"
           >
             <button
               type="button"
               onClick={() => setActiveVideo(null)}
               aria-label="Close video player"
-              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center"
+              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-lg bg-black/70 hover:bg-black text-white flex items-center justify-center"
             >
               <X className="w-5 h-5" />
             </button>

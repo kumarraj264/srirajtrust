@@ -5,7 +5,7 @@ import { HospitalLogo } from "./HospitalLogo";
 
 export function Footer() {
   return (
-    <footer className="bg-[#005450] text-white">
+    <footer className="bg-[#005450] text-white pb-16 sm:pb-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Column 1 */}
@@ -23,7 +23,7 @@ export function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
+                  className="text-xs font-semibold px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
                 >
                   {social.name}
                 </a>

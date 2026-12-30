@@ -31,7 +31,7 @@ export const HOSPITAL_INFO = {
     country: "India",
     full: "Bangali Tola Bus Stand Rd, Near Jakkanpur Police Station, Ram Nagar, Mithapur Farm Area, Mithapur, Patna, Bihar 800001",
     mapEmbedUrl:
-      "https://www.google.com/maps?q=Sri+Raj+Trust+Hospital+Mithapur+Patna+Bihar+800001&output=embed",
+      "https://www.google.com/maps?q=Sri+Raj+Trust+Hospital,+Mithapur,+Patna,+Bihar+800001&t=&z=16&ie=UTF8&iwloc=&output=embed",
     mapDirectionsUrl:
       "https://www.google.com/maps/search/?api=1&query=Sri+Raj+Trust+Hospital+Mithapur+Patna+Bihar+800001",
   },

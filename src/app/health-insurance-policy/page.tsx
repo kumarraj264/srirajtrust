@@ -47,7 +47,7 @@ export default function HealthInsurancePolicyPage() {
               </p>
             </div>
 
-            <div className="lg:col-span-5 bg-[#F8F7F4] border border-[#E5E3DC] rounded-2xl p-6 sm:p-8 space-y-4">
+            <div className="lg:col-span-5 bg-[#F8F7F4] border border-[#E5E3DC] rounded-xl p-6 sm:p-8 space-y-4">
               <div className="flex items-center gap-2 text-[#005450] font-bold">
                 <ShieldCheck className="w-5 h-5" />
                 <span>Insurance Helpdesk</span>
@@ -78,7 +78,7 @@ export default function HealthInsurancePolicyPage() {
               </div>
               <Link
                 href="/contact-us"
-                className="inline-flex items-center gap-2 bg-[#005450] hover:bg-[#003D3A] text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors"
+                className="inline-flex items-center gap-2 bg-[#005450] hover:bg-[#003D3A] text-white font-semibold px-6 py-3 rounded-full text-sm transition-colors"
               >
                 <PhoneCall className="w-4 h-4" />
                 <span>Contact Insurance Desk</span>
@@ -88,7 +88,7 @@ export default function HealthInsurancePolicyPage() {
 
           {/* Required Documents & Claim Process */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="p-7 rounded-2xl border border-[#E5E3DC] bg-[#F8F7F4] space-y-4">
+            <div className="p-7 rounded-xl border border-[#E5E3DC] bg-[#F8F7F4] space-y-4">
               <div className="flex items-center gap-2.5 text-[#004D49]">
                 <FileText className="w-5 h-5 text-[#005450]" />
                 <h3 className="text-xl font-bold">Documents Checklist</h3>
@@ -109,7 +109,7 @@ export default function HealthInsurancePolicyPage() {
               </ul>
             </div>
 
-            <div className="p-7 rounded-2xl border border-[#E5E3DC] bg-[#F8F7F4] space-y-4">
+            <div className="p-7 rounded-xl border border-[#E5E3DC] bg-[#F8F7F4] space-y-4">
               <div className="flex items-center gap-2.5 text-[#004D49]">
                 <ClipboardList className="w-5 h-5 text-[#005450]" />
                 <h3 className="text-xl font-bold">Claim Support Steps</h3>

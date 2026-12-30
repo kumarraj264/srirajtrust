@@ -24,11 +24,15 @@ export function AppointmentForm({
 }: AppointmentFormProps) {
   const { lang } = useLanguage();
   const isHi = lang === "hi";
+  const normalizedInitialSpecialty = initialSpecialty.trim();
+  const hasCustomInitialSpecialty =
+    normalizedInitialSpecialty.length > 0 &&
+    !SPECIALTIES.some((s) => s.name === normalizedInitialSpecialty);
   const [patientName, setPatientName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [specialty, setSpecialty] = useState(
-    initialSpecialty || SPECIALTIES[0].name
+    normalizedInitialSpecialty || SPECIALTIES[0].name
   );
   const [doctor, setDoctor] = useState(initialDoctor);
   const [preferredDate, setPreferredDate] = useState("");
@@ -106,10 +110,10 @@ export function AppointmentForm({
   };
 
   return (
-    <div className="bg-white rounded-3xl border border-[#E5E3DC] shadow-xs p-6 sm:p-8">
-      <h1 className="text-2xl sm:text-3xl font-bold text-[#004D49]">
+    <div className="bg-white rounded-xl border border-[#E5E3DC] shadow-xs p-6 sm:p-8">
+      <h2 className="text-2xl sm:text-3xl font-bold text-[#004D49]">
         {isHi ? "OPD अपॉइंटमेंट बुक करें" : "Schedule an OPD Visit"}
-      </h1>
+      </h2>
       <p className="mt-1.5 text-sm text-slate-600">
         {isHi
           ? "हमारे विशेषज्ञ डॉक्टरों से परामर्श के लिए नीचे विवरण भरें या WhatsApp से तुरंत बुक करें।"
@@ -119,7 +123,7 @@ export function AppointmentForm({
       {status === "success" && (
         <div
           role="status"
-          className="mt-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3"
+          className="mt-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3"
         >
           <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
           <div className="text-sm">
@@ -137,7 +141,7 @@ export function AppointmentForm({
       {status === "error" && (
         <div
           role="alert"
-          className="mt-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 flex items-start gap-3"
+          className="mt-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 flex items-start gap-3"
         >
           <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
           <p className="text-sm">{message}</p>
@@ -220,6 +224,11 @@ export function AppointmentForm({
               onChange={(e) => setSpecialty(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#005450]"
             >
+              {hasCustomInitialSpecialty && (
+                <option value={normalizedInitialSpecialty}>
+                  {normalizedInitialSpecialty}
+                </option>
+              )}
               {SPECIALTIES.map((s) => (
                 <option key={s.id} value={s.name}>
                   {s.name}

@@ -18,7 +18,7 @@ export default function AboutUsPage() {
       <section className="bg-white py-12 sm:py-16 border-b border-[#E5E3DC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#EFF4F2] border border-[#DCE6E1] text-[#005450] text-xs font-semibold">
+            <span className="inline-flex items-center px-3 py-1 rounded-md bg-[#EFF4F2] border border-[#DCE6E1] text-[#005450] text-xs font-semibold">
               Established {HOSPITAL_INFO.establishedYear} &bull; Patna, Bihar
             </span>
             <h1 className="text-3xl sm:text-5xl font-bold text-[#004D49] leading-[1.12]">
@@ -35,11 +35,12 @@ export default function AboutUsPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="relative h-72 sm:h-88 rounded-3xl overflow-hidden shadow-lg border border-[#E5E3DC]">
+            <div className="relative h-72 sm:h-88 rounded-xl overflow-hidden shadow-lg border border-[#E5E3DC] bg-[#EFF4F2]">
               <Image
-                src="/images/campus-main.png"
-                alt="Sri Raj Trust Hospital Campus in Mithapur, Patna"
+                src="/images/uploads/SAI_4647-1.webp"
+                alt="Sri Raj Trust Hospital Exterior Signage in Mithapur, Patna"
                 fill
+                priority
                 className="object-cover"
               />
             </div>
@@ -54,14 +55,24 @@ export default function AboutUsPage() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-[320px] aspect-[320/440] rounded-3xl overflow-hidden shadow-md border border-[#E5E3DC] bg-white">
-              <Image
-                src="/images/director-portrait.jpg"
-                alt="Dr. N.P. Priyedershy, Director & Chief Laparoscopic Surgeon"
-                fill
-                className="object-cover object-top"
-              />
-            </div>
+            <figure className="w-full max-w-[280px] sm:max-w-[300px] rounded-xl overflow-hidden shadow-md border border-[#E5E3DC] bg-white">
+              <div className="relative w-full aspect-[4/5] bg-[#EFF4F2]">
+                <Image
+                  src="/images/director-portrait.jpg"
+                  alt="Dr. N.P. Priyedershy, Director & Chief Laparoscopic Surgeon"
+                  fill
+                  className="object-cover object-top"
+                />
+              </div>
+              <figcaption className="px-4 py-3 border-t border-[#E5E3DC] bg-white">
+                <p className="text-sm font-bold text-[#004D49]">
+                  {HOSPITAL_INFO.director.name}
+                </p>
+                <p className="text-xs font-medium text-[#005450]">
+                  Director &amp; Chief Laparoscopic Surgeon
+                </p>
+              </figcaption>
+            </figure>
           </div>
 
           <div className="lg:col-span-7 space-y-5">
@@ -89,7 +100,7 @@ export default function AboutUsPage() {
               ].map((stat) => (
                 <div
                   key={stat.value}
-                  className="bg-white border border-[#E5E3DC] rounded-2xl p-4 sm:p-5"
+                  className="bg-white border border-[#E5E3DC] rounded-xl p-4 sm:p-5"
                 >
                   <p className="text-2xl font-bold text-[#004D49]">
                     {stat.value}
@@ -120,7 +131,7 @@ export default function AboutUsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Link
               href="/specialties"
-              className="bg-[#005450]/65 hover:bg-[#005450] border border-teal-700/50 rounded-2xl p-6 space-y-3 transition-colors"
+              className="bg-[#005450]/65 hover:bg-[#005450] border border-teal-700/50 rounded-xl p-6 space-y-3 transition-colors"
             >
               <Building2 className="w-6 h-6 text-teal-300" />
               <h3 className="text-lg font-bold">Sri Raj Trust Hospital</h3>
@@ -132,7 +143,7 @@ export default function AboutUsPage() {
 
             <Link
               href="/nursing-paramedical"
-              className="bg-[#005450]/65 hover:bg-[#005450] border border-teal-700/50 rounded-2xl p-6 space-y-3 transition-colors"
+              className="bg-[#005450]/65 hover:bg-[#005450] border border-teal-700/50 rounded-xl p-6 space-y-3 transition-colors"
             >
               <GraduationCap className="w-6 h-6 text-teal-300" />
               <h3 className="text-lg font-bold">Nursing Training Institute</h3>
@@ -144,7 +155,7 @@ export default function AboutUsPage() {
 
             <Link
               href="/nursing-paramedical"
-              className="bg-[#005450]/65 hover:bg-[#005450] border border-teal-700/50 rounded-2xl p-6 space-y-3 transition-colors"
+              className="bg-[#005450]/65 hover:bg-[#005450] border border-teal-700/50 rounded-xl p-6 space-y-3 transition-colors"
             >
               <Microscope className="w-6 h-6 text-teal-300" />
               <h3 className="text-lg font-bold">Paramedical Institute</h3>

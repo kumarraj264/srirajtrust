@@ -40,7 +40,7 @@ const colorVariants = {
 const AnimatedFeatureCard = React.forwardRef<
   HTMLDivElement,
   AnimatedFeatureCardProps
->(({ className, tag, title, imageSrc, color, ...props }, ref) => {
+>(({ className, index, tag, title, imageSrc, color, ...props }, ref) => {
   const cardStyle = colorVariants[color] as React.CSSProperties;
 
   return (
@@ -48,67 +48,45 @@ const AnimatedFeatureCard = React.forwardRef<
       ref={ref}
       style={cardStyle}
       className={cn(
-        "relative flex h-[360px] w-full flex-col justify-end overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-xs",
+        "group relative flex w-full flex-col overflow-hidden rounded-xl border border-[#E5E3DC] bg-white shadow-xs transition-shadow hover:shadow-md",
         className
       )}
-      whileHover="hover"
-      initial="initial"
-      variants={{
-        initial: { y: 0 },
-        hover: {
-          y: -8,
-          boxShadow:
-            "0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
-        },
-      }}
-      transition={{ type: "spring", stiffness: 200, damping: 16 }}
+      whileHover={{ y: -4 }}
+      transition={{ type: "spring", stiffness: 220, damping: 18 }}
       {...props}
     >
-      {/* Background Gradient */}
-      <div
-        className="absolute inset-0 z-0 opacity-45"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 30%, var(--feature-color-light) 0%, transparent 70%)",
-        }}
-      />
-
-      {/* Feature Title Pill at Top */}
-      <div className="absolute top-4 left-5 right-5 z-10 flex items-center">
-        <span
-          className="inline-block rounded-full px-3.5 py-1 text-xs font-bold tracking-wide"
-          style={{
-            backgroundColor: "var(--feature-color-dark)",
-            color: "var(--feature-color)",
-          }}
-        >
-          {tag}
-        </span>
-      </div>
-
-      {/* Main Image */}
-      <motion.div
-        className="absolute inset-x-6 top-12 bottom-36 z-10 flex items-center justify-center"
-        variants={{
-          initial: { scale: 1, y: 0 },
-          hover: { scale: 1.08, y: -6 },
-        }}
-        transition={{ type: "spring", stiffness: 200, damping: 16 }}
-      >
-        <div className="relative h-full w-full overflow-hidden rounded-xl border border-white/60 shadow-sm">
+      {/* Clean Image Frame (no floating pills overlaid on top) */}
+      <div className="p-3 pb-0">
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#EFF4F2] border border-[#E5E3DC]/60">
           <Image
             src={imageSrc}
             alt={tag}
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         </div>
-      </motion.div>
+      </div>
 
-      {/* Content */}
-      <div className="relative z-20 rounded-xl border border-border bg-background/90 p-4 backdrop-blur-sm">
-        <p className="text-sm font-semibold text-card-foreground leading-snug">
+      {/* Content Below Image */}
+      <div className="flex flex-1 flex-col gap-2.5 p-5">
+        <div className="flex items-center gap-2">
+          {index && (
+            <span className="text-xs font-bold tabular-nums text-[#005450]/70">
+              {index}
+            </span>
+          )}
+          <span
+            className="inline-block rounded-md px-2.5 py-0.5 text-[11px] font-bold tracking-wider"
+            style={{
+              backgroundColor: "var(--feature-color-dark)",
+              color: "var(--feature-color)",
+            }}
+          >
+            {tag}
+          </span>
+        </div>
+        <p className="text-sm font-semibold text-[#004D49] leading-snug">
           {title}
         </p>
       </div>

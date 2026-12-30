@@ -56,7 +56,7 @@ export function ContactForm() {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E5E3DC] shadow-sm p-6 sm:p-8">
+    <div className="bg-white rounded-xl border border-[#E5E3DC] shadow-xs p-6 sm:p-8">
       <h2 className="text-2xl font-bold text-[#004D49]">Send Us a Message</h2>
       <p className="mt-1 text-sm text-slate-600">
         Please fill out the form below for general inquiries, feedback, or
@@ -179,7 +179,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex items-center justify-center gap-2 bg-[#005450] hover:bg-[#003D3A] disabled:opacity-60 text-white font-bold px-6 py-3.5 rounded-xl transition-colors text-sm sm:text-base"
+          className="inline-flex items-center justify-center gap-2 bg-[#005450] hover:bg-[#003D3A] disabled:opacity-60 text-white font-bold px-7 py-3.5 rounded-full transition-colors text-sm sm:text-base"
         >
           {status === "submitting" ? (
             <>

@@ -19,19 +19,23 @@ interface NavBarProps {
   inline?: boolean;
 }
 
+function getMatchedItemName(pathname: string, items: NavItem[]): string | null {
+  const matched = items.find((item) =>
+    item.url === "/"
+      ? pathname === "/"
+      : item.url !== "#" && pathname.startsWith(item.url)
+  );
+  return matched ? matched.name : null;
+}
+
 export function NavBar({ items, className, inline = false }: NavBarProps) {
   const pathname = usePathname();
-  const [activeTab, setActiveTab] = useState(items[0]?.name ?? "");
+  const [activeTab, setActiveTab] = useState<string | null>(() =>
+    getMatchedItemName(pathname, items)
+  );
 
   useEffect(() => {
-    const matched = items.find((item) =>
-      item.url === "/"
-        ? pathname === "/"
-        : item.url !== "#" && pathname.startsWith(item.url)
-    );
-    if (matched) {
-      setActiveTab(matched.name);
-    }
+    setActiveTab(getMatchedItemName(pathname, items));
   }, [pathname, items]);
 
   return (
@@ -43,7 +47,7 @@ export function NavBar({ items, className, inline = false }: NavBarProps) {
         className
       )}
     >
-      <div className="flex items-center gap-1 bg-[#F8F7F4]/90 border border-border backdrop-blur-lg py-1 px-1.5 rounded-full shadow-sm">
+      <div className="flex items-center gap-0.5 xl:gap-1 bg-[#F8F7F4]/90 border border-border backdrop-blur-lg py-1 px-1.5 rounded-full shadow-sm">
         {items.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.name;
@@ -54,7 +58,7 @@ export function NavBar({ items, className, inline = false }: NavBarProps) {
               href={item.url}
               onClick={() => setActiveTab(item.name)}
               className={cn(
-                "relative cursor-pointer whitespace-nowrap text-xs xl:text-sm font-semibold px-3 xl:px-4 py-2 rounded-full transition-colors",
+                "relative cursor-pointer whitespace-nowrap text-xs xl:text-[13px] 2xl:text-sm font-semibold px-2.5 xl:px-3.5 py-2 rounded-full transition-colors",
                 "text-foreground/80 hover:text-primary",
                 isActive && "bg-muted text-primary"
               )}
