@@ -34,49 +34,49 @@ export default function ContactUsPage() {
       <section className="py-8 sm:py-12 pb-20 bg-[#F8F7F4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
           {/* Compact Emergency Contact Strip */}
-          <div className="rounded-2xl border border-red-200/80 bg-white p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="flex items-start sm:items-center gap-3.5">
+          <div className="rounded-2xl border border-red-200/80 bg-white p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 min-w-0">
+            <div className="flex items-start sm:items-center gap-3.5 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-red-50 border border-red-200/70 text-red-700 flex items-center justify-center shrink-0">
                 <AlertCircle className="w-5 h-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-red-700">
                   24/7 Emergency &amp; Reception
                 </p>
-                <p className="text-sm sm:text-base font-semibold text-[#004D49]">
+                <p className="text-sm sm:text-base font-semibold text-[#004D49] break-words">
                   Immediate hospital reception assistance:{" "}
-                  <span className="font-bold text-slate-900">
+                  <span className="font-bold text-slate-900 whitespace-nowrap">
                     {emergencyPhone.display}
                   </span>
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 w-full lg:w-auto shrink-0">
               <a
                 href={emergencyPhone.href}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-red-700 hover:bg-red-800 text-white text-xs sm:text-sm font-bold px-4 py-2.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full bg-red-700 hover:bg-red-800 text-white text-sm font-bold px-5 py-2.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
               >
-                <PhoneCall className="w-4 h-4" />
+                <PhoneCall className="w-4 h-4 shrink-0" />
                 <span>Call Emergency</span>
               </a>
               <a
                 href={opdPhone.href}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#005450]/25 bg-[#F8F7F4] hover:bg-[#EFF4F2] text-[#004D49] text-xs sm:text-sm font-semibold px-4 py-2.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] focus-visible:ring-offset-2"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full border border-[#005450]/25 bg-[#F8F7F4] hover:bg-[#EFF4F2] text-[#004D49] text-sm font-semibold px-5 py-2.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] focus-visible:ring-offset-2"
               >
-                <PhoneCall className="w-4 h-4 text-[#005450]" />
+                <PhoneCall className="w-4 h-4 text-[#005450] shrink-0" />
                 <span>OPD: {opdPhone.display}</span>
               </a>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 min-w-0">
               <ContactForm />
             </div>
 
-            <aside className="lg:col-span-5">
-              <div className="bg-white border border-[#E5E3DC] rounded-2xl p-6 sm:p-8 shadow-xs">
+            <aside className="lg:col-span-5 min-w-0">
+              <div className="bg-white border border-[#E5E3DC] rounded-2xl p-5 sm:p-8 shadow-xs min-w-0">
                 <h2 className="text-xl font-bold text-[#004D49]">
                   Hospital Contact Details
                 </h2>
@@ -85,7 +85,7 @@ export default function ContactUsPage() {
                   {/* 1. Emergency & Reception */}
                   <a
                     href={emergencyPhone.href}
-                    className="group flex items-center justify-between gap-3 py-3.5 first:pt-0 hover:bg-[#F8F7F4]/70 -mx-2 px-2 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
+                    className="group flex items-center justify-between gap-3 min-h-[44px] py-3.5 first:pt-0 hover:bg-[#F8F7F4]/70 -mx-2 px-2 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-9 h-9 rounded-lg bg-red-50 border border-red-200/70 text-red-700 flex items-center justify-center shrink-0">
@@ -95,7 +95,7 @@ export default function ContactUsPage() {
                         <p className="text-xs font-medium text-slate-500">
                           {emergencyPhone.label}
                         </p>
-                        <p className="text-sm font-bold text-[#004D49] group-hover:text-red-700 transition-colors">
+                        <p className="text-sm font-bold text-[#004D49] group-hover:text-red-700 transition-colors break-words">
                           {emergencyPhone.display}
                         </p>
                       </div>
@@ -108,7 +108,7 @@ export default function ContactUsPage() {
                   {/* 2. OPD & Appointment Desk */}
                   <a
                     href={opdPhone.href}
-                    className="group flex items-center justify-between gap-3 py-3.5 hover:bg-[#F8F7F4]/70 -mx-2 px-2 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
+                    className="group flex items-center justify-between gap-3 min-h-[44px] py-3.5 hover:bg-[#F8F7F4]/70 -mx-2 px-2 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-9 h-9 rounded-lg bg-[#EFF4F2] text-[#005450] flex items-center justify-center shrink-0">
@@ -118,7 +118,7 @@ export default function ContactUsPage() {
                         <p className="text-xs font-medium text-slate-500">
                           {opdPhone.label}
                         </p>
-                        <p className="text-sm font-bold text-[#004D49]">
+                        <p className="text-sm font-bold text-[#004D49] break-words">
                           {opdPhone.display}
                         </p>
                       </div>
@@ -131,7 +131,7 @@ export default function ContactUsPage() {
                   {/* 3. Official Email */}
                   <a
                     href={`mailto:${HOSPITAL_INFO.email}`}
-                    className="group flex items-center justify-between gap-3 py-3.5 hover:bg-[#F8F7F4]/70 -mx-2 px-2 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
+                    className="group flex items-center justify-between gap-3 min-h-[44px] py-3.5 hover:bg-[#F8F7F4]/70 -mx-2 px-2 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-9 h-9 rounded-lg bg-[#EFF4F2] text-[#005450] flex items-center justify-center shrink-0">
@@ -141,7 +141,7 @@ export default function ContactUsPage() {
                         <p className="text-xs font-medium text-slate-500">
                           Official Email
                         </p>
-                        <p className="text-sm font-bold text-[#004D49] truncate">
+                        <p className="text-sm font-bold text-[#004D49] min-w-0 break-all sm:break-words">
                           {HOSPITAL_INFO.email}
                         </p>
                       </div>
@@ -152,7 +152,7 @@ export default function ContactUsPage() {
                   </a>
 
                   {/* 4. Hospital Address */}
-                  <div className="flex items-start gap-3 py-3.5">
+                  <div className="flex items-start gap-3 py-3.5 min-w-0">
                     <div className="w-9 h-9 rounded-lg bg-[#EFF4F2] text-[#005450] flex items-center justify-center shrink-0 mt-0.5">
                       <MapPin className="w-4 h-4" />
                     </div>
@@ -160,14 +160,14 @@ export default function ContactUsPage() {
                       <p className="text-xs font-medium text-slate-500">
                         Hospital Address
                       </p>
-                      <p className="mt-0.5 font-medium text-slate-700 leading-relaxed">
+                      <p className="mt-0.5 font-medium text-slate-700 leading-relaxed min-w-0 break-words">
                         {HOSPITAL_INFO.address.full}
                       </p>
                     </div>
                   </div>
 
                   {/* 5. Opening Hours */}
-                  <div className="flex items-start gap-3 py-3.5">
+                  <div className="flex items-start gap-3 py-3.5 min-w-0">
                     <div className="w-9 h-9 rounded-lg bg-[#EFF4F2] text-[#005450] flex items-center justify-center shrink-0 mt-0.5">
                       <Clock className="w-4 h-4" />
                     </div>
@@ -178,7 +178,7 @@ export default function ContactUsPage() {
                       <p className="font-semibold text-[#004D49]">
                         Emergency: {HOSPITAL_INFO.hours.emergency}
                       </p>
-                      <p className="text-xs text-slate-600 leading-relaxed">
+                      <p className="text-xs text-slate-600 leading-relaxed break-words">
                         OPD: {HOSPITAL_INFO.hours.opd}
                       </p>
                     </div>
@@ -189,7 +189,7 @@ export default function ContactUsPage() {
                     href={HOSPITAL_INFO.socialLinks[0].href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-3 pt-3.5 pb-1 hover:bg-[#F8F7F4]/70 -mx-2 px-2 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
+                    className="group flex items-center justify-between gap-3 min-h-[44px] pt-3.5 pb-1 hover:bg-[#F8F7F4]/70 -mx-2 px-2 rounded-xl transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-9 h-9 rounded-lg bg-[#EFF4F2] text-[#005450] flex items-center justify-center shrink-0">
@@ -199,7 +199,7 @@ export default function ContactUsPage() {
                         <p className="text-xs font-medium text-slate-500">
                           Official Social Page
                         </p>
-                        <p className="text-sm font-bold text-[#004D49] truncate">
+                        <p className="text-sm font-bold text-[#004D49] min-w-0 break-words">
                           Facebook — Sri Raj Trust Hospital
                         </p>
                       </div>
@@ -212,17 +212,17 @@ export default function ContactUsPage() {
           </div>
 
           {/* Cohesive Location & Embedded Google Map */}
-          <div className="bg-white border border-[#E5E3DC] rounded-2xl overflow-hidden shadow-xs">
-            <div className="px-5 py-4 sm:px-6 border-b border-[#E5E3DC] bg-[#F8F7F4] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-start gap-3">
+          <div className="bg-white border border-[#E5E3DC] rounded-2xl overflow-hidden shadow-xs w-full min-w-0">
+            <div className="px-5 py-4 sm:px-6 border-b border-[#E5E3DC] bg-[#F8F7F4] flex flex-col sm:flex-row sm:items-center justify-between gap-3 min-w-0">
+              <div className="flex items-start gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-lg bg-[#EFF4F2] text-[#005450] flex items-center justify-center shrink-0">
                   <MapPin className="w-4 h-4" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h2 className="text-base font-bold text-[#004D49]">
                     {HOSPITAL_INFO.name} — Mithapur Campus
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-600">
+                  <p className="text-xs sm:text-sm text-slate-600 min-w-0 break-words">
                     {HOSPITAL_INFO.address.full}
                   </p>
                 </div>
@@ -231,17 +231,17 @@ export default function ContactUsPage() {
                 href={HOSPITAL_INFO.address.mapDirectionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full border border-[#005450]/30 bg-white hover:bg-[#EFF4F2] text-[#005450] text-xs sm:text-sm font-semibold transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full border border-[#005450]/30 bg-white hover:bg-[#EFF4F2] text-[#005450] text-sm font-semibold transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
               >
                 <span>Get Directions</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
               </a>
             </div>
-            <div className="bg-[#EFF4F2]">
+            <div className="w-full overflow-hidden bg-[#EFF4F2]">
               <iframe
                 title="Sri Raj Trust Hospital Location Map"
                 src={HOSPITAL_INFO.address.mapEmbedUrl}
-                className="w-full h-[260px] sm:h-[340px] lg:h-[360px] border-0 block"
+                className="w-full max-w-full h-[240px] sm:h-[340px] lg:h-[380px] border-0 block"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />

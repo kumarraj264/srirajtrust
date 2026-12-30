@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { HOSPITAL_INFO } from "@/data/hospital";
 import { useLanguage } from "./LanguageContext";
@@ -126,19 +126,54 @@ export function CareHubTabs() {
   const { lang } = useLanguage();
   const isHi = lang === "hi";
   const [activeId, setActiveId] = useState("emergency");
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const activeTab = CARE_TABS.find((t) => t.id === activeId) || CARE_TABS[0];
 
+  const handleTabKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    let nextIndex: number | null = null;
+    if (e.key === "ArrowRight") {
+      nextIndex = (index + 1) % CARE_TABS.length;
+    } else if (e.key === "ArrowLeft") {
+      nextIndex = (index - 1 + CARE_TABS.length) % CARE_TABS.length;
+    } else if (e.key === "Home") {
+      nextIndex = 0;
+    } else if (e.key === "End") {
+      nextIndex = CARE_TABS.length - 1;
+    }
+    if (nextIndex !== null) {
+      e.preventDefault();
+      setActiveId(CARE_TABS[nextIndex].id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
+
   return (
-    <div className="space-y-8">
-      <div className="flex flex-wrap justify-center gap-2.5">
-        {CARE_TABS.map((tab) => {
+    <div className="space-y-6 sm:space-y-8 min-w-0">
+      <div
+        role="tablist"
+        aria-label={isHi ? "अस्पताल एवं संस्थान सेवाएं" : "Care and Institute Services"}
+        className="flex flex-wrap justify-center gap-2 sm:gap-2.5"
+      >
+        {CARE_TABS.map((tab, index) => {
           const isActive = tab.id === activeId;
           return (
             <button
               key={tab.id}
+              ref={(el) => {
+                tabRefs.current[index] = el;
+              }}
+              id={`carehub-tab-${tab.id}`}
+              role="tab"
               type="button"
+              aria-selected={isActive}
+              aria-controls={`carehub-panel-${tab.id}`}
+              tabIndex={isActive ? 0 : -1}
               onClick={() => setActiveId(tab.id)}
-              className={`px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+              onKeyDown={(e) => handleTabKeyDown(e, index)}
+              className={`min-h-[44px] w-full sm:w-auto px-4 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#005450] ${
                 isActive
                   ? "bg-[#005450] text-white shadow-sm"
                   : "bg-white text-[#004D49] border border-[#E5E3DC] hover:border-[#005450]"
@@ -150,28 +185,33 @@ export function CareHubTabs() {
         })}
       </div>
 
-      <div className="max-w-3xl mx-auto bg-white rounded-xl border border-[#E5E3DC] shadow-xs p-8 sm:p-10 text-center space-y-4">
+      <div
+        id={`carehub-panel-${activeTab.id}`}
+        role="tabpanel"
+        aria-labelledby={`carehub-tab-${activeTab.id}`}
+        className="max-w-3xl mx-auto min-w-0 bg-white rounded-xl border border-[#E5E3DC] shadow-xs p-5 sm:p-8 md:p-10 text-center space-y-4"
+      >
         <p className="text-xs font-bold uppercase tracking-widest text-[#005450]">
           {isHi ? activeTab.eyebrowHi : activeTab.eyebrow}
         </p>
-        <h3 className="text-2xl sm:text-3xl font-medium text-[#004D49]">
+        <h3 className="text-[clamp(1.25rem,1.05rem+1.1vw,1.875rem)] font-medium text-[#004D49] leading-tight">
           {isHi ? activeTab.titleHi : activeTab.title}
         </h3>
         <p className="text-sm sm:text-base text-[#004D49]/80 leading-relaxed max-w-2xl mx-auto">
           {isHi ? activeTab.descriptionHi : activeTab.description}
         </p>
-        <div className="pt-3 flex flex-wrap justify-center gap-3">
+        <div className="pt-2 flex flex-col sm:flex-row flex-wrap justify-center gap-3">
           {activeTab.primaryCta.isTel ? (
             <a
               href={activeTab.primaryCta.href}
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold bg-[#DC2626] hover:bg-red-700 text-white transition-colors"
+              className="inline-flex items-center justify-center w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-full text-sm font-semibold bg-[#DC2626] hover:bg-red-700 text-white transition-colors"
             >
               {isHi ? activeTab.primaryCta.labelHi : activeTab.primaryCta.label}
             </a>
           ) : (
             <Link
               href={activeTab.primaryCta.href}
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold bg-[#005450] hover:bg-[#003D3A] text-white transition-colors"
+              className="inline-flex items-center justify-center w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-full text-sm font-semibold bg-[#005450] hover:bg-[#003D3A] text-white transition-colors"
             >
               {isHi ? activeTab.primaryCta.labelHi : activeTab.primaryCta.label}
             </Link>
@@ -179,7 +219,7 @@ export function CareHubTabs() {
 
           <Link
             href={activeTab.secondaryCta.href}
-            className="inline-flex items-center justify-center px-6 py-3 rounded-full text-sm font-semibold border border-[#005450]/25 text-[#004D49] hover:bg-[#F8F7F4] transition-colors"
+            className="inline-flex items-center justify-center w-full sm:w-auto min-h-[44px] px-6 py-3 rounded-full text-sm font-semibold border border-[#005450]/25 text-[#004D49] hover:bg-[#F8F7F4] transition-colors"
           >
             {isHi
               ? activeTab.secondaryCta.labelHi

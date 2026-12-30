@@ -12,10 +12,10 @@ export default function HomePage() {
       {/* 1. Interactive Scroll-Story Hero with Nursing Students Showcase */}
       <FlooLandingScroll />
 
-      {/* 2. 3-Column Feature Cards (One Medical Overlapping Strip) */}
-      <section className="bg-white py-14 sm:py-16">
+      {/* 2. 3-Column Feature Cards */}
+      <section className="bg-white py-12 sm:py-16">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {[
               {
                 eyebrow: "24/7 EMERGENCY",
@@ -42,21 +42,22 @@ export default function HomePage() {
               <Link
                 key={card.title}
                 href={card.href}
-                className="group space-y-4 block"
+                className="group min-w-0 space-y-3 sm:space-y-4 block"
               >
-                <div className="relative h-56 rounded-xl overflow-hidden bg-[#EFF4F2]">
+                <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#EFF4F2]">
                   <Image
                     src={card.image}
                     alt={card.title}
                     fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
-                <div className="space-y-1.5 text-center">
-                  <h3 className="text-2xl font-medium text-[#004D49] group-hover:text-[#005450]">
+                <div className="space-y-1 text-center min-w-0">
+                  <h3 className="text-[clamp(1.125rem,1.02rem+0.6vw,1.5rem)] font-medium text-[#004D49] group-hover:text-[#005450]">
                     {card.title}
                   </h3>
-                  <p className="text-sm font-semibold text-[#005450] underline underline-offset-4">
+                  <p className="inline-flex items-center justify-center min-h-[44px] text-sm font-semibold text-[#005450] underline underline-offset-4 px-2">
                     {card.cta}
                   </p>
                 </div>
@@ -67,13 +68,13 @@ export default function HomePage() {
       </section>
 
       {/* 3. Interactive Care Hub ("The care you need, all in one place") */}
-      <section className="py-16 sm:py-20 bg-[#F8F7F4] border-y border-[#E5E3DC]">
+      <section className="py-12 sm:py-16 lg:py-20 bg-[#F8F7F4] border-y border-[#E5E3DC]">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-3xl sm:text-4xl font-medium text-[#004D49]">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 min-w-0">
+            <h2 className="text-[clamp(1.375rem,1.1rem+1.4vw,2.25rem)] font-medium text-[#004D49] leading-tight">
               The care you need, all in one place
             </h2>
-            <p className="mt-3 text-[#004D49]/80 text-sm sm:text-base">
+            <p className="mt-3 text-[#004D49]/80 text-[clamp(0.9375rem,0.9rem+0.25vw,1.0625rem)] leading-relaxed">
               Choose a clinical department or training institute to see how Sri
               Raj Trust supports your family and career.
             </p>
@@ -83,29 +84,29 @@ export default function HomePage() {
         </ScrollReveal>
       </section>
 
-      {/* 4. Dark Forest Jade Callout Band (One Medical Membership Pattern) */}
-      <section className="bg-gradient-to-br from-[#1F4E46] to-[#005450] text-white py-16 sm:py-20">
+      {/* 4. Dark Forest Jade Callout Band */}
+      <section className="bg-gradient-to-br from-[#1F4E46] to-[#005450] text-white py-12 sm:py-16 lg:py-20">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 space-y-5">
-              <h2 className="text-3xl sm:text-4xl font-medium leading-tight">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-5 min-w-0 space-y-5">
+              <h2 className="text-[clamp(1.375rem,1.1rem+1.4vw,2.25rem)] font-medium leading-tight">
                 Four decades of trusted care in Mithapur, Patna
               </h2>
-              <p className="text-sm text-[#CBE6DF] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#CBE6DF] leading-relaxed">
                 Led by Director {HOSPITAL_INFO.director.name} under{" "}
                 {HOSPITAL_INFO.legalTrustName}.
               </p>
               <div className="pt-1">
                 <Link
                   href="/book-appointment"
-                  className="inline-flex items-center justify-center bg-[#FFC776] hover:bg-[#f7b95e] text-[#004D49] font-bold px-7 py-3.5 rounded-full text-sm transition-colors"
+                  className="inline-flex items-center justify-center w-full sm:w-auto min-h-[44px] bg-[#FFC776] hover:bg-[#f7b95e] text-[#004D49] font-bold px-7 py-3 rounded-full text-sm transition-colors"
                 >
                   Book OPD Appointment
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 min-w-0">
               {[
                 { value: "1985", label: "Hospital Founded" },
                 { value: "2013", label: "Institutes Founded" },
@@ -114,12 +115,14 @@ export default function HomePage() {
               ].map((stat) => (
                 <div
                   key={stat.value}
-                  className="bg-white/10 border border-white/15 rounded-xl p-5 text-center"
+                  className="min-w-0 bg-white/10 border border-white/15 rounded-xl p-4 sm:p-5 text-center"
                 >
-                  <p className="text-3xl font-semibold text-white">
+                  <p className="text-2xl sm:text-3xl font-semibold text-white tabular-nums">
                     {stat.value}
                   </p>
-                  <p className="mt-1 text-xs text-[#CBE6DF]">{stat.label}</p>
+                  <p className="mt-1 text-xs text-[#CBE6DF] break-words">
+                    {stat.label}
+                  </p>
                 </div>
               ))}
             </div>
@@ -128,28 +131,29 @@ export default function HomePage() {
       </section>
 
       {/* 5. About & Director Portrait Section */}
-      <section className="py-16 sm:py-20 bg-white">
+      <section className="py-12 sm:py-16 lg:py-20 bg-white">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-[320px] aspect-[4/5] rounded-xl overflow-hidden shadow-lg border border-[#E5E3DC] bg-[#EFF4F2]">
+              <div className="relative w-full max-w-[300px] sm:max-w-[320px] aspect-[4/5] rounded-xl overflow-hidden shadow-lg border border-[#E5E3DC] bg-[#EFF4F2]">
                 <Image
                   src="/images/director-portrait.jpg"
                   alt="Dr. N.P. Priyedershy, Director of Sri Raj Trust Hospital"
                   fill
                   loading="eager"
+                  sizes="(max-width: 640px) 300px, 320px"
                   className="object-cover object-top"
                 />
               </div>
             </div>
 
-            <div className="lg:col-span-7 space-y-5">
-              <h2 className="text-3xl sm:text-4xl font-medium text-[#004D49]">
+            <div className="lg:col-span-7 min-w-0 space-y-5">
+              <h2 className="text-[clamp(1.375rem,1.1rem+1.4vw,2.25rem)] font-medium text-[#004D49] leading-tight">
                 Serving Patna with compassion &amp; clinical integrity since
                 1985
               </h2>
 
-              <p className="text-[#004D49]/80 text-sm sm:text-base leading-relaxed">
+              <p className="text-[#004D49]/80 text-[clamp(0.9375rem,0.9rem+0.25vw,1.0625rem)] leading-relaxed">
                 Founded under the{" "}
                 <strong className="text-[#004D49]">
                   {HOSPITAL_INFO.legalTrustName}
@@ -163,20 +167,20 @@ export default function HomePage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                <div className="p-5 rounded-xl bg-[#F8F7F4] border border-[#E5E3DC] text-center">
+                <div className="min-w-0 p-5 rounded-xl bg-[#F8F7F4] border border-[#E5E3DC] text-center">
                   <h3 className="font-semibold text-base text-[#004D49]">
                     Charitable &amp; Ethical Care
                   </h3>
-                  <p className="mt-1 text-xs text-[#004D49]/75 leading-relaxed">
+                  <p className="mt-1 text-xs sm:text-sm text-[#004D49]/75 leading-relaxed">
                     Accessible treatment, cashless insurance desk, and
                     round-the-clock trauma response.
                   </p>
                 </div>
-                <div className="p-5 rounded-xl bg-[#F8F7F4] border border-[#E5E3DC] text-center">
+                <div className="min-w-0 p-5 rounded-xl bg-[#F8F7F4] border border-[#E5E3DC] text-center">
                   <h3 className="font-semibold text-base text-[#004D49]">
                     Clinical Teaching Campus
                   </h3>
-                  <p className="mt-1 text-xs text-[#004D49]/75 leading-relaxed">
+                  <p className="mt-1 text-xs sm:text-sm text-[#004D49]/75 leading-relaxed">
                     Training future nurses and allied health professionals
                     inside live hospital wards.
                   </p>
@@ -186,7 +190,7 @@ export default function HomePage() {
               <div className="pt-2">
                 <Link
                   href="/about-us"
-                  className="inline-flex items-center justify-center bg-[#005450] hover:bg-[#003D3A] text-white font-semibold px-7 py-3.5 rounded-full text-sm transition-colors"
+                  className="inline-flex items-center justify-center w-full sm:w-auto min-h-[44px] bg-[#005450] hover:bg-[#003D3A] text-white font-semibold px-7 py-3 rounded-full text-sm transition-colors"
                 >
                   Read Our Story &amp; Leadership
                 </Link>
@@ -197,17 +201,17 @@ export default function HomePage() {
       </section>
 
       {/* 6. Soft Sage Campus Strip */}
-      <section className="py-16 sm:py-20 bg-[#EFF4F2] border-t border-[#DCE6E1]">
+      <section className="py-12 sm:py-16 lg:py-20 bg-[#EFF4F2] border-t border-[#DCE6E1]">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
-              <h2 className="text-3xl font-medium text-[#004D49]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+            <div className="min-w-0">
+              <h2 className="text-[clamp(1.375rem,1.1rem+1.3vw,2rem)] font-medium text-[#004D49] leading-tight">
                 Inside Sri Raj Trust, Mithapur
               </h2>
             </div>
             <Link
               href="/gallery"
-              className="inline-flex items-center justify-center px-6 py-2.5 rounded-full border border-[#005450]/25 bg-white hover:bg-[#F8F7F4] text-xs sm:text-sm font-semibold text-[#004D49] shrink-0"
+              className="inline-flex items-center justify-center w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-full border border-[#005450]/25 bg-white hover:bg-[#F8F7F4] text-sm font-semibold text-[#004D49] shrink-0 transition-colors"
             >
               View Full Gallery
             </Link>
@@ -216,7 +220,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               {
-                image: "/images/uploads/SAI_4648-1.webp",
+                image: "/images/uploads/SAI_4648-1.png",
                 title: "Mithapur Campus",
                 subtitle: "Main Hospital & Academic Block",
               },
@@ -239,14 +243,15 @@ export default function HomePage() {
               <Link
                 key={card.title}
                 href="/gallery"
-                className="group bg-white rounded-xl border border-[#DCE6E1] overflow-hidden shadow-xs hover:shadow-md transition-all"
+                className="group min-w-0 bg-white rounded-xl border border-[#DCE6E1] overflow-hidden shadow-xs hover:shadow-md transition-all"
               >
-                <div className="relative h-44 bg-[#EFF4F2] overflow-hidden">
+                <div className="relative aspect-[4/3] w-full bg-[#EFF4F2] overflow-hidden">
                   <Image
                     src={card.image}
                     alt={card.title}
                     fill
                     loading="eager"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className={`${
                       card.image.includes("director-portrait")
                         ? "object-contain object-top"
@@ -254,11 +259,11 @@ export default function HomePage() {
                     } transition-transform duration-300`}
                   />
                 </div>
-                <div className="p-4 text-center">
+                <div className="p-4 text-center min-w-0">
                   <h3 className="font-semibold text-base text-[#004D49]">
                     {card.title}
                   </h3>
-                  <p className="text-xs text-[#004D49]/70 mt-0.5">
+                  <p className="text-xs text-[#004D49]/70 mt-0.5 break-words">
                     {card.subtitle}
                   </p>
                 </div>

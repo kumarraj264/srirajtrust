@@ -15,22 +15,22 @@ export function HospitalLogo({
     variant === "light" ? "text-[#B8DDD3]" : "text-[#005450]/75";
 
   return (
-    <div className={`inline-flex items-center gap-3 ${className}`}>
+    <div className={`inline-flex items-center gap-2 sm:gap-3 min-w-0 max-w-full ${className}`}>
       <Image
         src="/images/hospital-logo.png"
         alt="Sri Raj Trust Hospital Emblem"
         width={48}
         height={48}
-        className="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0"
+        className="w-9 h-9 sm:w-12 sm:h-12 object-contain shrink-0"
         priority
       />
-      <div className="flex flex-col leading-tight">
+      <div className="flex flex-col leading-tight min-w-0">
         <span
-          className={`text-base sm:text-lg font-bold tracking-tight ${titleColor}`}
+          className={`text-sm sm:text-lg font-bold tracking-tight ${titleColor}`}
         >
           Sri Raj Trust
         </span>
-        <span className={`text-[11px] font-medium ${subtitleColor}`}>
+        <span className={`text-[10px] sm:text-[11px] font-medium leading-tight break-words ${subtitleColor}`}>
           Hospital &amp; Medical Institutes
         </span>
       </div>

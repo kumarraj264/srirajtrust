@@ -592,6 +592,10 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
   } | null>(null);
   const [activeVideo, setActiveVideo] = useState<VideoCard | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const lightboxCloseRef = useRef<HTMLButtonElement | null>(null);
+  const videoCloseRef = useRef<HTMLButtonElement | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const pills = [
     `All Photos (${PHOTO_CARDS.length})`,
@@ -605,12 +609,40 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
   const isVideos = filter.startsWith("Videos");
   const isNews = filter.startsWith("News");
 
+  const activePillIndex = Math.max(0, pills.indexOf(filter));
+
+  const handleTabKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    let nextIndex: number | null = null;
+    if (e.key === "ArrowRight") {
+      nextIndex = (index + 1) % pills.length;
+    } else if (e.key === "ArrowLeft") {
+      nextIndex = (index - 1 + pills.length) % pills.length;
+    } else if (e.key === "Home") {
+      nextIndex = 0;
+    } else if (e.key === "End") {
+      nextIndex = pills.length - 1;
+    }
+    if (nextIndex !== null) {
+      e.preventDefault();
+      setFilter(pills[nextIndex]);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
+
   const visiblePhotos = filter.startsWith("All Photos")
     ? PHOTO_CARDS
     : PHOTO_CARDS.filter((p) => p.category === filter);
 
-  const openLightbox = (items: LightboxEntry[], index: number) => {
-    lastTriggerRef.current = document.activeElement as HTMLElement | null;
+  const openLightbox = (
+    items: LightboxEntry[],
+    index: number,
+    triggerEl?: HTMLElement | null
+  ) => {
+    lastTriggerRef.current =
+      triggerEl ?? (document.activeElement as HTMLElement | null);
     setLightboxState({ items, index });
   };
 
@@ -628,8 +660,44 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
     });
   }, []);
 
+  const goPrevLightbox = useCallback(() => {
+    setLightboxState((prev) =>
+      prev
+        ? {
+            ...prev,
+            index: (prev.index - 1 + prev.items.length) % prev.items.length,
+          }
+        : null
+    );
+  }, []);
+
+  const goNextLightbox = useCallback(() => {
+    setLightboxState((prev) =>
+      prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
+    );
+  }, []);
+
+  const isLightboxOpen = Boolean(lightboxState);
+  const isVideoOpen = Boolean(activeVideo);
+
   useEffect(() => {
-    const isModalOpen = Boolean(lightboxState || activeVideo);
+    if (isLightboxOpen) {
+      requestAnimationFrame(() => {
+        lightboxCloseRef.current?.focus();
+      });
+    }
+  }, [isLightboxOpen]);
+
+  useEffect(() => {
+    if (isVideoOpen) {
+      requestAnimationFrame(() => {
+        videoCloseRef.current?.focus();
+      });
+    }
+  }, [isVideoOpen]);
+
+  useEffect(() => {
+    const isModalOpen = isLightboxOpen || isVideoOpen;
     if (!isModalOpen) return;
 
     const prevOverflow = document.body.style.overflow;
@@ -637,24 +705,12 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        if (lightboxState) closeLightbox();
-        if (activeVideo) closeVideo();
-      } else if (lightboxState && e.key === "ArrowRight") {
-        setLightboxState((prev) =>
-          prev
-            ? { ...prev, index: (prev.index + 1) % prev.items.length }
-            : null
-        );
-      } else if (lightboxState && e.key === "ArrowLeft") {
-        setLightboxState((prev) =>
-          prev
-            ? {
-                ...prev,
-                index:
-                  (prev.index - 1 + prev.items.length) % prev.items.length,
-              }
-            : null
-        );
+        if (isLightboxOpen) closeLightbox();
+        if (isVideoOpen) closeVideo();
+      } else if (isLightboxOpen && e.key === "ArrowRight") {
+        goNextLightbox();
+      } else if (isLightboxOpen && e.key === "ArrowLeft") {
+        goPrevLightbox();
       }
     };
 
@@ -663,7 +719,14 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [lightboxState, activeVideo, closeLightbox, closeVideo]);
+  }, [
+    isLightboxOpen,
+    isVideoOpen,
+    closeLightbox,
+    closeVideo,
+    goNextLightbox,
+    goPrevLightbox,
+  ]);
 
   const photoLightboxItems: LightboxEntry[] = visiblePhotos.map((p) => ({
     src: p.full,
@@ -689,22 +752,22 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
     <div className="space-y-8">
       {/* Editorial Gallery Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E5E3DC] pb-6">
-        <div className="space-y-2 max-w-2xl">
+        <div className="space-y-2 max-w-2xl min-w-0">
           <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
             Campus Life &amp; Moments
           </p>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#004D49]">
+          <h1 className="text-[clamp(1.625rem,1.2rem+2vw,2.75rem)] font-bold text-[#004D49] leading-[1.15] break-words">
             Campus &amp; Clinical Gallery
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p className="text-[clamp(0.9375rem,0.9rem+0.25vw,1.0625rem)] text-slate-600 leading-relaxed">
             Explore our Mithapur hospital campus, clinical facilities, nursing
             education labs, and community health events.
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-[#DCE6E1] text-xs font-semibold text-[#004D49] shadow-2xs self-start md:self-end shrink-0">
-          <Images className="w-4 h-4 text-[#005450]" />
-          <span>
+        <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-[#DCE6E1] text-xs font-semibold text-[#004D49] shadow-2xs self-start md:self-end shrink-0 max-w-full">
+          <Images className="w-4 h-4 text-[#005450] shrink-0" />
+          <span className="break-words">
             {PHOTO_CARDS.length} Photos &bull; {VIDEO_CARDS.length} Videos
             &bull; {NEWS_CARDS.length} News Clippings
           </span>
@@ -712,32 +775,55 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
       </div>
 
       {/* Category Filter Bar */}
-      <div
-        role="tablist"
-        aria-label="Gallery Categories"
-        className="flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"
-      >
-        {pills.map((pill) => {
-          const active = filter === pill;
-          return (
-            <button
-              key={pill}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setFilter(pill)}
-              className={`whitespace-nowrap shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] ${
-                active
-                  ? "bg-[#005450] text-white shadow-xs"
-                  : "bg-white text-slate-700 border border-[#E5E3DC] hover:border-[#005450]/40 hover:text-[#004D49]"
-              }`}
-            >
-              {pill}
-            </button>
-          );
-        })}
+      <div className="space-y-1.5">
+        <div className="relative">
+          <div
+            role="tablist"
+            aria-label="Gallery Categories"
+            className="flex items-center gap-2 overflow-x-auto pb-1.5 pr-10 sm:pr-0 sm:flex-wrap sm:overflow-visible"
+          >
+            {pills.map((pill, idx) => {
+              const active = filter === pill;
+              return (
+                <button
+                  key={pill}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
+                  id={`gallery-tab-${idx}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  aria-controls="gallery-tabpanel"
+                  tabIndex={active ? 0 : -1}
+                  onClick={() => setFilter(pill)}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                  className={`whitespace-nowrap shrink-0 min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] ${
+                    active
+                      ? "bg-[#005450] text-white shadow-xs"
+                      : "bg-white text-slate-700 border border-[#E5E3DC] hover:border-[#005450]/40 hover:text-[#004D49]"
+                  }`}
+                >
+                  {pill}
+                </button>
+              );
+            })}
+          </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none sm:hidden absolute right-0 top-0 bottom-1.5 w-10 bg-gradient-to-l from-[#F8F7F4] via-[#F8F7F4]/80 to-transparent"
+          />
+        </div>
+        <p className="text-[11px] font-medium text-slate-500 sm:hidden">
+          Swipe left or right to view all categories &rarr;
+        </p>
       </div>
 
+      <div
+        id="gallery-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`gallery-tab-${activePillIndex}`}
+      >
       {/* Editorial Photo Gallery */}
       {!isVideos && !isNews && (
         <div className="space-y-6">
@@ -749,12 +835,14 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                   <button
                     key={card.id}
                     type="button"
-                    onClick={() => openLightbox(photoLightboxItems, idx)}
+                    onClick={(e) =>
+                      openLightbox(photoLightboxItems, idx, e.currentTarget)
+                    }
                     className={`${
                       idx === 0 ? "md:col-span-7" : "md:col-span-5"
-                    } group text-left bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden shadow-xs hover:shadow-md hover:border-[#005450]/35 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]`}
+                    } group text-left bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden shadow-xs hover:shadow-md hover:border-[#005450]/35 transition-all flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]`}
                   >
-                    <div className="relative h-64 sm:h-80 lg:h-[360px] bg-[#EFF4F2] overflow-hidden">
+                    <div className="relative aspect-[4/3] md:aspect-auto md:h-[320px] lg:h-[360px] w-full bg-[#EFF4F2] overflow-hidden">
                       <GalleryCardImage
                         src={card.thumb}
                         fallback={card.fallback}
@@ -768,11 +856,11 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                         <Expand className="w-4 h-4" />
                       </span>
                     </div>
-                    <div className="p-4 sm:p-5 space-y-1">
+                    <div className="p-4 sm:p-5 space-y-1 min-w-0">
                       <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
                         {card.eyebrow}
                       </p>
-                      <h2 className="text-base sm:text-lg font-bold text-[#004D49] line-clamp-2">
+                      <h2 className="text-base sm:text-lg font-bold text-[#004D49] leading-snug break-words">
                         {card.title}
                       </h2>
                     </div>
@@ -780,21 +868,22 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                 ))}
               </div>
 
-              {/* Balanced Natural-Aspect Masonry Grid for Remaining Photos */}
-              <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
+              {/* Responsive CSS Grid for Remaining Photos */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {visiblePhotos.slice(2).map((card, idx) => (
                   <button
                     key={card.id}
                     type="button"
-                    onClick={() => openLightbox(photoLightboxItems, idx + 2)}
-                    className="group w-full text-left break-inside-avoid block bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden shadow-xs hover:shadow-md hover:border-[#005450]/35 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
+                    onClick={(e) =>
+                      openLightbox(photoLightboxItems, idx + 2, e.currentTarget)
+                    }
+                    className="group w-full text-left flex flex-col bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden shadow-xs hover:shadow-md hover:border-[#005450]/35 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
                   >
-                    <div className="relative bg-[#EFF4F2] overflow-hidden">
+                    <div className="relative aspect-[4/3] w-full bg-[#EFF4F2] overflow-hidden">
                       <GalleryCardImage
                         src={card.thumb}
                         fallback={card.fallback}
                         alt={card.title}
-                        className="relative w-full h-auto block opacity-100 group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                       />
                       <span
                         aria-hidden="true"
@@ -803,11 +892,11 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                         <Expand className="w-4 h-4" />
                       </span>
                     </div>
-                    <div className="p-4 space-y-1">
+                    <div className="p-4 space-y-1 min-w-0">
                       <p className="text-[11px] font-bold uppercase tracking-wider text-[#005450]">
                         {card.eyebrow}
                       </p>
-                      <h2 className="text-sm font-bold text-[#004D49] line-clamp-2 leading-snug">
+                      <h2 className="text-sm font-bold text-[#004D49] leading-snug break-words">
                         {card.title}
                       </h2>
                     </div>
@@ -816,15 +905,17 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
               </div>
             </>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {visiblePhotos.map((card, idx) => (
                 <button
                   key={card.id}
                   type="button"
-                  onClick={() => openLightbox(photoLightboxItems, idx)}
-                  className="group text-left bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden shadow-xs hover:shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
+                  onClick={(e) =>
+                    openLightbox(photoLightboxItems, idx, e.currentTarget)
+                  }
+                  className="group text-left flex flex-col bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden shadow-xs hover:shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
                 >
-                  <div className="relative h-64 bg-[#EFF4F2] overflow-hidden">
+                  <div className="relative aspect-[4/3] w-full bg-[#EFF4F2] overflow-hidden">
                     <GalleryCardImage
                       src={card.thumb}
                       fallback={card.fallback}
@@ -832,11 +923,11 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                       eager
                     />
                   </div>
-                  <div className="p-4 space-y-1">
+                  <div className="p-4 space-y-1 min-w-0">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-[#005450]">
                       {card.eyebrow}
                     </p>
-                    <h2 className="text-sm sm:text-base font-bold text-[#004D49] line-clamp-2">
+                    <h2 className="text-sm sm:text-base font-bold text-[#004D49] leading-snug break-words">
                       {card.title}
                     </h2>
                   </div>
@@ -853,18 +944,17 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
           {VIDEO_CARDS.map((video) => (
             <article
               key={video.id}
-              className="group bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden shadow-xs hover:shadow-md hover:border-[#005450]/35 transition-all flex flex-col justify-between"
+              className="group min-w-0 bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden shadow-xs hover:shadow-md hover:border-[#005450]/35 transition-all flex flex-col justify-between"
             >
               <button
                 type="button"
-                onClick={() => {
-                  lastTriggerRef.current =
-                    document.activeElement as HTMLElement | null;
+                onClick={(e) => {
+                  lastTriggerRef.current = e.currentTarget;
                   setActiveVideo(video);
                 }}
                 className="text-left w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
               >
-                <div className="relative h-52 bg-[#EFF4F2] overflow-hidden">
+                <div className="relative aspect-video w-full bg-[#EFF4F2] overflow-hidden">
                   <GalleryCardImage
                     src={video.thumbnail}
                     alt={video.title}
@@ -874,24 +964,24 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                     <PlayCircle className="w-14 h-14 text-white drop-shadow-lg transition-transform duration-300 group-hover:scale-105" />
                   </div>
                 </div>
-                <div className="p-4 space-y-1.5">
+                <div className="p-4 space-y-1.5 min-w-0">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
                     {video.channel}
                   </p>
-                  <h2 className="text-sm sm:text-base font-bold text-[#004D49] line-clamp-2">
+                  <h2 className="text-sm sm:text-base font-bold text-[#004D49] leading-snug break-words">
                     {video.title}
                   </h2>
                 </div>
               </button>
-              <div className="px-4 pb-4">
+              <div className="px-4 pb-3">
                 <a
                   href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-[#005450]"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] py-2 text-xs font-semibold text-slate-600 hover:text-[#005450]"
                 >
                   <span>Watch on YouTube</span>
-                  <ExternalLink className="w-3 h-3" />
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                 </a>
               </div>
             </article>
@@ -906,10 +996,12 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
             <button
               key={item.id}
               type="button"
-              onClick={() => openLightbox(newsLightboxItems, idx)}
-              className="group text-left bg-white rounded-2xl border border-[#E5E3DC] p-4 shadow-xs hover:shadow-md hover:border-[#005450]/35 transition-all flex flex-col sm:flex-row gap-4 items-stretch focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
+              onClick={(e) =>
+                openLightbox(newsLightboxItems, idx, e.currentTarget)
+              }
+              className="group min-w-0 text-left bg-white rounded-2xl border border-[#E5E3DC] p-4 shadow-xs hover:shadow-md hover:border-[#005450]/35 transition-all flex flex-col sm:flex-row gap-4 items-stretch focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
             >
-              <div className="relative w-full sm:w-44 h-44 sm:h-36 shrink-0 rounded-xl bg-[#F8F7F4] border border-[#E5E3DC]/80 overflow-hidden">
+              <div className="relative w-full aspect-[4/3] sm:w-44 sm:aspect-auto sm:min-h-[144px] shrink-0 rounded-xl bg-[#F8F7F4] border border-[#E5E3DC]/80 overflow-hidden">
                 <GalleryCardImage
                   src={item.image}
                   fallback={item.fallback}
@@ -917,18 +1009,18 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                   className="relative w-full h-full object-contain p-1.5 group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transition-none"
                 />
               </div>
-              <div className="flex flex-1 flex-col justify-between py-1">
-                <div className="space-y-1.5">
+              <div className="flex flex-1 flex-col justify-between py-1 min-w-0">
+                <div className="space-y-1.5 min-w-0">
                   <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                    <Newspaper className="w-3.5 h-3.5" />
-                    <span>{item.eyebrow}</span>
+                    <Newspaper className="w-3.5 h-3.5 shrink-0" />
+                    <span className="break-words">{item.eyebrow}</span>
                   </p>
-                  <h2 className="text-sm sm:text-base font-bold text-[#004D49] leading-snug line-clamp-3">
+                  <h2 className="text-sm sm:text-base font-bold text-[#004D49] leading-snug break-words">
                     {item.title}
                   </h2>
                 </div>
-                <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#005450]">
-                  <Expand className="w-3.5 h-3.5" />
+                <span className="mt-3 inline-flex items-center gap-1.5 min-h-[36px] text-xs font-semibold text-[#005450]">
+                  <Expand className="w-3.5 h-3.5 shrink-0" />
                   <span>Read Full Press Clipping</span>
                 </span>
               </div>
@@ -936,71 +1028,92 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
           ))}
         </div>
       )}
+      </div>
 
-      {/* Accessible Lightbox Modal with Prev/Next/Escape */}
+      {/* Accessible Lightbox Modal (3-row layout: Top Bar, Middle Image Frame, Bottom Caption + Mobile Prev/Next) */}
       {lightboxState && currentLightbox && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={currentLightbox.title}
           onClick={closeLightbox}
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl"
+            className="relative max-w-5xl w-full max-h-[92dvh] flex flex-col bg-white rounded-2xl overflow-hidden shadow-2xl"
           >
-            <button
-              type="button"
-              onClick={closeLightbox}
-              aria-label="Close image preview"
-              className="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-black/85 text-white flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            {/* Row 1: Top Bar (outside image area so Close never collides with Prev/Next) */}
+            <div className="shrink-0 px-3.5 sm:px-5 py-2 bg-slate-900 text-white flex items-center justify-between gap-3 border-b border-white/10">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#FFC776] truncate">
+                  {currentLightbox.eyebrow}
+                </span>
+                <span className="text-xs font-semibold text-white/75 tabular-nums shrink-0">
+                  &bull; {lightboxState.index + 1} / {lightboxState.items.length}
+                </span>
+              </div>
+              <button
+                ref={lightboxCloseRef}
+                type="button"
+                onClick={closeLightbox}
+                aria-label="Close image preview"
+                className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Row 2: Middle Image Frame */}
+            <div
+              className="relative flex-1 min-h-0 bg-slate-950 flex items-center justify-center overflow-hidden touch-pan-y p-2 sm:p-3"
+              onTouchStart={(e) => {
+                if (e.touches.length !== 1) return;
+                touchStartRef.current = {
+                  x: e.touches[0].clientX,
+                  y: e.touches[0].clientY,
+                };
+              }}
+              onTouchEnd={(e) => {
+                if (!touchStartRef.current || e.changedTouches.length !== 1)
+                  return;
+                const dx = e.changedTouches[0].clientX - touchStartRef.current.x;
+                const dy = e.changedTouches[0].clientY - touchStartRef.current.y;
+                touchStartRef.current = null;
+                if (
+                  lightboxState.items.length > 1 &&
+                  Math.abs(dx) >= 40 &&
+                  Math.abs(dx) > Math.abs(dy)
+                ) {
+                  if (dx < 0) {
+                    goNextLightbox();
+                  } else {
+                    goPrevLightbox();
+                  }
+                }
+              }}
             >
-              <X className="w-5 h-5" />
-            </button>
+              {lightboxState.items.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={goPrevLightbox}
+                    aria-label="Previous image"
+                    className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-black/70 hover:bg-black/90 text-white items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goNextLightbox}
+                    aria-label="Next image"
+                    className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-black/70 hover:bg-black/90 text-white items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              )}
 
-            {lightboxState.items.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightboxState((prev) =>
-                      prev
-                        ? {
-                            ...prev,
-                            index:
-                              (prev.index - 1 + prev.items.length) %
-                              prev.items.length,
-                          }
-                        : null
-                    )
-                  }
-                  aria-label="Previous image"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setLightboxState((prev) =>
-                      prev
-                        ? {
-                            ...prev,
-                            index: (prev.index + 1) % prev.items.length,
-                          }
-                        : null
-                    )
-                  }
-                  aria-label="Next image"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </button>
-              </>
-            )}
-
-            <div className="bg-slate-950 flex items-center justify-center min-h-[280px] sm:min-h-[380px] max-h-[75vh]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={currentLightbox.src}
@@ -1017,22 +1130,37 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                     img.src = "/images/campus-main.png";
                   }
                 }}
-                className="max-h-[75vh] w-auto object-contain"
+                className="max-h-[calc(92dvh-12rem)] sm:max-h-[calc(92dvh-10rem)] w-auto max-w-full object-contain"
               />
             </div>
 
-            <div className="p-4 sm:p-5 bg-white flex items-center justify-between gap-4">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                  {currentLightbox.eyebrow}
-                </p>
-                <p className="text-base font-bold text-[#004D49]">
+            {/* Row 3: Bottom Caption & Mobile Prev/Next Bar */}
+            <div className="shrink-0 bg-white border-t border-slate-100 p-3 sm:p-4 flex items-center justify-between gap-3">
+              <div className="min-w-0 flex-1 max-h-24 overflow-y-auto pr-1">
+                <p className="text-sm sm:text-base font-bold text-[#004D49] leading-snug break-words">
                   {currentLightbox.title}
                 </p>
               </div>
-              <span className="text-xs font-semibold text-slate-500 tabular-nums shrink-0">
-                {lightboxState.index + 1} / {lightboxState.items.length}
-              </span>
+              {lightboxState.items.length > 1 && (
+                <div className="flex sm:hidden items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={goPrevLightbox}
+                    aria-label="Previous image"
+                    className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-[#EFF4F2] hover:bg-[#DCE6E1] border border-[#DCE6E1] text-[#004D49] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goNextLightbox}
+                    aria-label="Next image"
+                    className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-[#005450] hover:bg-[#003D3A] text-white flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -1045,34 +1173,39 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
           aria-modal="true"
           aria-label={activeVideo.title}
           onClick={closeVideo}
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl"
+            className="relative max-w-4xl w-full max-h-[92dvh] flex flex-col bg-white rounded-2xl overflow-hidden shadow-2xl"
           >
-            <button
-              type="button"
-              onClick={closeVideo}
-              aria-label="Close video player"
-              className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <div className="aspect-video bg-black">
-              <iframe
-                title={activeVideo.title}
-                src={`https://www.youtube.com/embed/${activeVideo.youtubeId}?autoplay=1`}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="w-full h-full border-0"
-              />
-            </div>
-            <div className="p-4 sm:p-5 bg-white">
-              <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+            <div className="shrink-0 px-3.5 sm:px-5 py-2 bg-slate-900 text-white flex items-center justify-between gap-3 border-b border-white/10">
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#FFC776] truncate">
                 {activeVideo.channel}
               </p>
-              <p className="text-base font-bold text-[#004D49]">
+              <button
+                ref={videoCloseRef}
+                type="button"
+                onClick={closeVideo}
+                aria-label="Close video player"
+                className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="flex-1 min-h-0 bg-black flex items-center justify-center">
+              <div className="w-full max-w-[calc((92dvh-8.5rem)*16/9)] aspect-video">
+                <iframe
+                  title={activeVideo.title}
+                  src={`https://www.youtube.com/embed/${activeVideo.youtubeId}?autoplay=1`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full border-0"
+                />
+              </div>
+            </div>
+            <div className="shrink-0 max-h-24 overflow-y-auto p-3.5 sm:p-4 bg-white border-t border-slate-100">
+              <p className="text-sm sm:text-base font-bold text-[#004D49] leading-snug break-words">
                 {activeVideo.title}
               </p>
             </div>

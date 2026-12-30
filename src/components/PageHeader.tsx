@@ -19,24 +19,26 @@ export function PageHeader({
       <ScrollReveal y={18} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs sm:text-sm text-[#005450]/75 mb-4 font-medium"
+          className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-[#005450]/75 mb-4 font-medium min-w-0"
         >
           <Link
             href="/"
-            className="inline-flex items-center gap-1 hover:text-[#005450] transition-colors"
+            className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-[36px] py-1 hover:text-[#005450] transition-colors shrink-0"
           >
             <Home className="w-3.5 h-3.5" />
             <span>Home</span>
           </Link>
-          <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-[#004D49] font-semibold">{breadcrumbLabel}</span>
+          <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+          <span className="text-[#004D49] font-semibold min-w-0 break-words">
+            {breadcrumbLabel}
+          </span>
         </nav>
 
-        <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#004D49]">
+        <h1 className="text-fluid-h1 font-semibold tracking-tight text-[#004D49] min-w-0 break-words">
           {title}
         </h1>
         {description && (
-          <p className="mt-3 max-w-2xl text-base sm:text-lg text-[#004D49]/80 leading-relaxed">
+          <p className="mt-3 max-w-2xl text-fluid-lead text-[#004D49]/80 min-w-0 break-words">
             {description}
           </p>
         )}

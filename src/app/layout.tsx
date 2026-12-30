@@ -80,7 +80,7 @@ export default function RootLayout({
         <LanguageProvider>
           <TopEmergencyBar />
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 min-w-0">{children}</main>
           <Footer />
           <WhatsAppButton />
         </LanguageProvider>

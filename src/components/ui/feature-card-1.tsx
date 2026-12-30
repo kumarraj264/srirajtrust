@@ -59,12 +59,12 @@ const AnimatedFeatureCard = React.forwardRef<
         {...props}
       >
         <div className="p-3 pb-0">
-          <div className="relative h-44 sm:h-[190px] w-full overflow-hidden rounded-xl bg-[#EFF4F2] border border-[#E5E3DC]/70">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#EFF4F2] border border-[#E5E3DC]/70">
             <Image
               src={imageSrc}
               alt={tag}
               fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className={cn(
                 "object-cover transition-transform duration-300 group-hover:scale-105",
                 imagePosition
@@ -73,8 +73,8 @@ const AnimatedFeatureCard = React.forwardRef<
           </div>
         </div>
 
-        <div className="flex flex-1 flex-col items-center text-center gap-2 p-4 sm:p-5">
-          <div className="flex items-center justify-center gap-2">
+        <div className="flex flex-1 flex-col items-center text-center gap-2 p-4 sm:p-5 min-w-0">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             {index && (
               <span className="text-[11px] font-bold tabular-nums text-[#005450]/70">
                 {index}
@@ -90,11 +90,11 @@ const AnimatedFeatureCard = React.forwardRef<
             </span>
           </div>
 
-          <h3 className="text-base sm:text-lg font-bold text-[#004D49] leading-snug">
+          <h3 className="text-base sm:text-lg font-bold text-[#004D49] leading-snug break-words">
             {tag}
           </h3>
 
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed break-words">
             {title}
           </p>
         </div>

@@ -110,8 +110,8 @@ export function AppointmentForm({
   };
 
   return (
-    <div className="bg-white rounded-xl border border-[#E5E3DC] shadow-xs p-6 sm:p-8">
-      <h2 className="text-2xl sm:text-3xl font-bold text-[#004D49]">
+    <div className="bg-white rounded-xl border border-[#E5E3DC] shadow-xs p-5 sm:p-8 min-w-0 w-full max-w-full">
+      <h2 className="text-[clamp(1.375rem,1.1rem+1.3vw,1.875rem)] font-bold text-[#004D49]">
         {isHi ? "OPD अपॉइंटमेंट बुक करें" : "Schedule an OPD Visit"}
       </h2>
       <p className="mt-1.5 text-sm text-slate-600">
@@ -161,13 +161,13 @@ export function AppointmentForm({
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="patientName"
-              className="block text-xs font-semibold text-[#004D49] mb-1.5"
+              className="block text-sm sm:text-xs font-semibold text-[#004D49] mb-1.5"
             >
               {isHi ? "मरीज़ का पूरा नाम" : "Patient Full Name"}{" "}
-              <span className="text-red-600">*</span>
+              <span className="text-red-600" aria-hidden="true">*</span>
             </label>
             <input
               id="patientName"
@@ -178,20 +178,20 @@ export function AppointmentForm({
               value={patientName}
               onChange={(e) => setPatientName(e.target.value)}
               placeholder="e.g. Lokesh Paswan"
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#005450]"
+              className="w-full min-w-0 max-w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 text-[16px] sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#005450]"
             />
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="phone"
-              className="block text-xs font-semibold text-[#004D49] mb-1.5"
+              className="block text-sm sm:text-xs font-semibold text-[#004D49] mb-1.5"
             >
               {isHi ? "मोबाइल नंबर" : "Mobile Number"}{" "}
-              <span className="text-red-600">*</span>
+              <span className="text-red-600" aria-hidden="true">*</span>
             </label>
-            <div className="relative">
-              <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <div className="relative min-w-0">
+              <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 id="phone"
                 name="phone"
@@ -202,27 +202,27 @@ export function AppointmentForm({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+91 91555 XXXXX"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#005450]"
+                className="w-full min-w-0 max-w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-[16px] sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#005450]"
               />
             </div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="specialty"
-              className="block text-xs font-semibold text-[#004D49] mb-1.5"
+              className="block text-sm sm:text-xs font-semibold text-[#004D49] mb-1.5"
             >
               {isHi ? "विभाग चुनें" : "Specialty Department"}{" "}
-              <span className="text-red-600">*</span>
+              <span className="text-red-600" aria-hidden="true">*</span>
             </label>
             <select
               id="specialty"
               required
               value={specialty}
               onChange={(e) => setSpecialty(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#005450]"
+              className="w-full min-w-0 max-w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 text-[16px] sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#005450]"
             >
               {hasCustomInitialSpecialty && (
                 <option value={normalizedInitialSpecialty}>
@@ -237,13 +237,13 @@ export function AppointmentForm({
             </select>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="preferredDate"
-              className="block text-xs font-semibold text-[#004D49] mb-1.5"
+              className="block text-sm sm:text-xs font-semibold text-[#004D49] mb-1.5"
             >
               {isHi ? "पसंदीदा तारीख" : "Preferred Visit Date"}{" "}
-              <span className="text-red-600">*</span>
+              <span className="text-red-600" aria-hidden="true">*</span>
             </label>
             <input
               id="preferredDate"
@@ -251,16 +251,16 @@ export function AppointmentForm({
               required
               value={preferredDate}
               onChange={(e) => setPreferredDate(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#005450]"
+              className="w-full min-w-0 max-w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 text-[16px] sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#005450]"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="doctor"
-              className="block text-xs font-semibold text-[#004D49] mb-1.5"
+              className="block text-sm sm:text-xs font-semibold text-[#004D49] mb-1.5"
             >
               Preferred Doctor (Optional)
             </label>
@@ -268,7 +268,7 @@ export function AppointmentForm({
               id="doctor"
               value={doctor}
               onChange={(e) => setDoctor(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#005450]"
+              className="w-full min-w-0 max-w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 text-[16px] sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#005450]"
             >
               <option value="">Any Available Consultant</option>
               {DOCTORS.map((d) => (
@@ -279,10 +279,10 @@ export function AppointmentForm({
             </select>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="email"
-              className="block text-xs font-semibold text-[#004D49] mb-1.5"
+              className="block text-sm sm:text-xs font-semibold text-[#004D49] mb-1.5"
             >
               Email Address (Optional)
             </label>
@@ -294,14 +294,14 @@ export function AppointmentForm({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#005450]"
+              className="w-full min-w-0 max-w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 text-[16px] sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#005450]"
             />
           </div>
         </div>
 
         {/* Preferred OPD Session Radio Cards */}
-        <div>
-          <span className="block text-xs font-semibold text-[#004D49] mb-2">
+        <div className="min-w-0">
+          <span className="block text-sm sm:text-xs font-semibold text-[#004D49] mb-2">
             Preferred OPD Session
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -313,7 +313,7 @@ export function AppointmentForm({
               return (
                 <label
                   key={slot}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl border cursor-pointer text-sm font-medium transition-colors ${
+                  className={`flex items-center gap-3 min-h-[44px] min-w-0 px-4 py-3 rounded-xl border cursor-pointer text-base sm:text-sm font-medium transition-colors ${
                     selected
                       ? "bg-[#EFF4F2]/70 border-[#005450] text-[#004D49]"
                       : "bg-white border-[#E5E3DC] text-slate-700 hover:bg-slate-50"
@@ -325,24 +325,24 @@ export function AppointmentForm({
                     value={slot}
                     checked={selected}
                     onChange={() => setTimeSlot(slot)}
-                    className="accent-[#005450]"
+                    className="w-4 h-4 shrink-0 accent-[#005450]"
                   />
-                  <span>{slot}</span>
+                  <span className="min-w-0 break-words">{slot}</span>
                 </label>
               );
             })}
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-3 pt-2">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="inline-flex items-center justify-center gap-2 bg-[#005450] hover:bg-[#003D3A] disabled:opacity-60 text-white font-semibold px-6 py-3 rounded-full transition-colors text-sm"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#005450] hover:bg-[#003D3A] disabled:opacity-60 text-white font-semibold px-6 py-3 rounded-full transition-colors text-base sm:text-sm"
           >
             {status === "submitting" ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Loader2 className="w-4 h-4 animate-spin shrink-0" />
                 <span>{isHi ? "सबमिट हो रहा है..." : "Confirming..."}</span>
               </>
             ) : (
@@ -356,9 +356,9 @@ export function AppointmentForm({
             href={buildWhatsAppLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold px-5 py-3 rounded-full transition-colors text-sm"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold px-5 py-3 rounded-full transition-colors text-base sm:text-sm"
           >
-            <MessageCircle className="w-4 h-4 text-emerald-600" />
+            <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{isHi ? "WhatsApp से बुक करें" : "Book via WhatsApp"}</span>
           </a>
         </div>

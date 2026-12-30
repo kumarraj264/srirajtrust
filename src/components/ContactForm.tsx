@@ -114,8 +114,10 @@ export function ContactForm() {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-[#E5E3DC] shadow-xs p-6 sm:p-8">
-      <h2 className="text-2xl font-bold text-[#004D49]">Send Us a Message</h2>
+    <div className="bg-white rounded-2xl border border-[#E5E3DC] shadow-xs p-5 sm:p-8 min-w-0 w-full max-w-full">
+      <h2 className="text-[clamp(1.375rem,1.1rem+1.3vw,1.625rem)] font-bold text-[#004D49]">
+        Send Us a Message
+      </h2>
       <p className="mt-1 text-sm text-slate-600">
         Please fill out the form below for general inquiries, appointments,
         feedback, or insurance desk questions.
@@ -156,12 +158,12 @@ export function ContactForm() {
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="contact-name"
               className="block text-sm font-semibold text-[#004D49] mb-1.5"
             >
-              Name <span className="text-red-600">*</span>
+              Name <span className="text-red-600" aria-hidden="true">*</span>
             </label>
             <input
               id="contact-name"
@@ -178,7 +180,7 @@ export function ContactForm() {
                 }
               }}
               placeholder="Your full name"
-              className={`w-full h-11 px-4 rounded-xl border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#005450] focus:border-[#005450] ${
+              className={`w-full min-w-0 max-w-full min-h-[44px] px-4 py-2.5 rounded-xl border text-[16px] sm:text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#005450] focus:border-[#005450] ${
                 fieldErrors.name
                   ? "border-red-400 bg-red-50/30"
                   : "border-slate-300"
@@ -189,12 +191,12 @@ export function ContactForm() {
             )}
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="contact-phone"
               className="block text-sm font-semibold text-[#004D49] mb-1.5"
             >
-              Phone Number <span className="text-red-600">*</span>
+              Phone Number <span className="text-red-600" aria-hidden="true">*</span>
             </label>
             <input
               id="contact-phone"
@@ -212,7 +214,7 @@ export function ContactForm() {
                 }
               }}
               placeholder="10-digit mobile number"
-              className={`w-full h-11 px-4 rounded-xl border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#005450] focus:border-[#005450] ${
+              className={`w-full min-w-0 max-w-full min-h-[44px] px-4 py-2.5 rounded-xl border text-[16px] sm:text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#005450] focus:border-[#005450] ${
                 fieldErrors.phone
                   ? "border-red-400 bg-red-50/30"
                   : "border-slate-300"
@@ -225,12 +227,12 @@ export function ContactForm() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="contact-email"
               className="block text-sm font-semibold text-[#004D49] mb-1.5"
             >
-              Email <span className="text-red-600">*</span>
+              Email <span className="text-red-600" aria-hidden="true">*</span>
             </label>
             <input
               id="contact-email"
@@ -247,7 +249,7 @@ export function ContactForm() {
                 }
               }}
               placeholder="you@example.com"
-              className={`w-full h-11 px-4 rounded-xl border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#005450] focus:border-[#005450] ${
+              className={`w-full min-w-0 max-w-full min-h-[44px] px-4 py-2.5 rounded-xl border text-[16px] sm:text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#005450] focus:border-[#005450] ${
                 fieldErrors.email
                   ? "border-red-400 bg-red-50/30"
                   : "border-slate-300"
@@ -258,7 +260,7 @@ export function ContactForm() {
             )}
           </div>
 
-          <div>
+          <div className="min-w-0">
             <label
               htmlFor="contact-reason"
               className="block text-sm font-semibold text-[#004D49] mb-1.5"
@@ -273,7 +275,7 @@ export function ContactForm() {
               name="reason"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full h-11 px-4 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-[#005450] focus:border-[#005450]"
+              className="w-full min-w-0 max-w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-[16px] sm:text-sm text-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-[#005450] focus:border-[#005450]"
             >
               <option value="">Select a reason</option>
               {CONTACT_REASONS.map((item) => (
@@ -285,12 +287,12 @@ export function ContactForm() {
           </div>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor="contact-message"
             className="block text-sm font-semibold text-[#004D49] mb-1.5"
           >
-            Your Message <span className="text-red-600">*</span>
+            Your Message <span className="text-red-600" aria-hidden="true">*</span>
           </label>
           <textarea
             id="contact-message"
@@ -306,7 +308,7 @@ export function ContactForm() {
               }
             }}
             placeholder="How can we help you?"
-            className={`w-full px-4 py-3 rounded-xl border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#005450] focus:border-[#005450] ${
+            className={`w-full min-w-0 max-w-full min-h-[112px] px-4 py-3 rounded-xl border text-[16px] sm:text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-[#005450] focus:border-[#005450] ${
               fieldErrors.message
                 ? "border-red-400 bg-red-50/30"
                 : "border-slate-300"
@@ -321,16 +323,16 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="inline-flex items-center justify-center gap-2 bg-[#005450] hover:bg-[#003D3A] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold px-7 py-3.5 rounded-full transition-colors text-sm sm:text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] focus-visible:ring-offset-2"
+            className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#005450] hover:bg-[#003D3A] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold px-7 py-3 rounded-full transition-colors text-base sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] focus-visible:ring-offset-2"
           >
             {status === "submitting" ? (
               <>
-                <Loader2 className="w-5 h-5 animate-spin" />
+                <Loader2 className="w-5 h-5 animate-spin shrink-0" />
                 <span>Sending Message...</span>
               </>
             ) : (
               <>
-                <Send className="w-5 h-5" />
+                <Send className="w-5 h-5 shrink-0" />
                 <span>Send Message</span>
               </>
             )}

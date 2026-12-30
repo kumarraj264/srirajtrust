@@ -32,34 +32,35 @@ export default async function BookAppointmentPage({
       <section className="py-10 sm:py-14 bg-[#F8F7F4] min-h-[75vh]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           {/* Emergency Helpline Banner (Stitch UI) */}
-          <div className="bg-red-50 border border-red-200 rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="flex items-start gap-3.5">
+          <div className="bg-red-50 border border-red-200 rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 min-w-0">
+            <div className="flex items-start gap-3.5 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
                 <Ambulance className="w-5 h-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h2 className="text-base sm:text-lg font-bold text-red-800">
                   24/7 Trauma, Accident &amp; Ambulance Helpline
                 </h2>
-                <p className="text-xs sm:text-sm text-red-700 mt-0.5">
+                <p className="text-xs sm:text-sm text-red-700 mt-0.5 break-words">
                   Immediate emergency admission at Bangali Tola Bus Stand Rd, near
                   Jakkanpur Police Station, Mithapur, Patna.
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-2.5 shrink-0">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 w-full lg:w-auto shrink-0">
               <a
                 href={HOSPITAL_INFO.phones[0].href}
-                className="inline-flex items-center gap-2 bg-[#DC2626] hover:bg-red-700 text-white font-bold px-5 py-2.5 rounded-lg text-xs sm:text-sm transition-colors"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#DC2626] hover:bg-red-700 text-white font-bold px-5 py-2.5 rounded-lg text-sm transition-colors"
               >
-                <PhoneCall className="w-4 h-4" />
+                <PhoneCall className="w-4 h-4 shrink-0" />
                 <span>{HOSPITAL_INFO.phones[0].display}</span>
               </a>
               <a
                 href={HOSPITAL_INFO.phones[1].href}
-                className="inline-flex items-center gap-2 bg-white hover:bg-red-50 border border-red-200 text-[#004D49] font-bold px-5 py-2.5 rounded-lg text-xs sm:text-sm transition-colors"
+                className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 bg-white hover:bg-red-50 border border-red-200 text-[#004D49] font-bold px-5 py-2.5 rounded-lg text-sm transition-colors"
               >
+                <PhoneCall className="w-4 h-4 shrink-0 text-[#005450]" />
                 <span>{HOSPITAL_INFO.phones[1].display}</span>
               </a>
             </div>
@@ -67,15 +68,15 @@ export default async function BookAppointmentPage({
 
           {/* Main 2-Column Split */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-7 min-w-0">
               <AppointmentForm
                 initialSpecialty={params.specialty || ""}
                 initialDoctor={params.doctor || ""}
               />
             </div>
 
-            <aside className="lg:col-span-5 space-y-6">
-              <div className="bg-white rounded-xl border border-[#E5E3DC] p-5 sm:p-6 space-y-4 shadow-xs">
+            <aside className="lg:col-span-5 min-w-0 space-y-6">
+              <div className="bg-white rounded-xl border border-[#E5E3DC] p-5 sm:p-6 space-y-4 shadow-xs min-w-0">
                 <div className="relative h-48 rounded-xl overflow-hidden bg-[#EFF4F2]">
                   <Image
                     src="/images/emergency-wing.png"
@@ -85,11 +86,11 @@ export default async function BookAppointmentPage({
                   />
                 </div>
 
-                <div className="space-y-2.5">
+                <div className="space-y-2.5 min-w-0">
                   <h3 className="text-lg font-bold text-[#004D49]">
                     Mithapur Campus &amp; Timings
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed min-w-0 break-words">
                     <strong className="text-[#004D49]">Address:</strong>{" "}
                     {HOSPITAL_INFO.address.full}
                   </p>
@@ -99,15 +100,15 @@ export default async function BookAppointmentPage({
                     </strong>{" "}
                     Open 24 Hours / 7 Days
                   </p>
-                  <p className="text-xs sm:text-sm text-slate-600">
+                  <div className="text-xs sm:text-sm text-slate-600 min-w-0">
                     <strong className="text-[#004D49]">Email:</strong>{" "}
                     <a
                       href={`mailto:${HOSPITAL_INFO.email}`}
-                      className="text-[#005450] font-medium hover:underline"
+                      className="inline-flex items-center min-h-[44px] text-[#005450] font-medium hover:underline min-w-0 break-all sm:break-words"
                     >
                       {HOSPITAL_INFO.email}
                     </a>
-                  </p>
+                  </div>
                 </div>
               </div>
 

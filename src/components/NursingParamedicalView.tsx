@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -312,6 +312,71 @@ export function NursingParamedicalView() {
   const [selectedProgram, setSelectedProgram] = useState<ProgramItem | null>(
     null
   );
+  const modalTriggerRef = useRef<HTMLElement | null>(null);
+  const modalCloseBtnRef = useRef<HTMLButtonElement | null>(null);
+  const courseTabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const courseWings = [
+    "nursing",
+    "paramedical-degree",
+    "paramedical-diploma",
+  ] as const;
+
+  const handleCourseTabKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    let nextIndex: number | null = null;
+    if (e.key === "ArrowRight") {
+      nextIndex = (index + 1) % courseWings.length;
+    } else if (e.key === "ArrowLeft") {
+      nextIndex = (index - 1 + courseWings.length) % courseWings.length;
+    } else if (e.key === "Home") {
+      nextIndex = 0;
+    } else if (e.key === "End") {
+      nextIndex = courseWings.length - 1;
+    }
+    if (nextIndex !== null) {
+      e.preventDefault();
+      setWing(courseWings[nextIndex]);
+      courseTabRefs.current[nextIndex]?.focus();
+    }
+  };
+
+  const openCourseModal = (
+    prog: ProgramItem,
+    triggerEl?: HTMLElement | null
+  ) => {
+    modalTriggerRef.current =
+      triggerEl ?? (document.activeElement as HTMLElement | null);
+    setSelectedProgram(prog);
+  };
+
+  const closeCourseModal = useCallback(() => {
+    setSelectedProgram(null);
+    requestAnimationFrame(() => {
+      modalTriggerRef.current?.focus();
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!selectedProgram) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => {
+      modalCloseBtnRef.current?.focus();
+    });
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        closeCourseModal();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selectedProgram, closeCourseModal]);
   const [studentName, setStudentName] = useState("");
   const [phone, setPhone] = useState("");
   const [course, setCourse] = useState<string>(ALL_COURSE_OPTIONS[0]);
@@ -367,31 +432,31 @@ export function NursingParamedicalView() {
       {/* Motto + Special Features */}
       <ScrollReveal>
         <section className="space-y-6">
-        <div className="bg-gradient-to-r from-[#005450] to-[#1F4E46] rounded-xl p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
-          <div>
+        <div className="bg-gradient-to-r from-[#005450] to-[#1F4E46] rounded-xl p-5 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+          <div className="min-w-0">
             <p className="text-xs font-bold uppercase tracking-widest text-[#FFC776]">
               Sri Raj Nursing &amp; Paramedical Institute • Est. 2013
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold mt-1">
+            <h2 className="text-[clamp(1.375rem,1.1rem+1.3vw,2rem)] font-bold mt-1 leading-tight break-words">
               &ldquo;Least Investment,{" "}
               <span className="block sm:inline">Best Performance&rdquo;</span>
             </h2>
           </div>
           <a
             href="#admission-inquiry"
-            className="inline-flex items-center justify-center bg-[#FFC776] hover:bg-[#f7b95e] text-[#004D49] font-bold px-6 py-3 rounded-full text-sm transition-colors shrink-0 self-start md:self-auto"
+            className="inline-flex items-center justify-center w-full sm:w-auto min-h-[44px] bg-[#FFC776] hover:bg-[#f7b95e] text-[#004D49] font-bold px-6 py-3 rounded-full text-sm transition-colors shrink-0"
           >
             Apply for Admission
           </a>
         </div>
 
-        <div className="bg-white rounded-2xl border border-[#E5E3DC] p-5 sm:p-8 shadow-xs space-y-6">
+        <div className="bg-white rounded-2xl border border-[#E5E3DC] p-4 sm:p-8 shadow-xs space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div className="space-y-1">
+            <div className="space-y-1 min-w-0">
               <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
                 Why Choose Sri Raj Institute
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#004D49]">
+              <h2 className="text-[clamp(1.375rem,1.1rem+1.3vw,2rem)] font-bold text-[#004D49] leading-tight">
                 Special Features
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 max-w-xl">
@@ -400,12 +465,12 @@ export function NursingParamedicalView() {
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EFF4F2] border border-[#DCE6E1] text-xs font-semibold text-[#005450] self-start sm:self-end shrink-0">
-              <GraduationCap className="w-4 h-4" />
+              <GraduationCap className="w-4 h-4 shrink-0" />
               <span>15 Nursing &amp; Paramedical Programs</span>
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {SPECIAL_FEATURES.map((feat) => (
               <AnimatedFeatureCard
                 key={feat.index}
@@ -430,28 +495,28 @@ export function NursingParamedicalView() {
             <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
               Campus &amp; Student Support
             </p>
-            <h2 className="text-2xl sm:text-4xl font-bold text-[#004D49]">
+            <h2 className="text-[clamp(1.375rem,1.1rem+1.5vw,2.25rem)] font-bold text-[#004D49] leading-tight">
               Hostels, Practical Hospital &amp; Bihar Student Credit Card
             </h2>
             <div className="mx-auto w-16 h-1 rounded-full bg-gradient-to-r from-[#005450] to-emerald-500" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
             {INSTITUTE_FACILITIES.map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="group relative bg-gradient-to-b from-white to-[#F3F8F5] rounded-2xl border border-[#DCE6E1] p-7 shadow-xs hover:-translate-y-1.5 hover:shadow-lg hover:border-[#005450]/35 transition-all duration-300 text-center flex flex-col items-center space-y-4 overflow-hidden"
+                  className="group relative min-w-0 bg-gradient-to-b from-white to-[#F3F8F5] rounded-2xl border border-[#DCE6E1] p-6 sm:p-7 shadow-xs hover:-translate-y-1.5 hover:shadow-lg hover:border-[#005450]/35 transition-all duration-300 text-center flex flex-col items-center space-y-4 overflow-hidden"
                 >
                   <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#005450] via-emerald-500 to-[#005450] opacity-75 group-hover:opacity-100 transition-opacity" />
                   <div className="w-14 h-14 rounded-2xl bg-[#EFF4F2] border border-[#DCE6E1] text-[#005450] group-hover:bg-[#005450] group-hover:text-white group-hover:scale-110 transition-all duration-300 flex items-center justify-center shadow-xs">
                     <Icon className="w-7 h-7" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-[#004D49] leading-snug">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#004D49] leading-snug break-words">
                     {item.title}
                   </h3>
-                  <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                  <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed break-words">
                     {item.desc}
                   </p>
                 </div>
@@ -468,7 +533,7 @@ export function NursingParamedicalView() {
             <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
               Build Your Future In Healthcare
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#004D49]">
+            <h2 className="text-[clamp(1.5rem,1.15rem+1.6vw,2.25rem)] font-bold text-[#004D49] leading-tight">
               Courses Offered (Est. 2013)
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -483,14 +548,21 @@ export function NursingParamedicalView() {
             <div
               role="tablist"
               aria-label="Course Categories"
-              className="inline-flex flex-wrap justify-center gap-1.5 bg-white p-1.5 rounded-2xl border border-[#DCE6E1] shadow-xs"
+              className="flex flex-wrap justify-center gap-1.5 w-full sm:w-auto bg-white p-1.5 rounded-2xl border border-[#DCE6E1] shadow-xs"
             >
               <button
+                ref={(el) => {
+                  courseTabRefs.current[0] = el;
+                }}
+                id="course-tab-nursing"
                 type="button"
                 role="tab"
                 aria-selected={wing === "nursing"}
+                aria-controls="course-tabpanel"
+                tabIndex={wing === "nursing" ? 0 : -1}
                 onClick={() => setWing("nursing")}
-                className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] ${
+                onKeyDown={(e) => handleCourseTabKeyDown(e, 0)}
+                className={`min-h-[44px] flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] ${
                   wing === "nursing"
                     ? "bg-[#005450] text-white shadow-sm"
                     : "text-slate-700 hover:text-[#005450] hover:bg-[#EFF4F2]/60"
@@ -499,11 +571,18 @@ export function NursingParamedicalView() {
                 Nursing (3)
               </button>
               <button
+                ref={(el) => {
+                  courseTabRefs.current[1] = el;
+                }}
+                id="course-tab-paramedical-degree"
                 type="button"
                 role="tab"
                 aria-selected={wing === "paramedical-degree"}
+                aria-controls="course-tabpanel"
+                tabIndex={wing === "paramedical-degree" ? 0 : -1}
                 onClick={() => setWing("paramedical-degree")}
-                className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] ${
+                onKeyDown={(e) => handleCourseTabKeyDown(e, 1)}
+                className={`min-h-[44px] flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] ${
                   wing === "paramedical-degree"
                     ? "bg-[#005450] text-white shadow-sm"
                     : "text-slate-700 hover:text-[#005450] hover:bg-[#EFF4F2]/60"
@@ -512,11 +591,18 @@ export function NursingParamedicalView() {
                 Paramedical Degree (6)
               </button>
               <button
+                ref={(el) => {
+                  courseTabRefs.current[2] = el;
+                }}
+                id="course-tab-paramedical-diploma"
                 type="button"
                 role="tab"
                 aria-selected={wing === "paramedical-diploma"}
+                aria-controls="course-tabpanel"
+                tabIndex={wing === "paramedical-diploma" ? 0 : -1}
                 onClick={() => setWing("paramedical-diploma")}
-                className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] ${
+                onKeyDown={(e) => handleCourseTabKeyDown(e, 2)}
+                className={`min-h-[44px] w-full sm:w-auto px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] ${
                   wing === "paramedical-diploma"
                     ? "bg-[#005450] text-white shadow-sm"
                     : "text-slate-700 hover:text-[#005450] hover:bg-[#EFF4F2]/60"
@@ -527,19 +613,24 @@ export function NursingParamedicalView() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div
+            id="course-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`course-tab-${wing}`}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
+          >
             {programs.map((prog) => (
               <article
                 key={prog.title}
-                className="group bg-white rounded-2xl border border-[#DCE6E1] shadow-xs hover:-translate-y-1 hover:shadow-lg hover:border-[#005450]/35 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                className="group min-w-0 bg-white rounded-2xl border border-[#DCE6E1] shadow-xs hover:-translate-y-1 hover:shadow-lg hover:border-[#005450]/35 transition-all duration-300 flex flex-col justify-between overflow-hidden"
               >
-                <div>
-                  <div className="relative h-36 w-full bg-[#EFF4F2] overflow-hidden">
+                <div className="min-w-0">
+                  <div className="relative aspect-[16/10] w-full bg-[#EFF4F2] overflow-hidden">
                     <Image
                       src={prog.image}
                       alt={prog.title}
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover object-[center_22%] group-hover:scale-105 transition-transform duration-300"
                     />
                     <div
@@ -553,38 +644,38 @@ export function NursingParamedicalView() {
                   </div>
                   <div className="h-1 w-full bg-gradient-to-r from-[#005450] via-emerald-500 to-[#005450]" />
 
-                  <div className="p-5 sm:p-6 text-center space-y-2.5">
+                  <div className="p-4 sm:p-6 text-center space-y-2.5 min-w-0">
                     <p className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                      <Award className="w-3.5 h-3.5" />
+                      <Award className="w-3.5 h-3.5 shrink-0" />
                       <span>{prog.affiliation}</span>
                     </p>
-                    <h3 className="text-lg sm:text-xl font-bold text-[#004D49] leading-snug">
+                    <h3 className="text-lg sm:text-xl font-bold text-[#004D49] leading-snug break-words">
                       {prog.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed break-words">
                       {prog.desc}
                     </p>
-                    <p className="pt-1 text-[11px] sm:text-xs font-semibold text-[#005450] bg-[#EFF4F2]/70 rounded-lg py-1.5 px-3 inline-block">
+                    <p className="pt-1 text-[11px] sm:text-xs font-semibold text-[#005450] bg-[#EFF4F2]/70 rounded-lg py-1.5 px-3 inline-block break-words">
                       Eligibility: {prog.eligibility}
                     </p>
                   </div>
                 </div>
 
-                <div className="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-center gap-3">
+                <div className="px-4 sm:px-5 pb-5 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5">
                   <button
                     type="button"
-                    onClick={() => setSelectedProgram(prog)}
-                    className="text-xs font-semibold text-[#005450] hover:text-[#003D3A] underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450] rounded"
+                    onClick={(e) => openCourseModal(prog, e.currentTarget)}
+                    className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full border border-[#DCE6E1] bg-[#EFF4F2]/60 hover:bg-[#EFF4F2] text-xs font-semibold text-[#005450] hover:text-[#003D3A] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
                   >
                     View Course Details
                   </button>
                   <a
                     href="#admission-inquiry"
                     onClick={() => setCourse(prog.optionValue)}
-                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#005450] hover:bg-[#003D3A] text-white text-xs font-semibold transition-colors shadow-xs"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2 rounded-full bg-[#005450] hover:bg-[#003D3A] text-white text-xs font-semibold transition-colors shadow-xs"
                   >
                     <span>Apply Now</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </a>
                 </div>
               </article>
@@ -598,30 +689,32 @@ export function NursingParamedicalView() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="course-modal-title"
-          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={() => setSelectedProgram(null)}
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+          onClick={closeCourseModal}
         >
           <div
-            className="bg-white rounded-2xl border border-[#DCE6E1] max-w-lg w-full overflow-hidden shadow-2xl"
+            className="bg-white rounded-2xl border border-[#DCE6E1] max-w-lg w-full max-h-[90dvh] overflow-y-auto shadow-2xl flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative h-44 w-full bg-[#EFF4F2]">
+            <div className="relative aspect-[16/9] w-full bg-[#EFF4F2] shrink-0">
               <Image
                 src={selectedProgram.image}
                 alt={selectedProgram.title}
                 fill
+                sizes="(max-width: 640px) 100vw, 512px"
                 className="object-cover"
               />
               <button
+                ref={modalCloseBtnRef}
                 type="button"
-                onClick={() => setSelectedProgram(null)}
+                onClick={closeCourseModal}
                 aria-label="Close course details"
-                className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 text-[#004D49] flex items-center justify-center shadow-sm hover:bg-white"
+                className="absolute top-3 right-3 min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-white/95 text-[#004D49] flex items-center justify-center shadow-sm hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-6 space-y-4">
+            <div className="p-5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="px-2.5 py-1 rounded-md bg-[#EFF4F2] text-[#005450] text-xs font-bold">
                   {selectedProgram.duration}
@@ -632,7 +725,7 @@ export function NursingParamedicalView() {
               </div>
               <h3
                 id="course-modal-title"
-                className="text-xl font-bold text-[#004D49]"
+                className="text-xl font-bold text-[#004D49] leading-snug break-words"
               >
                 {selectedProgram.title}
               </h3>
@@ -640,24 +733,24 @@ export function NursingParamedicalView() {
                 {selectedProgram.desc}
               </p>
               <div className="rounded-xl bg-[#F8F7F4] border border-[#E5E3DC] p-4 space-y-2 text-xs sm:text-sm text-[#004D49]">
-                <p className="flex items-center gap-2 font-semibold">
-                  <BookOpenCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                <p className="flex items-start gap-2 font-semibold">
+                  <BookOpenCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                   <span>Eligibility: {selectedProgram.eligibility}</span>
                 </p>
-                <p className="flex items-center gap-2 font-semibold">
-                  <Hospital className="w-4 h-4 text-emerald-700 shrink-0" />
+                <p className="flex items-start gap-2 font-semibold">
+                  <Hospital className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                   <span>Practical Training: Own 24/7 Multispecialty Hospital</span>
                 </p>
-                <p className="flex items-center gap-2 font-semibold">
-                  <CreditCard className="w-4 h-4 text-emerald-700 shrink-0" />
+                <p className="flex items-start gap-2 font-semibold">
+                  <CreditCard className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
                   <span>Bihar Student Credit Card (BSCC) &amp; Hostels Available</span>
                 </p>
               </div>
-              <div className="pt-2 flex justify-end gap-3">
+              <div className="pt-2 flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3">
                 <button
                   type="button"
-                  onClick={() => setSelectedProgram(null)}
-                  className="px-4 py-2 rounded-full border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                  onClick={closeCourseModal}
+                  className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-full border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
                 >
                   Close
                 </button>
@@ -665,9 +758,9 @@ export function NursingParamedicalView() {
                   href="#admission-inquiry"
                   onClick={() => {
                     setCourse(selectedProgram.optionValue);
-                    setSelectedProgram(null);
+                    closeCourseModal();
                   }}
-                  className="inline-flex items-center gap-1.5 px-6 py-2 rounded-full bg-[#005450] hover:bg-[#003D3A] text-white text-xs sm:text-sm font-semibold"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-6 py-2.5 rounded-full bg-[#005450] hover:bg-[#003D3A] text-white text-xs sm:text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
                 >
                   <span>Apply Now</span>
                   <ArrowRight className="w-4 h-4" />
@@ -696,12 +789,12 @@ export function NursingParamedicalView() {
 
       {/* Know Your Faculty CTA */}
       <ScrollReveal>
-        <section className="bg-white rounded-xl border border-[#E5E3DC] p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start sm:items-center gap-4">
+        <section className="bg-white rounded-xl border border-[#E5E3DC] p-5 sm:p-8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start sm:items-center gap-4 min-w-0">
             <div className="w-12 h-12 rounded-xl bg-[#EFF4F2] text-[#005450] flex items-center justify-center shrink-0">
               <Users className="w-6 h-6" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h2 className="text-xl sm:text-2xl font-bold text-[#004D49]">
                 Know Your Faculty
               </h2>
@@ -714,10 +807,10 @@ export function NursingParamedicalView() {
 
           <Link
             href="/faculty"
-            className="inline-flex items-center justify-center gap-2 bg-[#005450] hover:bg-[#003D3A] text-white font-semibold px-6 py-3 rounded-full text-sm transition-colors shrink-0 self-start sm:self-auto"
+            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] bg-[#005450] hover:bg-[#003D3A] text-white font-semibold px-6 py-3 rounded-full text-sm transition-colors shrink-0"
           >
             <span>Know Your Faculty</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
         </section>
       </ScrollReveal>
@@ -725,9 +818,9 @@ export function NursingParamedicalView() {
       {/* Admission Inquiry Form */}
       <section
         id="admission-inquiry"
-        className="max-w-3xl mx-auto bg-white rounded-xl border border-[#E5E3DC] shadow-xs p-6 sm:p-8 scroll-mt-24"
+        className="max-w-3xl mx-auto bg-white rounded-xl border border-[#E5E3DC] shadow-xs p-5 sm:p-8 scroll-mt-24"
       >
-        <h2 className="text-2xl font-bold text-[#004D49]">
+        <h2 className="text-[clamp(1.375rem,1.1rem+1vw,1.75rem)] font-bold text-[#004D49]">
           Submit Admission Inquiry
         </h2>
         <p className="mt-1 text-sm text-slate-600">
@@ -750,13 +843,13 @@ export function NursingParamedicalView() {
         )}
 
         <form onSubmit={handleInquiry} className="mt-6 space-y-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <div className="min-w-0">
               <label
                 htmlFor="studentName"
                 className="block text-xs font-semibold text-[#004D49] mb-1.5"
               >
-                Student Full Name
+                Student Full Name <span aria-hidden="true" className="text-red-600">*</span>
               </label>
               <input
                 id="studentName"
@@ -767,19 +860,19 @@ export function NursingParamedicalView() {
                 value={studentName}
                 onChange={(e) => setStudentName(e.target.value)}
                 placeholder="e.g. Priya Kumari"
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#005450]"
+                className="w-full min-w-0 max-w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 text-[16px] sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#005450]"
               />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label
                 htmlFor="studentPhone"
                 className="block text-xs font-semibold text-[#004D49] mb-1.5"
               >
-                Mobile Number
+                Mobile Number <span aria-hidden="true" className="text-red-600">*</span>
               </label>
               <div className="relative">
-                <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   id="studentPhone"
                   name="studentPhone"
@@ -789,26 +882,26 @@ export function NursingParamedicalView() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 91624 13233"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#005450]"
+                  className="w-full min-w-0 max-w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-[16px] sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#005450]"
                 />
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <div className="min-w-0">
               <label
                 htmlFor="preferredCourse"
                 className="block text-xs font-semibold text-[#004D49] mb-1.5"
               >
-                Preferred Course
+                Preferred Course <span aria-hidden="true" className="text-red-600">*</span>
               </label>
               <select
                 id="preferredCourse"
                 name="preferredCourse"
                 value={course}
                 onChange={(e) => setCourse(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#005450]"
+                className="w-full min-w-0 max-w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 text-[16px] sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#005450]"
               >
                 {ALL_COURSE_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
@@ -818,19 +911,19 @@ export function NursingParamedicalView() {
               </select>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label
                 htmlFor="qualification"
                 className="block text-xs font-semibold text-[#004D49] mb-1.5"
               >
-                Highest Qualification
+                Highest Qualification <span aria-hidden="true" className="text-red-600">*</span>
               </label>
               <select
                 id="qualification"
                 name="qualification"
                 value={qualification}
                 onChange={(e) => setQualification(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#005450]"
+                className="w-full min-w-0 max-w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 text-[16px] sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#005450]"
               >
                 <option>10+2 Science (PCB / PCM)</option>
                 <option>10+2 Arts / Commerce</option>
@@ -843,7 +936,7 @@ export function NursingParamedicalView() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="inline-flex items-center justify-center gap-2 bg-[#005450] hover:bg-[#003D3A] disabled:opacity-60 text-white font-semibold px-6 py-3 rounded-full text-sm transition-colors"
+            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto min-h-[44px] bg-[#005450] hover:bg-[#003D3A] disabled:opacity-60 text-white font-semibold px-6 py-3 rounded-full text-sm transition-colors"
           >
             {status === "submitting" && (
               <Loader2 className="w-4 h-4 animate-spin" />
