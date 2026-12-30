@@ -76,11 +76,11 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
       ref={trackRef}
       className={`relative h-[185vh] lg:h-[210vh] bg-[#F8F7F4] ${className}`}
     >
-      <div className="sticky top-18 sm:top-20 h-[540px] sm:h-[600px] lg:h-[calc(100vh-5rem)] w-full overflow-hidden bg-[#003D3A]">
-        {/* Phase 1: Full-bleed Hero Background + Left-Aligned Copy */}
-        <div className="relative h-full w-full overflow-hidden bg-[#003D3A] flex items-center">
+      <div className="sticky top-18 sm:top-20 h-[560px] sm:h-[600px] lg:h-[calc(100vh-5rem)] w-full overflow-hidden bg-[#003D3A]">
+        {/* Phase 1: Mobile = Photo on top + Text below; Desktop (md+) = Full-bleed background + Left-aligned copy */}
+        <div className="relative h-full w-full overflow-hidden bg-[#003D3A] flex flex-col md:flex-row md:items-center">
           <div
-            className="absolute inset-0 transition-transform duration-150 will-change-transform"
+            className="relative h-[250px] sm:h-[290px] md:h-auto md:absolute md:inset-0 w-full shrink-0 overflow-hidden transition-transform duration-150 will-change-transform"
             style={{
               transform: `scale(${(1 + 0.04 * range(progress, 0, 0.35)).toFixed(4)})`,
             }}
@@ -95,16 +95,16 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-[#002D2A]/95 via-[#003D3A]/80 to-[#003D3A]/25"
+              className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#002D2A]/95 via-[#003D3A]/80 to-[#003D3A]/25"
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#002D2A]/75 via-transparent to-[#002D2A]/25"
+              className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#002D2A]/75 via-transparent to-[#002D2A]/25"
             />
           </div>
 
           <div
-            className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center gap-4 sm:gap-5"
+            className="relative z-10 flex-1 md:flex-none w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-0 flex flex-col justify-center gap-4 sm:gap-5 bg-[#003D3A] md:bg-transparent"
             style={{
               opacity: heroFade,
               transform: `translateY(${heroLift.toFixed(1)}px)`,
