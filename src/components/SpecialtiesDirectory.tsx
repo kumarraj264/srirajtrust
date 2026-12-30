@@ -76,7 +76,7 @@ export function SpecialtiesDirectory() {
     <div className="space-y-10 sm:space-y-12">
       {/* Flagship 2-column row */}
       <div className="space-y-4">
-        <div className="flex items-baseline justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
           <h2 className="text-lg sm:text-xl font-bold text-[#004D49]">
             Flagship Departments
           </h2>
@@ -146,7 +146,7 @@ export function SpecialtiesDirectory() {
 
       {/* Balanced 3x4 grid of remaining 12 departments (2-column on mobile) */}
       <div className="space-y-4">
-        <div className="flex items-baseline justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
           <h2 className="text-lg sm:text-xl font-bold text-[#004D49]">
             All Clinical Departments
           </h2>

@@ -246,11 +246,11 @@ export default function HomePage() {
                     alt={card.title}
                     fill
                     loading="eager"
-                    className={`object-cover ${
+                    className={`${
                       card.image.includes("director-portrait")
-                        ? "object-top"
-                        : ""
-                    } group-hover:scale-105 transition-transform duration-300`}
+                        ? "object-contain object-top"
+                        : "object-cover group-hover:scale-105"
+                    } transition-transform duration-300`}
                   />
                 </div>
                 <div className="p-4">
