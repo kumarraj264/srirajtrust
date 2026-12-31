@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ShieldCheck, ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { SpecialtiesDirectory } from "@/components/SpecialtiesDirectory";
 
@@ -18,7 +20,47 @@ export default function SpecialtiesPage() {
         breadcrumbLabel="Specialties"
       />
       <section className="py-8 sm:py-12 bg-white min-h-[70vh]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          {/* Ayushman Bharat Yojana (PM-JAY) Highlight */}
+          <div className="rounded-2xl border border-[#DCE6E1] bg-[#F8F7F4] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
+            <div className="flex items-start gap-3.5 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-[#005450] text-white flex items-center justify-center shrink-0 mt-0.5">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div className="min-w-0 space-y-1">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#005450]">
+                  Ayushman Bharat Yojana (PM-JAY)
+                </p>
+                <h2 className="text-base sm:text-lg font-bold text-[#004D49] leading-snug">
+                  Free Surgeries for Ayushman Cardholders
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Covered procedures include{" "}
+                  <strong className="text-[#004D49]">
+                    Hydrocele, Hernia, Gallbladder Stones, Appendix, and
+                    Orthopedic (Bone) Surgeries
+                  </strong>{" "}
+                  under Ayushman Bharat Yojana.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <Link
+                href="/book-appointment"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] rounded-full bg-[#005450] hover:bg-[#003D3A] text-white text-xs sm:text-sm font-semibold px-5 py-2.5 transition-colors"
+              >
+                <span>Book Consultation</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/health-insurance-policy"
+                className="inline-flex items-center justify-center min-h-[44px] rounded-full border border-[#005450]/30 bg-white hover:bg-[#EFF4F2] text-[#004D49] text-xs sm:text-sm font-semibold px-5 py-2.5 transition-colors"
+              >
+                Insurance &amp; TPAs
+              </Link>
+            </div>
+          </div>
+
           <SpecialtiesDirectory />
         </div>
       </section>

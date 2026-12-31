@@ -98,6 +98,29 @@ const CARE_TABS: CareTab[] = [
     },
   },
   {
+    id: "ayushman",
+    label: "Ayushman Bharat (PM-JAY)",
+    labelHi: "आयुष्मान भारत (PM-JAY)",
+    eyebrow: "AYUSHMAN BHARAT YOJANA • FREE SURGERY",
+    eyebrowHi: "आयुष्मान भारत योजना • मुफ्त ऑपरेशन",
+    title: "Free Surgeries for Ayushman Cardholders",
+    titleHi: "आयुष्मान कार्डधारकों के लिए मुफ्त ऑपरेशन",
+    description:
+      "Under Ayushman Bharat Yojana (PM-JAY), all cardholders receive free surgery for Hydrocele, Hernia, Gallbladder Stones, Appendix, and Orthopedic (Bone) surgeries.",
+    descriptionHi:
+      "आयुष्मान भारत योजना के तहत सभी कार्ड धारी का हाईड्रोसील, हर्निया, गॉलब्लैडर में पथरी, एपेंडिक्स आदि का ऑपरेशन एवं हड्डी का ऑपरेशन मुफ्त में होता है।",
+    primaryCta: {
+      label: "Book Ayushman / OPD Desk",
+      labelHi: "आयुष्मान / OPD परामर्श बुक करें",
+      href: "/book-appointment",
+    },
+    secondaryCta: {
+      label: "Insurance & TPAs",
+      labelHi: "बीमा और TPA सूची",
+      href: "/health-insurance-policy",
+    },
+  },
+  {
     id: "education",
     label: "Nursing & Paramedical",
     labelHi: "नर्सिंग और पैरामेडिकल",
