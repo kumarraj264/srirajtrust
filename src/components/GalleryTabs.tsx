@@ -1077,7 +1077,7 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
 
             {/* Row 2: Middle Image Frame */}
             <div
-              className="relative flex-1 min-h-0 bg-slate-950 flex items-center justify-center overflow-hidden touch-pan-y p-2 sm:p-3"
+              className="relative flex-1 min-h-[240px] sm:min-h-[320px] bg-slate-950 flex items-center justify-center overflow-hidden touch-pan-y p-2 sm:p-3"
               onTouchStart={(e) => {
                 if (e.touches.length !== 1) return;
                 touchStartRef.current = {

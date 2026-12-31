@@ -235,8 +235,10 @@ export function AdminDashboard({
             </label>
             <input
               id="admin-password"
+              name="password"
               type="password"
               required
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter admin password"
@@ -615,6 +617,8 @@ export function AdminDashboard({
               </div>
 
               <select
+                id="admin-status-filter"
+                name="statusFilter"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
                 aria-label="Filter by status"
