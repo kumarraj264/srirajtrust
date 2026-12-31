@@ -4,7 +4,7 @@ import { HOSPITAL_INFO } from "@/data/hospital";
 
 export function TopEmergencyBar() {
   return (
-    <div className="bg-[#F5F4F0] text-[#004D49] text-xs border-b border-[#E5E3DC]">
+    <div className="hidden md:block bg-[#F5F4F0] text-[#004D49] text-xs border-b border-[#E5E3DC]">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-0.5 sm:py-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 min-w-0">
         <div className="flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-0.5 min-w-0">
           <span className="inline-flex items-center px-2 sm:px-2.5 py-0.5 rounded-md bg-[#DC2626] text-white font-bold text-[11px] tracking-wide shrink-0">
