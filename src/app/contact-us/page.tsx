@@ -25,16 +25,76 @@ export default function ContactUsPage() {
 
   return (
     <>
-      <PageHeader
-        title="Contact Us"
-        description="Reach our 24/7 emergency & reception helpline or OPD desk in Mithapur, Patna."
-        breadcrumbLabel="Contact Us"
-      />
+      {/* Mobile-only Emerald Page Header */}
+      <section className="md:hidden bg-[#063B30] text-white px-4 pt-6 pb-8 flex flex-col gap-3">
+        <span className="text-xs font-medium text-[#BBEDDD] uppercase tracking-wider">
+          Mithapur, Patna
+        </span>
+        <h1 className="text-[1.875rem] leading-[1.2] font-bold tracking-tight text-white">
+          Contact Us
+        </h1>
+        <p className="text-sm text-[#BBEDDD] leading-relaxed">
+          Reach our 24/7 emergency &amp; reception helpline, admission office,
+          or OPD desk in Mithapur, Patna.
+        </p>
+      </section>
 
-      <section className="py-8 sm:py-12 pb-20 bg-[#F8F7F4]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-          {/* Compact Emergency Contact Strip */}
-          <div className="rounded-2xl border border-red-200/80 bg-white p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4 min-w-0">
+      {/* Tablet & Desktop PageHeader */}
+      <div className="hidden md:block">
+        <PageHeader
+          title="Contact Us"
+          description="Reach our 24/7 emergency & reception helpline or OPD desk in Mithapur, Patna."
+          breadcrumbLabel="Contact Us"
+        />
+      </div>
+
+      <section className="py-6 md:py-12 pb-20 bg-[#F9FAF7] md:bg-[#F8F7F4]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 md:space-y-10">
+          {/* Mobile-only Direct Call Cards */}
+          <div className="md:hidden flex flex-col gap-3">
+            <article className="p-4 rounded-xl border border-[#C0C8C4] bg-[#FFDAD6] text-[#410002] flex flex-col gap-3">
+              <span className="text-xs font-bold uppercase tracking-wider">
+                24/7 Emergency &amp; Reception
+              </span>
+              <span className="text-lg font-bold tabular-nums">
+                {emergencyPhone.display}
+              </span>
+              <a
+                href={emergencyPhone.href}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full px-4 py-2 rounded-full bg-[#BA1A1A] text-white font-bold text-sm"
+              >
+                <PhoneCall className="w-4 h-4 shrink-0" />
+                <span>Call Emergency</span>
+              </a>
+            </article>
+
+            <article className="p-4 rounded-xl border border-[#C0C8C4] bg-white flex flex-col gap-3">
+              <span className="text-xs font-bold text-[#005450] uppercase tracking-wider">
+                OPD &amp; Admission Desk
+              </span>
+              <a
+                href={opdPhone.href}
+                className="text-lg font-bold text-[#1A1C1B] tabular-nums hover:underline"
+              >
+                {opdPhone.display}
+              </a>
+              <p className="text-xs text-[#404945] leading-relaxed">
+                {HOSPITAL_INFO.address.full}
+              </p>
+              <a
+                href={HOSPITAL_INFO.address.mapDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full px-4 py-2 rounded-full border border-[#C0C8C4] bg-white text-[#004D49] font-bold text-sm"
+              >
+                <MapPin className="w-4 h-4 shrink-0" />
+                <span>Get Campus Directions</span>
+              </a>
+            </article>
+          </div>
+
+          {/* Tablet & Desktop Compact Emergency Contact Strip */}
+          <div className="hidden md:flex rounded-2xl border border-red-200/80 bg-white p-4 sm:p-5 shadow-xs flex-col lg:flex-row lg:items-center justify-between gap-4 min-w-0">
             <div className="flex items-start sm:items-center gap-3.5 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-red-50 border border-red-200/70 text-red-700 flex items-center justify-center shrink-0">
                 <AlertCircle className="w-5 h-5" />

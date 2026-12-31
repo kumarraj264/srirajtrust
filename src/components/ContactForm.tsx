@@ -5,6 +5,7 @@ import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
 const CONTACT_REASONS = [
   "General Inquiry",
+  "Nursing & Paramedical Admission",
   "Appointment",
   "Feedback",
   "Insurance Desk",
