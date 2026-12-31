@@ -614,8 +614,8 @@ export function CareerSection() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div className="lg:col-span-8 min-w-0">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      <div className="order-2 lg:order-1 lg:col-span-8 min-w-0">
         <CareerForm
           position={selectedPosition}
           onPositionChange={setSelectedPosition}
@@ -623,8 +623,8 @@ export function CareerSection() {
         />
       </div>
 
-      <aside className="lg:col-span-4 min-w-0 space-y-5">
-        <div className="bg-white border border-[#E5E3DC] rounded-xl p-5 sm:p-6 space-y-4 shadow-xs min-w-0">
+      <aside className="order-1 lg:order-2 lg:col-span-4 min-w-0 space-y-5">
+        <div className="bg-transparent md:bg-white border-0 md:border md:border-[#E5E3DC] rounded-xl p-0 md:p-6 space-y-3 md:space-y-4 md:shadow-xs min-w-0">
           <div>
             <h3 className="text-lg font-bold text-[#004D49]">
               Departments Frequently Hiring
