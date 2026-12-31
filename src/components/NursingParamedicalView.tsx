@@ -537,7 +537,7 @@ export function NursingParamedicalView() {
             <h2 className="text-[clamp(1.5rem,1.15rem+1.6vw,2.25rem)] font-bold text-[#004D49] leading-tight">
               Courses Offered (Est. 2013)
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
               Bihar Nursing Council recognized &amp; Aryabhatta Knowledge
               University (AKU) affiliated programs combining classroom theory
               with live hospital training.
