@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import {
   PlayCircle,
   Newspaper,
@@ -515,22 +516,21 @@ function GalleryCardImage({
   fallback,
   alt,
   className,
+  sizes,
   eager = false,
 }: {
   src: string;
   fallback?: string;
   alt: string;
   className?: string;
+  sizes?: string;
   eager?: boolean;
 }) {
-  const imgRef = useRef<HTMLImageElement>(null);
+  const [imgSrc, setImgSrc] = useState(src);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    const img = imgRef.current;
-    if (img?.complete && img.naturalWidth > 0) {
-      setLoaded(true);
-    }
+    setImgSrc(src);
   }, [src]);
 
   return (
@@ -541,29 +541,24 @@ function GalleryCardImage({
           className="absolute inset-0 bg-[#EFF4F2] animate-pulse"
         />
       )}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        ref={imgRef}
-        src={src}
+      <Image
+        src={imgSrc}
         alt={alt}
+        fill
+        sizes={sizes || "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
+        priority={eager}
         loading={eager ? "eager" : "lazy"}
-        decoding="async"
         onLoad={() => setLoaded(true)}
-        onError={(e) => {
-          const img = e.currentTarget;
-          if (
-            fallback &&
-            typeof window !== "undefined" &&
-            img.src !== window.location.origin + fallback
-          ) {
-            img.src = fallback;
+        onError={() => {
+          if (fallback && imgSrc !== fallback) {
+            setImgSrc(fallback);
           } else {
             setLoaded(true);
           }
         }}
         className={
           className ||
-          "relative w-full h-full object-cover opacity-100 group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          "object-cover opacity-100 group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         }
       />
     </>
@@ -586,6 +581,16 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
         ? `News (${NEWS_CARDS.length})`
         : `All Photos (${PHOTO_CARDS.length})`
   );
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get("tab");
+    if (tab === "videos") {
+      setFilter(`Videos (${VIDEO_CARDS.length})`);
+    } else if (tab === "news") {
+      setFilter(`News (${NEWS_CARDS.length})`);
+    }
+  }, []);
   const [lightboxState, setLightboxState] = useState<{
     items: LightboxEntry[];
     index: number;
@@ -884,6 +889,7 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                         src={card.thumb}
                         fallback={card.fallback}
                         alt={card.title}
+                        eager={idx < 4}
                       />
                       <span
                         aria-hidden="true"

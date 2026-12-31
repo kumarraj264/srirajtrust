@@ -8,19 +8,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/gallery" },
 };
 
-interface GalleryPageProps {
-  searchParams: Promise<{ tab?: string }>;
-}
-
-export default async function GalleryPage({ searchParams }: GalleryPageProps) {
-  const params = await searchParams;
-  const tab =
-    params.tab === "videos" || params.tab === "news" ? params.tab : "photos";
-
+export default function GalleryPage() {
   return (
     <section className="py-10 sm:py-14 pb-20 bg-[#F8F7F4] min-h-[75vh]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <GalleryTabs initialTab={tab} />
+        <GalleryTabs />
       </div>
     </section>
   );
