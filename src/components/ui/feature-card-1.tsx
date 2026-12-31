@@ -24,9 +24,9 @@ interface AnimatedFeatureCardProps
 }
 
 const badgeStyles: Record<"forest" | "emerald" | "neutral", string> = {
-  forest: "bg-[#EFF4F2] text-[#005450] border-[#DCE6E1]",
-  emerald: "bg-emerald-50 text-emerald-800 border-emerald-200/80",
-  neutral: "bg-[#F8F7F4] text-[#004D49] border-[#E5E3DC]",
+  forest: "sm:bg-[#EFF4F2] sm:text-[#005450] sm:border-[#DCE6E1]",
+  emerald: "sm:bg-emerald-50 sm:text-emerald-800 sm:border-emerald-200/80",
+  neutral: "sm:bg-[#F8F7F4] sm:text-[#004D49] sm:border-[#E5E3DC]",
 };
 
 const AnimatedFeatureCard = React.forwardRef<
@@ -58,8 +58,8 @@ const AnimatedFeatureCard = React.forwardRef<
         transition={{ type: "spring", stiffness: 220, damping: 20 }}
         {...props}
       >
-        <div className="p-3 pb-0">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#EFF4F2] border border-[#E5E3DC]/70">
+        <div className="p-0 sm:p-3 sm:pb-0">
+          <div className="relative h-40 sm:h-auto sm:aspect-[16/10] w-full overflow-hidden rounded-none sm:rounded-xl bg-[#EFF4F2] sm:border sm:border-[#E5E3DC]/70">
             <Image
               src={imageSrc}
               alt={tag}
@@ -73,16 +73,16 @@ const AnimatedFeatureCard = React.forwardRef<
           </div>
         </div>
 
-        <div className="flex flex-1 flex-col items-center text-center gap-2 p-4 sm:p-5 min-w-0">
-          <div className="flex flex-wrap items-center justify-center gap-2">
+        <div className="flex flex-1 flex-col items-center text-center gap-1.5 sm:gap-2 p-4 sm:p-5 min-w-0">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
             {index && (
-              <span className="text-[11px] font-bold tabular-nums text-[#005450]/70">
-                {index}
+              <span className="text-[11px] font-bold tabular-nums text-[#005450]">
+                {index} <span className="sm:hidden">&bull;</span>
               </span>
             )}
             <span
               className={cn(
-                "inline-block rounded-md border px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider",
+                "inline-block sm:rounded-md sm:border sm:px-2.5 sm:py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#005450]",
                 badgeStyles[color]
               )}
             >

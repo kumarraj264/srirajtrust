@@ -433,7 +433,7 @@ export function NursingParamedicalView() {
       {/* Motto + Special Features */}
       <ScrollReveal>
         <section className="space-y-6">
-        <div className="bg-gradient-to-r from-[#005450] to-[#1F4E46] rounded-xl p-5 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+        <div className="bg-gradient-to-r from-[#005450] to-[#1F4E46] rounded-xl p-5 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm text-center md:text-left">
           <div className="min-w-0">
             <p className="text-xs font-bold uppercase tracking-widest text-[#FFC776]">
               Sri Raj Nursing &amp; Paramedical Institute • Est. 2013
@@ -445,7 +445,7 @@ export function NursingParamedicalView() {
           </div>
           <a
             href="#admission-inquiry"
-            className="inline-flex items-center justify-center w-full sm:w-auto min-h-[44px] bg-[#FFC776] hover:bg-[#f7b95e] text-[#004D49] font-bold px-6 py-3 rounded-full text-sm transition-colors shrink-0"
+            className="inline-flex items-center justify-center w-full md:w-auto min-h-[44px] bg-[#FECD70] hover:bg-[#f7b95e] text-[#412D00] font-bold px-6 py-3 rounded-full text-sm transition-colors shrink-0"
           >
             Apply for Admission
           </a>
@@ -642,8 +642,8 @@ export function NursingParamedicalView() {
                       aria-hidden="true"
                       className="absolute inset-0 bg-gradient-to-t from-[#002D2A]/55 via-transparent to-transparent"
                     />
-                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 text-[#004D49] text-[11px] font-bold shadow-xs">
-                      <Clock className="w-3 h-3 text-emerald-700" />
+                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FECD70] text-[#412D00] sm:bg-white/95 sm:text-[#004D49] text-[11px] font-bold shadow-xs">
+                      <Clock className="w-3 h-3 sm:text-emerald-700" />
                       {prog.duration}
                     </span>
                   </div>
