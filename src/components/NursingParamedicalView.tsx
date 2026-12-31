@@ -569,7 +569,7 @@ export function NursingParamedicalView() {
                     : "text-slate-700 hover:text-[#005450] hover:bg-[#EFF4F2]/60"
                 }`}
               >
-                Nursing (3)
+                Nursing
               </button>
               <button
                 ref={(el) => {
@@ -589,7 +589,7 @@ export function NursingParamedicalView() {
                     : "text-slate-700 hover:text-[#005450] hover:bg-[#EFF4F2]/60"
                 }`}
               >
-                Paramedical Degree (6)
+                Paramedical Degree
               </button>
               <button
                 ref={(el) => {
@@ -609,7 +609,7 @@ export function NursingParamedicalView() {
                     : "text-slate-700 hover:text-[#005450] hover:bg-[#EFF4F2]/60"
                 }`}
               >
-                Diploma &amp; Certificate (6)
+                Diploma &amp; Certificate
               </button>
             </div>
           </div>
