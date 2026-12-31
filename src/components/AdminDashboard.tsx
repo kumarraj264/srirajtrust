@@ -55,55 +55,6 @@ export function AdminDashboard({
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [refreshing, setRefreshing] = useState(false);
-  const [testingEmail, setTestingEmail] = useState(false);
-  const [emailTestResult, setEmailTestResult] = useState<{
-    delivered: boolean;
-    message: string;
-  } | null>(null);
-
-  const handleTestEmail = async () => {
-    setTestingEmail(true);
-    setEmailTestResult(null);
-    try {
-      const res = await fetch("/api/admin/test-email", { method: "POST" });
-      if (res.status === 401) {
-        setAuthenticated(false);
-        return;
-      }
-      const json = (await res.json()) as {
-        delivered?: boolean;
-        error?: string;
-        config?: {
-          provider?: string;
-          recipient?: string;
-          smtpHost?: string;
-          smtpPort?: number;
-          hasSmtpUser?: boolean;
-          hasSmtpPass?: boolean;
-        };
-      };
-      if (json.delivered) {
-        setEmailTestResult({
-          delivered: true,
-          message: `Test email sent to ${json.config?.recipient || "hospital email"} via ${json.config?.provider?.toUpperCase() || "SMTP"}.`,
-        });
-      } else {
-        setEmailTestResult({
-          delivered: false,
-          message:
-            json.error ||
-            `Email failed (provider: ${json.config?.provider || "none"}, SMTP_USER set: ${json.config?.hasSmtpUser ? "yes" : "no"}, SMTP_PASS set: ${json.config?.hasSmtpPass ? "yes" : "no"}).`,
-        });
-      }
-    } catch {
-      setEmailTestResult({
-        delivered: false,
-        message: "Network error while testing email delivery.",
-      });
-    } finally {
-      setTestingEmail(false);
-    }
-  };
 
   const fetchSubmissions = async () => {
     setRefreshing(true);
@@ -411,15 +362,6 @@ export function AdminDashboard({
           </button>
           <button
             type="button"
-            onClick={handleTestEmail}
-            disabled={testingEmail}
-            className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E5E3DC] hover:border-[#005450] text-xs sm:text-sm font-semibold text-[#004D49] disabled:opacity-60 transition-colors"
-          >
-            <Mail className="w-4 h-4 shrink-0" />
-            <span>{testingEmail ? "Sending..." : "Test Email"}</span>
-          </button>
-          <button
-            type="button"
             onClick={fetchSubmissions}
             disabled={refreshing}
             className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white border border-[#E5E3DC] hover:border-[#005450] text-xs sm:text-sm font-semibold text-[#004D49] transition-colors"
@@ -440,25 +382,7 @@ export function AdminDashboard({
         </div>
       </div>
 
-      {emailTestResult && (
-        <div
-          role="status"
-          className={`rounded-2xl border p-4 text-xs sm:text-sm ${
-            emailTestResult.delivered
-              ? "border-emerald-300 bg-emerald-50 text-emerald-950"
-              : "border-red-300 bg-red-50 text-red-950"
-          }`}
-        >
-          <strong>
-            {emailTestResult.delivered
-              ? "Email Delivery Working:"
-              : "Email Delivery Failed:"}
-          </strong>{" "}
-          {emailTestResult.message}
-        </div>
-      )}
-
-      {/* KPI Summary Cards */}
+      {/* KPI Summary Cards (clickable section tabs) */}
       {storageMode === "local-json" && (
         <div
           role="alert"
@@ -472,73 +396,31 @@ export function AdminDashboard({
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div className="bg-white rounded-2xl border border-[#E5E3DC] p-5 flex items-center justify-between">
-          <div>
-            <p className="text-xs font-semibold text-slate-500">
-              Total Appointments
-            </p>
-            <p className="text-3xl font-bold text-[#004D49] mt-1">
-              {data.appointments.length}
-            </p>
-            <p className="text-xs text-amber-700 font-medium mt-1">
-              {pendingAppointments} pending confirmation
-            </p>
-          </div>
-          <div className="w-12 h-12 rounded-2xl bg-[#EFF4F2] text-[#005450] flex items-center justify-center">
-            <CalendarCheck className="w-6 h-6" />
-          </div>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-[#E5E3DC] p-5 flex items-center justify-between">
-          <div>
-            <p className="text-xs font-semibold text-slate-500">
-              Total Enquiries
-            </p>
-            <p className="text-3xl font-bold text-[#004D49] mt-1">
-              {data.enquiries.length}
-            </p>
-            <p className="text-xs text-teal-700 font-medium mt-1">
-              {newEnquiries} new unread
-            </p>
-          </div>
-          <div className="w-12 h-12 rounded-2xl bg-[#EFF4F2] text-[#005450] flex items-center justify-center">
-            <MessageSquare className="w-6 h-6" />
-          </div>
-        </div>
-
-        <div className="bg-white rounded-2xl border border-[#E5E3DC] p-5 flex items-center justify-between">
-          <div>
-            <p className="text-xs font-semibold text-slate-500">
-              Career Applications
-            </p>
-            <p className="text-3xl font-bold text-[#004D49] mt-1">
-              {data.careers.length}
-            </p>
-            <p className="text-xs text-slate-500 mt-1">
-              Resumes &amp; job inquiries
-            </p>
-          </div>
-          <div className="w-12 h-12 rounded-2xl bg-[#EFF4F2] text-[#005450] flex items-center justify-center">
-            <Briefcase className="w-6 h-6" />
-          </div>
-        </div>
-      </div>
-
-      {/* Tabs + Search + Status Filter */}
       {(() => {
         const adminTabs = [
           {
             id: "appointments" as const,
-            label: `Appointments (${data.appointments.length})`,
+            title: "Total Appointments",
+            count: data.appointments.length,
+            subtitle: `${pendingAppointments} pending confirmation`,
+            subtitleClass: "text-amber-700 font-medium",
+            icon: CalendarCheck,
           },
           {
             id: "enquiries" as const,
-            label: `Enquiries (${data.enquiries.length})`,
+            title: "Total Enquiries",
+            count: data.enquiries.length,
+            subtitle: `${newEnquiries} new unread`,
+            subtitleClass: "text-teal-700 font-medium",
+            icon: MessageSquare,
           },
           {
             id: "careers" as const,
-            label: `Careers (${data.careers.length})`,
+            title: "Career Applications",
+            count: data.careers.length,
+            subtitle: "Resumes & job inquiries",
+            subtitleClass: "text-slate-500",
+            icon: Briefcase,
           },
         ];
 
@@ -565,14 +447,15 @@ export function AdminDashboard({
         };
 
         return (
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 min-w-0">
+          <>
             <div
               role="tablist"
               aria-label="Submission categories"
-              className="flex flex-wrap gap-2 min-w-0"
+              className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5"
             >
               {adminTabs.map((t, index) => {
                 const isActive = tab === t.id;
+                const Icon = t.icon;
                 return (
                   <button
                     key={t.id}
@@ -590,19 +473,39 @@ export function AdminDashboard({
                       setStatusFilter("all");
                     }}
                     onKeyDown={(e) => handleTabKeyDown(e, index)}
-                    className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#005450] ${
+                    className={`w-full text-left rounded-2xl p-5 flex items-center justify-between transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#005450] ${
                       isActive
-                        ? "bg-[#005450] text-white"
-                        : "bg-white text-slate-700 border border-[#E5E3DC] hover:border-[#005450]"
+                        ? "bg-[#F2F7F5] border-2 border-[#005450] shadow-sm"
+                        : "bg-white border border-[#E5E3DC] hover:border-[#005450]/50 hover:shadow-sm"
                     }`}
                   >
-                    {t.label}
+                    <div>
+                      <p className="text-xs font-semibold text-slate-500">
+                        {t.title}
+                      </p>
+                      <p className="text-3xl font-bold text-[#004D49] mt-1">
+                        {t.count}
+                      </p>
+                      <p className={`text-xs mt-1 ${t.subtitleClass}`}>
+                        {t.subtitle}
+                      </p>
+                    </div>
+                    <div
+                      className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-colors ${
+                        isActive
+                          ? "bg-[#005450] text-white"
+                          : "bg-[#EFF4F2] text-[#005450]"
+                      }`}
+                    >
+                      <Icon className="w-6 h-6" />
+                    </div>
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto min-w-0">
+            {/* Search + Status Filter */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-end gap-3 w-full min-w-0">
               <div className="relative flex-1 sm:w-64 min-w-0">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
@@ -649,7 +552,7 @@ export function AdminDashboard({
                 )}
               </select>
             </div>
-          </div>
+          </>
         );
       })()}
 
