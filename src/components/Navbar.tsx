@@ -44,10 +44,9 @@ export function Navbar() {
     const barEl = headerBarRef.current;
     if (!barEl) return;
     const rect = barEl.getBoundingClientRect();
-    const bottomReserve = window.innerWidth < 640 ? 64 : 8;
     const available = Math.max(
-      180,
-      Math.floor(window.innerHeight - Math.ceil(rect.bottom) - bottomReserve)
+      200,
+      Math.floor(window.innerHeight - Math.ceil(rect.bottom) - 4)
     );
     setDrawerMaxHeight(available);
   }, []);
@@ -188,7 +187,7 @@ export function Navbar() {
               ? { maxHeight: `${drawerMaxHeight}px` }
               : undefined
           }
-          className="xl:hidden bg-white border-t border-[#E5E3DC] shadow-xl max-h-[calc(100dvh-8rem)] sm:max-h-[calc(100dvh-5rem)] overflow-y-auto"
+          className="xl:hidden bg-white border-t border-[#E5E3DC] shadow-xl max-h-[calc(100dvh-4rem)] overflow-y-auto"
         >
           <nav
             aria-label="Mobile Navigation"
