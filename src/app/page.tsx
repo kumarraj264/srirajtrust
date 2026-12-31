@@ -68,13 +68,13 @@ export default function HomePage() {
       </section>
 
       {/* 3. Interactive Care Hub ("The care you need, all in one place") */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-[#F8F7F4] border-y border-[#E5E3DC]">
+      <section className="py-10 sm:py-12 lg:py-14 bg-[#F8F7F4] border-y border-[#E5E3DC]">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 min-w-0">
+          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-7 min-w-0">
             <h2 className="text-[clamp(1.375rem,1.1rem+1.4vw,2.25rem)] font-medium text-[#004D49] leading-tight">
               The care you need, all in one place
             </h2>
-            <p className="mt-3 text-[#004D49]/80 text-[clamp(0.9375rem,0.9rem+0.25vw,1.0625rem)] leading-relaxed">
+            <p className="mt-2.5 text-[#004D49]/80 text-[clamp(0.9375rem,0.9rem+0.25vw,1.0625rem)] leading-relaxed">
               Choose a clinical department or training institute to see how Sri
               Raj Trust supports your family and career.
             </p>
