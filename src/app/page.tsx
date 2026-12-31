@@ -12,8 +12,8 @@ export default function HomePage() {
       {/* 1. Interactive Scroll-Story Hero with Nursing Students Showcase */}
       <FlooLandingScroll />
 
-      {/* 2. 3-Column Feature Cards */}
-      <section className="bg-white py-12 sm:py-16">
+      {/* 2. 3-Column Feature Cards (Tablet & Desktop; mobile uses Quick-Access cards above) */}
+      <section className="hidden md:block bg-white py-12 sm:py-16">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {[
@@ -68,9 +68,9 @@ export default function HomePage() {
       </section>
 
       {/* 3. Interactive Care Hub ("The care you need, all in one place") */}
-      <section className="py-10 sm:py-12 lg:py-14 bg-[#F8F7F4] border-y border-[#E5E3DC]">
+      <section className="py-8 sm:py-12 lg:py-14 bg-[#F8F7F4] border-y border-[#E5E3DC]">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-7 min-w-0">
+          <div className="text-left md:text-center max-w-2xl md:mx-auto mb-5 sm:mb-7 min-w-0">
             <h2 className="text-[clamp(1.375rem,1.1rem+1.4vw,2.25rem)] font-medium text-[#004D49] leading-tight">
               The care you need, all in one place
             </h2>
@@ -131,10 +131,10 @@ export default function HomePage() {
       </section>
 
       {/* 5. About & Director Portrait Section */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-white">
+      <section className="py-8 sm:py-16 lg:py-20 bg-white">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-5 flex justify-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+            <div className="hidden lg:flex lg:col-span-5 justify-center">
               <div className="relative w-full max-w-[300px] sm:max-w-[320px] aspect-[4/5] rounded-xl overflow-hidden shadow-lg border border-[#E5E3DC] bg-[#EFF4F2]">
                 <Image
                   src="/images/director-portrait.jpg"
@@ -148,7 +148,29 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-7 min-w-0 space-y-5">
-              <h2 className="text-[clamp(1.375rem,1.1rem+1.4vw,2.25rem)] font-medium text-[#004D49] leading-tight">
+              {/* Compact Mobile & Tablet Leadership Header */}
+              <div className="flex lg:hidden items-center gap-4">
+                <div className="relative w-20 h-20 rounded-xl overflow-hidden border border-[#E5E3DC] bg-[#EFF4F2] shrink-0">
+                  <Image
+                    src="/images/director-portrait.jpg"
+                    alt="Dr. N.P. Priyedershy, Director of Sri Raj Trust Hospital"
+                    fill
+                    loading="eager"
+                    sizes="80px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="min-w-0 space-y-1">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#005450]">
+                    Leadership
+                  </p>
+                  <h2 className="text-[1.375rem] font-medium text-[#004D49] leading-tight">
+                    Serving Patna with compassion since 1985
+                  </h2>
+                </div>
+              </div>
+
+              <h2 className="hidden lg:block text-[clamp(1.375rem,1.1rem+1.4vw,2.25rem)] font-medium text-[#004D49] leading-tight">
                 Serving Patna with compassion &amp; clinical integrity since
                 1985
               </h2>
@@ -201,23 +223,24 @@ export default function HomePage() {
       </section>
 
       {/* 6. Soft Sage Campus Strip */}
-      <section className="py-12 sm:py-16 lg:py-20 bg-[#EFF4F2] border-t border-[#DCE6E1]">
+      <section className="py-8 sm:py-16 lg:py-20 bg-[#EFF4F2] border-t border-[#DCE6E1]">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+          <div className="flex items-center justify-between gap-3 mb-5 sm:mb-10">
             <div className="min-w-0">
-              <h2 className="text-[clamp(1.375rem,1.1rem+1.3vw,2rem)] font-medium text-[#004D49] leading-tight">
-                Inside Sri Raj Trust, Mithapur
+              <h2 className="text-[clamp(1.25rem,1.1rem+1.3vw,2rem)] font-medium text-[#004D49] leading-tight">
+                Inside Sri Raj Trust
+                <span className="hidden sm:inline">, Mithapur</span>
               </h2>
             </div>
             <Link
               href="/gallery"
-              className="inline-flex items-center justify-center w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-full border border-[#005450]/25 bg-white hover:bg-[#F8F7F4] text-sm font-semibold text-[#004D49] shrink-0 transition-colors"
+              className="inline-flex items-center justify-center min-h-[40px] sm:min-h-[44px] px-4 sm:px-6 py-2 sm:py-2.5 rounded-full border border-[#005450]/25 bg-white hover:bg-[#F8F7F4] text-xs sm:text-sm font-semibold text-[#004D49] shrink-0 transition-colors"
             >
-              View Full Gallery
+              View Gallery
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {[
               {
                 image: "/images/uploads/SAI_4648-1.png",
@@ -245,7 +268,7 @@ export default function HomePage() {
                 href="/gallery"
                 className="group min-w-0 bg-white rounded-xl border border-[#DCE6E1] overflow-hidden shadow-xs hover:shadow-md transition-all"
               >
-                <div className="relative aspect-[4/3] w-full bg-[#EFF4F2] overflow-hidden">
+                <div className="relative h-28 sm:h-auto sm:aspect-[4/3] w-full bg-[#EFF4F2] overflow-hidden">
                   <Image
                     src={card.image}
                     alt={card.title}
@@ -259,11 +282,11 @@ export default function HomePage() {
                     } transition-transform duration-300`}
                   />
                 </div>
-                <div className="p-4 text-center min-w-0">
-                  <h3 className="font-semibold text-base text-[#004D49]">
+                <div className="p-3 sm:p-4 text-left sm:text-center min-w-0">
+                  <h3 className="font-semibold text-sm sm:text-base text-[#004D49]">
                     {card.title}
                   </h3>
-                  <p className="text-xs text-[#004D49]/70 mt-0.5 break-words">
+                  <p className="text-[11px] sm:text-xs text-[#004D49]/70 mt-0.5 break-words">
                     {card.subtitle}
                   </p>
                 </div>

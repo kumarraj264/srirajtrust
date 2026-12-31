@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { GraduationCap, ArrowRight, Stethoscope, Siren } from "lucide-react";
 
 /**
  * Window-scroll-driven hero story for Sri Raj Trust Hospital & Nursing/Paramedical Institute.
@@ -187,6 +188,212 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
   if (!useStickyStory) {
     return (
       <div className={`bg-white ${className}`}>
+        {/* Mobile-only Home Hero + Dual Pillar Cards + Quick-Access Cards */}
+        <div className="md:hidden">
+          <section className="bg-[#063B30] text-white px-4 pt-6 pb-8 flex flex-col gap-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#BBEDDD]/60 text-[#BBEDDD] text-xs font-medium">
+                <GraduationCap className="w-3.5 h-3.5 shrink-0" />
+                <span>Institutes Est. 2013 &bull; Mithapur, Patna</span>
+              </span>
+            </div>
+
+            <h1 className="text-[1.875rem] leading-[1.2] font-bold tracking-tight text-white">
+              Compassionate Care &amp; Clinical Nursing Education In Patna.
+            </h1>
+
+            <p className="text-sm text-[#BBEDDD] leading-relaxed">
+              One integrated campus for accredited Nursing &amp; Paramedical
+              degrees with daily practicals inside our 24/7 multispecialty
+              hospital.
+            </p>
+
+            <div className="flex flex-col gap-3">
+              <Link
+                href="/nursing-paramedical"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full px-5 py-2.5 rounded-full bg-[#FECD70] hover:bg-[#f7b95e] text-[#412D00] font-bold text-sm transition-colors"
+              >
+                <span>Explore 15 Courses</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </Link>
+
+              <div className="grid grid-cols-2 gap-3">
+                <Link
+                  href="/nursing-paramedical#admission-inquiry"
+                  className="inline-flex items-center justify-center min-h-[44px] px-3 py-2.5 rounded-full border border-[#BBEDDD]/70 text-white font-bold text-xs text-center"
+                >
+                  Apply for Admission
+                </Link>
+                <Link
+                  href="/book-appointment"
+                  className="inline-flex items-center justify-center min-h-[44px] px-3 py-2.5 rounded-full bg-[#00241C] text-white font-bold text-xs text-center"
+                >
+                  Book OPD
+                </Link>
+              </div>
+            </div>
+
+            <div className="relative h-48 w-full rounded-xl overflow-hidden border border-[#00241C]">
+              <Image
+                src="/images/nursing-students-hero.webp"
+                alt="Nursing and paramedical students in clinical coats at Sri Raj Trust"
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-[center_20%]"
+              />
+            </div>
+          </section>
+
+          <section className="px-4 py-8 bg-[#F9FAF7] flex flex-col gap-5">
+            <div className="flex flex-col gap-1">
+              <span className="text-xs font-bold text-[#005450] uppercase tracking-wider">
+                One Integrated Campus
+              </span>
+              <h2 className="text-[1.625rem] leading-[1.2] font-bold text-[#1A1C1B]">
+                Clinical Training &amp; 24/7 Hospital Care
+              </h2>
+            </div>
+
+            {/* Pillar 1: Nursing & Paramedical */}
+            <article className="flex flex-col gap-4 p-4 rounded-xl border border-[#DCE4E0] bg-white shadow-xs">
+              <header className="flex flex-col gap-1 text-center">
+                <span className="text-[11px] font-bold text-[#7B5800] uppercase tracking-wider">
+                  Nursing &amp; Paramedical (15) &bull; Est. 2013
+                </span>
+                <h3 className="text-[1.375rem] leading-tight font-bold text-[#1A1C1B]">
+                  &ldquo;Least Investment,&nbsp;
+                  <span className="block">Best Performance&rdquo;</span>
+                </h3>
+              </header>
+              <p className="text-sm text-[#404945] leading-relaxed">
+                GNM, ANM, B.Sc. Nursing, BOTT (4 Years), BMLT, BPT, and Diploma
+                programs with daily practicals in our own hospital, separate
+                boys &amp; girls hostels, and Bihar Student Credit Card (BSCC)
+                support.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F3F4F1] text-[#1A1C1B] text-xs font-medium">
+                  BSCC Eligible
+                </span>
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#F3F4F1] text-[#1A1C1B] text-xs font-medium">
+                  Boys &amp; Girls Hostels
+                </span>
+              </div>
+              <footer className="flex flex-col gap-2">
+                <Link
+                  href="/nursing-paramedical#admission-inquiry"
+                  className="inline-flex items-center justify-center min-h-[44px] w-full px-5 py-2.5 rounded-full bg-[#FECD70] text-[#412D00] font-bold text-sm"
+                >
+                  Apply for Admission
+                </Link>
+                <Link
+                  href="/nursing-paramedical#courses-offered"
+                  className="inline-flex items-center justify-center min-h-[44px] w-full px-5 py-2.5 rounded-full border border-[#C0C8C4] bg-white text-[#004D49] font-bold text-sm"
+                >
+                  View All 15 Courses
+                </Link>
+              </footer>
+            </article>
+
+            {/* Pillar 2: 24/7 Hospital Care */}
+            <article className="flex flex-col gap-4 p-4 rounded-xl border border-[#DCE4E0] bg-white shadow-xs">
+              <header className="flex flex-col gap-1 text-center">
+                <span className="text-[11px] font-bold text-[#005450] uppercase tracking-wider">
+                  24/7 Hospital Care (14+) &bull; Est. 1985
+                </span>
+                <h3 className="text-[1.375rem] leading-tight font-bold text-[#1A1C1B]">
+                  Round-the-Clock Surgical &amp; Trauma Care
+                </h3>
+              </header>
+              <p className="text-sm text-[#404945] leading-relaxed">
+                24/7 Trauma &amp; Emergency, General &amp; Laparoscopic Surgery,
+                Orthopedics, Maternity, and In-House Pathology &amp; Pharmacy
+                with 20 specialist doctors.
+              </p>
+              <footer className="flex flex-col gap-2">
+                <Link
+                  href="/book-appointment"
+                  className="inline-flex items-center justify-center min-h-[44px] w-full px-5 py-2.5 rounded-full bg-[#00241C] text-white font-bold text-sm"
+                >
+                  Book OPD Appointment
+                </Link>
+                <Link
+                  href="/specialties"
+                  className="inline-flex items-center justify-center min-h-[44px] w-full px-5 py-2.5 rounded-full border border-[#C0C8C4] bg-white text-[#004D49] font-bold text-sm"
+                >
+                  Explore Specialties
+                </Link>
+              </footer>
+            </article>
+
+            {/* Quick-Access Interactive Navigation Cards */}
+            <div className="flex flex-col gap-3">
+              <Link
+                href="/nursing-paramedical"
+                className="flex items-center justify-between gap-4 min-h-[44px] p-4 rounded-xl border border-[#DCE4E0] bg-white hover:bg-[#F3F4F1] transition-colors"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#FECD70] text-[#412D00] shrink-0">
+                    <GraduationCap className="w-5 h-5" />
+                  </span>
+                  <div className="flex flex-col min-w-0">
+                    <h3 className="text-sm font-bold text-[#1A1C1B]">
+                      Nursing &amp; Paramedical
+                    </h3>
+                    <p className="text-xs text-[#404945]">
+                      View 15 courses &bull; BSCC &amp; Hostels
+                    </p>
+                  </div>
+                </div>
+                <ArrowRight className="w-5 h-5 text-[#004D49] shrink-0" />
+              </Link>
+
+              <Link
+                href="/specialties"
+                className="flex items-center justify-between gap-4 min-h-[44px] p-4 rounded-xl border border-[#DCE4E0] bg-white hover:bg-[#F3F4F1] transition-colors"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#DCE4E0] text-[#004D49] shrink-0">
+                    <Stethoscope className="w-5 h-5" />
+                  </span>
+                  <div className="flex flex-col min-w-0">
+                    <h3 className="text-sm font-bold text-[#1A1C1B]">
+                      Surgical &amp; Medical Wings
+                    </h3>
+                    <p className="text-xs text-[#404945]">
+                      Explore 14+ clinical specialties
+                    </p>
+                  </div>
+                </div>
+                <ArrowRight className="w-5 h-5 text-[#004D49] shrink-0" />
+              </Link>
+
+              <Link
+                href="/book-appointment"
+                className="flex items-center justify-between gap-4 min-h-[44px] p-4 rounded-xl border border-[#DCE4E0] bg-white hover:bg-[#F3F4F1] transition-colors"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#FFDAD6] text-[#410002] shrink-0">
+                    <Siren className="w-5 h-5" />
+                  </span>
+                  <div className="flex flex-col min-w-0">
+                    <h3 className="text-sm font-bold text-[#1A1C1B]">
+                      Trauma &amp; Critical Care
+                    </h3>
+                    <p className="text-xs text-[#404945]">
+                      Book emergency or OPD visit
+                    </p>
+                  </div>
+                </div>
+                <ArrowRight className="w-5 h-5 text-[#004D49] shrink-0" />
+              </Link>
+            </div>
+          </section>
+        </div>
+
+        {/* Tablet & Compact Desktop Flow */}
+        <div className="hidden md:block">
         {/* Phase 1: Full-bleed Hero Banner in normal document flow */}
         <section className="relative min-h-[240px] sm:min-h-[280px] md:min-h-[420px] lg:min-h-[calc(100vh-5rem)] w-full flex items-center overflow-hidden bg-[#003D3A]">
           <Image
@@ -232,6 +439,7 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
         <section className="py-10 sm:py-14 bg-[#EFF4F2] border-y border-[#DCE6E1]">
           <CampusCardsGrid />
         </section>
+        </div>
       </div>
     );
   }
