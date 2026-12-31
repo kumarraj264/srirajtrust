@@ -635,6 +635,7 @@ export function NursingParamedicalView() {
                       src={prog.image}
                       alt={prog.title}
                       fill
+                      loading="eager"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover object-top group-hover:scale-105 transition-transform duration-300"
                     />

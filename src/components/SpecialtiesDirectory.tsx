@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { SPECIALTIES, type Specialty } from "@/data/specialties";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
@@ -17,46 +18,28 @@ function SpecialtyCardImage({
   alt: string;
   aspectClass: string;
 }) {
-  const imgRef = useRef<HTMLImageElement>(null);
-  const [loaded, setLoaded] = useState(false);
+  const [imgSrc, setImgSrc] = useState(src);
 
   useEffect(() => {
-    const img = imgRef.current;
-    if (img?.complete && img.naturalWidth > 0) {
-      setLoaded(true);
-    }
+    setImgSrc(src);
   }, [src]);
 
   return (
     <div
       className={`relative w-full ${aspectClass} rounded-none md:rounded-xl overflow-hidden bg-[#EFF4F2] md:border md:border-[#E5E3DC]`}
     >
-      {!loaded && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[#EFF4F2] animate-pulse"
-        />
-      )}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        ref={imgRef}
-        src={src}
+      <Image
+        src={imgSrc}
         alt={alt}
+        fill
         loading="eager"
-        decoding="async"
-        onLoad={() => setLoaded(true)}
-        onError={(e) => {
-          const img = e.currentTarget;
-          if (
-            typeof window !== "undefined" &&
-            img.src !== window.location.origin + fallback
-          ) {
-            img.src = fallback;
-          } else {
-            setLoaded(true);
+        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 33vw, 25vw"
+        onError={() => {
+          if (imgSrc !== fallback) {
+            setImgSrc(fallback);
           }
         }}
-        className="relative w-full h-full object-cover opacity-100 group-hover:scale-105 transition-transform duration-300"
+        className="object-cover opacity-100 group-hover:scale-105 transition-transform duration-300"
       />
     </div>
   );

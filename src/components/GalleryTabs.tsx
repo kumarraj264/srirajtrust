@@ -534,6 +534,7 @@ function GalleryCardImage({
 
   return (
     <Image
+      key={imgSrc}
       src={imgSrc}
       alt={alt}
       fill
@@ -892,7 +893,7 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                         src={card.thumb}
                         fallback={card.fallback}
                         alt={card.title}
-                        eager={idx < 4}
+                        eager={idx < 10}
                       />
                       <span
                         aria-hidden="true"
@@ -1015,7 +1016,8 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                   src={item.image}
                   fallback={item.fallback}
                   alt={item.title}
-                  className="relative w-full h-full object-contain p-1.5 group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transition-none"
+                  eager={idx < 6}
+                  className="object-contain p-1.5 group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transition-none"
                 />
               </div>
               <div className="flex flex-1 flex-col justify-between py-1 min-w-0">
