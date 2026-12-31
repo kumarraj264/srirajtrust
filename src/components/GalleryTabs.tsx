@@ -742,9 +742,24 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
     : null;
 
   return (
-    <div className="space-y-8">
-      {/* Editorial Gallery Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E5E3DC] pb-6">
+    <div className="space-y-6 md:space-y-8">
+      {/* Mobile-only Emerald Gallery Header */}
+      <section className="md:hidden -mx-4 sm:-mx-6 bg-[#063B30] text-white px-4 sm:px-6 pt-6 pb-8 flex flex-col gap-3">
+        <span className="text-xs font-medium text-[#BBEDDD] uppercase tracking-wider">
+          Campus Life &amp; Moments
+        </span>
+        <h1 className="text-[1.875rem] leading-[1.2] font-bold tracking-tight text-white">
+          Campus &amp; Clinical Gallery
+        </h1>
+        <p className="text-sm text-[#BBEDDD] leading-relaxed">
+          {PHOTO_CARDS.length} Photos &bull; {VIDEO_CARDS.length} Videos &bull;{" "}
+          {NEWS_CARDS.length} News Clippings from our Mithapur hospital campus,
+          nursing labs, and health camps.
+        </p>
+      </section>
+
+      {/* Tablet & Desktop Editorial Gallery Header */}
+      <div className="hidden md:flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E5E3DC] pb-6">
         <div className="space-y-2 max-w-2xl min-w-0">
           <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
             Campus Life &amp; Moments
@@ -835,7 +850,7 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                       idx === 0 ? "md:col-span-7" : "md:col-span-5"
                     } group text-left bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden shadow-xs hover:shadow-md hover:border-[#005450]/35 transition-all flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]`}
                   >
-                    <div className="relative aspect-[4/3] md:aspect-auto md:h-[320px] lg:h-[360px] w-full bg-[#EFF4F2] overflow-hidden">
+                    <div className="relative h-48 md:h-[320px] lg:h-[360px] w-full bg-[#EFF4F2] overflow-hidden">
                       <GalleryCardImage
                         src={card.thumb}
                         fallback={card.fallback}
@@ -872,7 +887,7 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                     }
                     className="group w-full text-left flex flex-col bg-white rounded-2xl border border-[#E5E3DC] overflow-hidden shadow-xs hover:shadow-md hover:border-[#005450]/35 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#005450]"
                   >
-                    <div className="relative aspect-[4/3] w-full bg-[#EFF4F2] overflow-hidden">
+                    <div className="relative h-48 sm:h-auto sm:aspect-[4/3] w-full bg-[#EFF4F2] overflow-hidden">
                       <GalleryCardImage
                         src={card.thumb}
                         fallback={card.fallback}

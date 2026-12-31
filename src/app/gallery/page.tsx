@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function GalleryPage() {
   return (
-    <section className="py-10 sm:py-14 pb-20 bg-[#F8F7F4] min-h-[75vh]">
+    <section className="pt-0 pb-20 md:py-14 bg-[#F9FAF7] md:bg-[#F8F7F4] min-h-[75vh]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <GalleryTabs />
       </div>
