@@ -48,18 +48,6 @@ export const HOSPITAL_INFO = {
     name: "Dr. Pushpa Priyedershy",
     title: "Management & Academic Administration",
   },
-  groupInstitutions: [
-    {
-      name: "Sri Raj Nursing Training Institute",
-      url: "https://srirajnursing.com/",
-      description: "Dedicated nursing education and clinical training institute.",
-    },
-    {
-      name: "Sri Raj Paramedical Institute",
-      url: "https://www.biharparamedicals.com/",
-      description: "Paramedical diploma and allied health sciences programs.",
-    },
-  ],
   socialLinks: [
     { name: "Facebook", href: "https://www.facebook.com/SriRajTrustHospital" },
   ],

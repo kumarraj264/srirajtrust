@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 export interface TestimonialAuthor {
   name: string;
@@ -42,13 +41,18 @@ export function TestimonialCard({
       )}
     >
       <div className="flex flex-col items-center gap-2.5 min-w-0">
-        <Avatar className="h-11 w-11 shrink-0">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#DCE6E1] bg-[#EFF4F2] text-xs font-bold text-[#005450] overflow-hidden">
           {author.avatar ? (
-            <AvatarImage src={author.avatar} alt={author.name} />
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={author.avatar}
+              alt={author.name}
+              className="h-full w-full object-cover"
+            />
           ) : (
-            <AvatarFallback>{initials}</AvatarFallback>
+            <span>{initials}</span>
           )}
-        </Avatar>
+        </div>
         <div className="flex flex-col items-center min-w-0 max-w-full">
           <h3 className="text-sm sm:text-base font-bold leading-snug text-[#004D49] break-words">
             {author.name}
