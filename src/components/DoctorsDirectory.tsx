@@ -6,8 +6,87 @@ import { DOCTORS } from "@/data/doctors";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export function DoctorsDirectory() {
+  const directorDoc = DOCTORS.find((doc) => doc.isDirector) ?? DOCTORS[0];
+  const consultantDocs = DOCTORS.filter((doc) => doc.id !== directorDoc?.id);
+
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+    <>
+      {/* Mobile-only Compact Director Card + Consultants List */}
+      <div className="md:hidden flex flex-col gap-4">
+        {directorDoc && (
+          <article className="p-4 rounded-xl border border-[#C0C8C4] bg-white flex flex-col gap-4 shadow-2xs">
+            <div className="flex items-center gap-4 min-w-0">
+              <div className="relative w-16 h-16 rounded-lg overflow-hidden border border-[#C0C8C4] bg-[#EFF4F2] shrink-0">
+                <Image
+                  src="/images/director-portrait.jpg"
+                  alt={directorDoc.name}
+                  fill
+                  sizes="64px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="flex flex-col gap-0.5 min-w-0">
+                <span className="text-[11px] font-bold text-[#7B5800] uppercase tracking-wider">
+                  {directorDoc.role}
+                </span>
+                <h2 className="text-lg font-bold text-[#1A1C1B] leading-snug break-words">
+                  {directorDoc.name}
+                </h2>
+                <p className="text-xs text-[#404945] leading-snug break-words">
+                  {directorDoc.qualification}
+                  {directorDoc.experience ? ` (${directorDoc.experience})` : ""}
+                </p>
+              </div>
+            </div>
+
+            <p className="text-xs text-[#404945] tabular-nums">
+              OPD: {directorDoc.opdTimings || "OPD & On-Call Consultation"}
+            </p>
+
+            <Link
+              href={`/book-appointment?specialty=${encodeURIComponent(
+                directorDoc.department
+              )}&doctor=${encodeURIComponent(directorDoc.name)}`}
+              className="inline-flex items-center justify-center min-h-[44px] w-full px-4 py-2 rounded-full bg-[#00241C] text-white font-bold text-sm"
+            >
+              Book OPD with Dr. Priyedershy
+            </Link>
+          </article>
+        )}
+
+        <h2 className="text-[1.375rem] font-bold text-[#1A1C1B] pt-2">
+          Consultants &amp; Specialists
+        </h2>
+
+        <div className="flex flex-col gap-3">
+          {consultantDocs.map((doc) => (
+            <article
+              key={doc.id}
+              className="p-4 rounded-xl border border-[#C0C8C4] bg-white flex items-center justify-between gap-3"
+            >
+              <div className="flex flex-col gap-0.5 min-w-0">
+                <h3 className="text-base font-bold text-[#1A1C1B] leading-snug break-words">
+                  {doc.name}
+                </h3>
+                <p className="text-xs text-[#404945] leading-snug break-words">
+                  {doc.role} &bull; {doc.qualification}
+                </p>
+              </div>
+              <Link
+                href={`/book-appointment?specialty=${encodeURIComponent(
+                  doc.department
+                )}&doctor=${encodeURIComponent(doc.name)}`}
+                className="inline-flex items-center justify-center min-h-[40px] px-4 py-1.5 rounded-full bg-[#F3F4F1] hover:bg-[#DCE4E0] text-[#00241C] font-bold text-xs shrink-0 transition-colors"
+              >
+                Book
+              </Link>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {/* Tablet & Desktop Directory Grid */}
+      <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
       {DOCTORS.map((doc, idx) => {
         const initials = doc.name
           .replace("Dr. ", "")
@@ -101,6 +180,7 @@ export function DoctorsDirectory() {
           </ScrollReveal>
         );
       })}
-    </div>
+      </div>
+    </>
   );
 }
