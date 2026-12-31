@@ -439,7 +439,7 @@ export function NursingParamedicalView() {
               Sri Raj Nursing &amp; Paramedical Institute • Est. 2013
             </p>
             <h2 className="text-[clamp(1.375rem,1.1rem+1.3vw,2rem)] font-bold mt-1 leading-tight break-words">
-              &ldquo;Least Investment,{" "}
+              &ldquo;Least Investment,&nbsp;
               <span className="block sm:inline">Best Performance&rdquo;</span>
             </h2>
           </div>

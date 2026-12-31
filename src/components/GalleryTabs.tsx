@@ -527,41 +527,29 @@ function GalleryCardImage({
   eager?: boolean;
 }) {
   const [imgSrc, setImgSrc] = useState(src);
-  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     setImgSrc(src);
   }, [src]);
 
   return (
-    <>
-      {!loaded && (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[#EFF4F2] animate-pulse"
-        />
-      )}
-      <Image
-        src={imgSrc}
-        alt={alt}
-        fill
-        sizes={sizes || "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
-        priority={eager}
-        loading={eager ? "eager" : "lazy"}
-        onLoad={() => setLoaded(true)}
-        onError={() => {
-          if (fallback && imgSrc !== fallback) {
-            setImgSrc(fallback);
-          } else {
-            setLoaded(true);
-          }
-        }}
-        className={
-          className ||
-          "object-cover opacity-100 group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+    <Image
+      src={imgSrc}
+      alt={alt}
+      fill
+      sizes={sizes || "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
+      priority={eager}
+      loading={eager ? "eager" : "lazy"}
+      onError={() => {
+        if (fallback && imgSrc !== fallback) {
+          setImgSrc(fallback);
         }
-      />
-    </>
+      }}
+      className={
+        className ||
+        "object-cover opacity-100 group-hover:scale-[1.03] transition-transform duration-300 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+      }
+    />
   );
 }
 
