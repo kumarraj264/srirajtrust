@@ -34,36 +34,36 @@ export default function AboutUsPage() {
 
         {/* Mobile Leadership Message */}
         <section className="px-4 py-8 flex flex-col gap-5">
-          <div className="flex items-center gap-4">
-            <div className="relative w-20 h-20 rounded-xl overflow-hidden border border-[#C0C8C4] bg-[#EFF4F2] shrink-0">
+          <div className="grid grid-cols-12 gap-3.5 items-start">
+            <div className="col-span-5 relative w-full aspect-[3/4] rounded-xl overflow-hidden border border-[#C0C8C4] bg-[#EFF4F2] shadow-xs">
               <Image
                 src="/images/director-portrait.jpg"
                 alt="Dr. N.P. Priyedershy, Director & Chief Laparoscopic Surgeon"
                 fill
-                sizes="80px"
+                loading="eager"
+                sizes="42vw"
                 className="object-cover object-top"
               />
             </div>
-            <div className="flex flex-col gap-0.5 min-w-0">
+            <div className="col-span-7 flex flex-col gap-1 min-w-0">
               <span className="text-[11px] font-bold text-[#7B5800] uppercase tracking-wider">
                 Leadership Message
               </span>
-              <h2 className="text-[1.375rem] leading-tight font-bold text-[#1A1C1B]">
+              <h2 className="text-lg leading-tight font-bold text-[#1A1C1B]">
                 {HOSPITAL_INFO.director.name}
               </h2>
-              <p className="text-xs text-[#404945]">
+              <p className="text-xs font-medium text-[#005450]">
                 Director &amp; Chief Laparoscopic Surgeon
+              </p>
+              <p className="mt-1 text-xs text-[#404945] leading-relaxed">
+                &ldquo;For nearly four decades, our mission has been
+                straightforward: bring ethical, affordable surgical and
+                emergency care to families across Patna and Bihar, while
+                preparing the next generation of nurses and paramedical
+                technicians with real bedside experience.&rdquo;
               </p>
             </div>
           </div>
-
-          <blockquote className="p-4 rounded-xl border border-[#C0C8C4] bg-[#F3F4F1] text-sm text-[#1A1C1B] leading-relaxed">
-            &ldquo;For nearly four decades, our mission has been straightforward:
-            bring ethical, affordable surgical and emergency care to families
-            across Patna and Bihar, while preparing the next generation of
-            nurses and paramedical technicians with real bedside
-            experience.&rdquo;
-          </blockquote>
 
           <div className="grid grid-cols-3 gap-2">
             <div className="p-3 rounded-xl bg-[#063B30] text-white flex flex-col gap-0.5 text-center">
