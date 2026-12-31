@@ -1,6 +1,13 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import {
+  GraduationCap,
+  Siren,
+  PhoneCall,
+  Stethoscope,
+  ShieldCheck,
+} from "lucide-react";
 import { HOSPITAL_INFO } from "@/data/hospital";
 import { CareHubTabs } from "@/components/CareHubTabs";
 import { FlooLandingScroll } from "@/components/ui/floo-landing-scroll";
@@ -68,19 +75,122 @@ export default function HomePage() {
       </section>
 
       {/* 3. Interactive Care Hub ("The care you need, all in one place") */}
-      <section className="py-8 sm:py-12 lg:py-14 bg-[#F8F7F4] border-y border-[#E5E3DC]">
+      <section className="py-8 sm:py-12 lg:py-14 bg-[#F3F4F1] md:bg-[#F8F7F4] border-y border-[#E5E3DC]">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-left md:text-center max-w-2xl md:mx-auto mb-5 sm:mb-7 min-w-0">
-            <h2 className="text-[clamp(1.375rem,1.1rem+1.4vw,2.25rem)] font-medium text-[#004D49] leading-tight">
+            <h2 className="text-[clamp(1.5rem,1.1rem+1.4vw,2.25rem)] font-medium text-[#1A1C1B] md:text-[#004D49] leading-tight">
               The care you need, all in one place
             </h2>
-            <p className="mt-2.5 text-[#004D49]/80 text-[clamp(0.9375rem,0.9rem+0.25vw,1.0625rem)] leading-relaxed">
-              Choose a clinical department or training institute to see how Sri
-              Raj Trust supports your family and career.
+            <p className="mt-2 text-[#404945] md:text-[#004D49]/80 text-sm sm:text-[clamp(0.9375rem,0.9rem+0.25vw,1.0625rem)] leading-relaxed">
+              Explore our training institutes and clinical departments to see how
+              Sri Raj Trust supports your career and family.
             </p>
           </div>
 
-          <CareHubTabs />
+          {/* Mobile: Stacked 4 Department & Institute Cards */}
+          <div className="md:hidden flex flex-col gap-4">
+            <article className="p-4 rounded-xl border border-[#C0C8C4] bg-white flex flex-col gap-3">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FECD70] text-[#412D00] text-xs font-medium">
+                  <GraduationCap className="w-3.5 h-3.5 shrink-0" />
+                  <span>15 Accredited Programs</span>
+                </span>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <h3 className="text-[1.375rem] leading-tight font-bold text-[#1A1C1B]">
+                  Live Hospital Wards &amp; BSCC Support
+                </h3>
+                <p className="text-sm text-[#404945] leading-relaxed">
+                  Bedside clinical training, separate hostels, and Bihar Student
+                  Credit Card support.
+                </p>
+              </div>
+              <Link
+                href="/nursing-paramedical"
+                className="inline-flex items-center justify-center min-h-[44px] w-full px-5 py-2.5 rounded-full bg-[#FECD70] text-[#412D00] font-bold text-sm"
+              >
+                Explore All 15 Courses
+              </Link>
+            </article>
+
+            <article className="p-4 rounded-xl border border-[#C0C8C4] bg-white flex flex-col gap-3">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFDAD6] text-[#410002] text-xs font-medium">
+                  <Siren className="w-3.5 h-3.5 shrink-0" />
+                  <span>24 Hours Service</span>
+                </span>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <h3 className="text-[1.375rem] leading-tight font-bold text-[#1A1C1B]">
+                  Rapid Trauma &amp; Emergency Care
+                </h3>
+                <p className="text-sm text-[#404945] leading-relaxed">
+                  On-call trauma surgeons and critical care nurses ready 24/7
+                  near Mithapur Bus Stand.
+                </p>
+              </div>
+              <a
+                href={HOSPITAL_INFO.phones[0].href}
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full px-5 py-2.5 rounded-full bg-[#BA1A1A] text-white font-bold text-sm"
+              >
+                <PhoneCall className="w-4 h-4 shrink-0" />
+                <span>Call {HOSPITAL_INFO.phones[0].display}</span>
+              </a>
+            </article>
+
+            <article className="p-4 rounded-xl border border-[#C0C8C4] bg-white flex flex-col gap-3">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#DCE4E0] text-[#00241C] text-xs font-medium">
+                  <Stethoscope className="w-3.5 h-3.5 shrink-0" />
+                  <span>Surgical &amp; Medical Wings</span>
+                </span>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <h3 className="text-[1.375rem] leading-tight font-bold text-[#1A1C1B]">
+                  14+ Multispecialty Wings
+                </h3>
+                <p className="text-sm text-[#404945] leading-relaxed">
+                  Laparoscopic Surgery, Orthopedics, Gynaecology, Pediatrics
+                  &amp; Medicine by 20 specialists.
+                </p>
+              </div>
+              <Link
+                href="/specialties"
+                className="inline-flex items-center justify-center min-h-[44px] w-full px-5 py-2.5 rounded-full bg-[#00241C] text-white font-bold text-sm"
+              >
+                Explore Specialties
+              </Link>
+            </article>
+
+            <article className="p-4 rounded-xl border border-[#C0C8C4] bg-white flex flex-col gap-3">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FECD70] text-[#412D00] text-xs font-medium">
+                  <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                  <span>Cashless Scheme</span>
+                </span>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <h3 className="text-[1.375rem] leading-tight font-bold text-[#1A1C1B]">
+                  Ayushman Bharat (PM-JAY) Desk
+                </h3>
+                <p className="text-sm text-[#404945] leading-relaxed">
+                  Dedicated cashless verification desk for fast surgical and
+                  inpatient care.
+                </p>
+              </div>
+              <Link
+                href="/health-insurance-policy"
+                className="inline-flex items-center justify-center min-h-[44px] w-full px-5 py-2.5 rounded-full bg-[#00241C] text-white font-bold text-sm"
+              >
+                View Insurance Policy
+              </Link>
+            </article>
+          </div>
+
+          {/* Tablet & Desktop: Interactive CareHub Tabs */}
+          <div className="hidden md:block">
+            <CareHubTabs />
+          </div>
         </ScrollReveal>
       </section>
 
@@ -150,13 +260,13 @@ export default function HomePage() {
             <div className="lg:col-span-7 min-w-0 space-y-5">
               {/* Compact Mobile & Tablet Leadership Header */}
               <div className="flex lg:hidden items-center gap-4">
-                <div className="relative w-20 h-20 rounded-xl overflow-hidden border border-[#E5E3DC] bg-[#EFF4F2] shrink-0">
+                <div className="relative w-28 h-36 rounded-xl overflow-hidden border border-[#C0C8C4] bg-[#EFF4F2] shrink-0">
                   <Image
                     src="/images/director-portrait.jpg"
                     alt="Dr. N.P. Priyedershy, Director of Sri Raj Trust Hospital"
                     fill
                     loading="eager"
-                    sizes="80px"
+                    sizes="112px"
                     className="object-cover object-top"
                   />
                 </div>
@@ -188,23 +298,23 @@ export default function HomePage() {
                 with accredited Nursing and Paramedical education.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                <div className="min-w-0 p-5 rounded-xl bg-[#F8F7F4] border border-[#E5E3DC] text-center">
-                  <h3 className="font-semibold text-base text-[#004D49]">
-                    Charitable &amp; Ethical Care
-                  </h3>
-                  <p className="mt-1 text-xs sm:text-sm text-[#004D49]/75 leading-relaxed">
-                    Accessible treatment, cashless insurance desk, and
-                    round-the-clock trauma response.
-                  </p>
-                </div>
-                <div className="min-w-0 p-5 rounded-xl bg-[#F8F7F4] border border-[#E5E3DC] text-center">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-1">
+                <div className="min-w-0 p-4 sm:p-5 rounded-xl bg-[#F3F4F1] sm:bg-[#F8F7F4] border border-transparent sm:border-[#E5E3DC] text-left sm:text-center">
                   <h3 className="font-semibold text-base text-[#004D49]">
                     Clinical Teaching Campus
                   </h3>
                   <p className="mt-1 text-xs sm:text-sm text-[#004D49]/75 leading-relaxed">
                     Training future nurses and allied health professionals
                     inside live hospital wards.
+                  </p>
+                </div>
+                <div className="min-w-0 p-4 sm:p-5 rounded-xl bg-[#F3F4F1] sm:bg-[#F8F7F4] border border-transparent sm:border-[#E5E3DC] text-left sm:text-center">
+                  <h3 className="font-semibold text-base text-[#004D49]">
+                    Charitable &amp; Ethical Care
+                  </h3>
+                  <p className="mt-1 text-xs sm:text-sm text-[#004D49]/75 leading-relaxed">
+                    Accessible treatment, cashless insurance desk, and
+                    round-the-clock trauma response.
                   </p>
                 </div>
               </div>
