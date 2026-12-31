@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import {
   Menu,
   X,
-  Languages,
   Home,
   Stethoscope,
   UserRound,
@@ -18,14 +17,11 @@ import {
   PhoneCall,
 } from "lucide-react";
 import { HospitalLogo } from "./HospitalLogo";
-import { useLanguage } from "./LanguageContext";
 import { NavBar, type NavItem } from "@/components/ui/tubelight-navbar";
 import { HOSPITAL_INFO } from "@/data/hospital";
 
 export function Navbar() {
   const pathname = usePathname();
-  const { lang, toggleLang } = useLanguage();
-  const isHi = lang === "hi";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [drawerMaxHeight, setDrawerMaxHeight] = useState<number | null>(null);
   const headerBarRef = useRef<HTMLDivElement>(null);
@@ -97,22 +93,14 @@ export function Navbar() {
   }, [mobileOpen, updateDrawerMaxHeight]);
 
   const navItems: NavItem[] = [
-    { name: isHi ? "होम" : "Home", url: "/", icon: Home },
-    {
-      name: isHi ? "विशेषज्ञता" : "Specialties",
-      url: "/specialties",
-      icon: Stethoscope,
-    },
-    { name: isHi ? "डॉक्टर्स" : "Doctors", url: "/doctors", icon: UserRound },
-    {
-      name: isHi ? "संस्थान" : "Institution",
-      url: "/nursing-paramedical",
-      icon: GraduationCap,
-    },
-    { name: isHi ? "हमारे बारे में" : "About", url: "/about-us", icon: Info },
-    { name: isHi ? "गैलरी" : "Gallery", url: "/gallery", icon: Images },
-    { name: isHi ? "करियर" : "Careers", url: "/career", icon: Briefcase },
-    { name: isHi ? "संपर्क" : "Contact", url: "/contact-us", icon: Phone },
+    { name: "Home", url: "/", icon: Home },
+    { name: "Specialties", url: "/specialties", icon: Stethoscope },
+    { name: "Doctors", url: "/doctors", icon: UserRound },
+    { name: "Institution", url: "/nursing-paramedical", icon: GraduationCap },
+    { name: "About", url: "/about-us", icon: Info },
+    { name: "Gallery", url: "/gallery", icon: Images },
+    { name: "Careers", url: "/career", icon: Briefcase },
+    { name: "Contact", url: "/contact-us", icon: Phone },
   ];
 
   return (
@@ -141,21 +129,11 @@ export function Navbar() {
 
           {/* Right Action Pills + Mobile Menu Toggle */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={toggleLang}
-              aria-label="Toggle English or Hindi"
-              className="inline-flex items-center justify-center gap-1 whitespace-nowrap min-h-[44px] min-w-[44px] px-2.5 sm:px-3 py-2 rounded-lg border border-[#E5E3DC] bg-[#F8F7F4] hover:bg-[#EFF4F2] text-[#004D49] text-xs font-bold transition-colors"
-            >
-              <Languages className="w-3.5 h-3.5 text-[#005450] shrink-0" />
-              <span>{isHi ? "EN" : "हिं"}</span>
-            </button>
-
             <Link
               href="/book-appointment"
               className="hidden sm:inline-flex items-center justify-center whitespace-nowrap min-h-[44px] bg-[#005450] hover:bg-[#003D3A] text-white text-xs sm:text-sm font-semibold px-4 lg:px-5 py-2.5 rounded-full transition-colors"
             >
-              {isHi ? "अपॉइंटमेंट बुक करें" : "Book Appointment"}
+              Book Appointment
             </Link>
 
             <button
@@ -214,7 +192,7 @@ export function Navbar() {
                 onClick={closeAll}
                 className="w-full min-h-[44px] inline-flex items-center justify-center bg-[#005450] hover:bg-[#003D3A] text-white font-semibold px-4 py-2.5 rounded-full text-sm transition-colors"
               >
-                {isHi ? "अपॉइंटमेंट बुक करें" : "Book Appointment"}
+                Book Appointment
               </Link>
               <a
                 href={HOSPITAL_INFO.phones[0].href}
@@ -222,11 +200,7 @@ export function Navbar() {
                 className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 bg-[#DC2626] hover:bg-red-700 text-white font-bold px-4 py-2.5 rounded-full text-sm transition-colors"
               >
                 <PhoneCall className="w-4 h-4 shrink-0" />
-                <span>
-                  {isHi
-                    ? `24/7 आपातकालीन: ${HOSPITAL_INFO.phones[0].display}`
-                    : `24/7 Emergency: ${HOSPITAL_INFO.phones[0].display}`}
-                </span>
+                <span>24/7 Emergency: {HOSPITAL_INFO.phones[0].display}</span>
               </a>
             </div>
           </nav>

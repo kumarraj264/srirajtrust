@@ -5,7 +5,6 @@ import { TopEmergencyBar } from "@/components/TopEmergencyBar";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { LanguageProvider } from "@/components/LanguageContext";
 import { HOSPITAL_INFO } from "@/data/hospital";
 
 const sans = Plus_Jakarta_Sans({
@@ -77,13 +76,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(hospitalJsonLd) }}
         />
-        <LanguageProvider>
-          <TopEmergencyBar />
-          <Navbar />
-          <main className="flex-1 min-w-0">{children}</main>
-          <Footer />
-          <WhatsAppButton />
-        </LanguageProvider>
+        <TopEmergencyBar />
+        <Navbar />
+        <main className="flex-1 min-w-0">{children}</main>
+        <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );

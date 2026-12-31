@@ -11,7 +11,6 @@ import {
 import { SPECIALTIES } from "@/data/specialties";
 import { DOCTORS } from "@/data/doctors";
 import { HOSPITAL_INFO } from "@/data/hospital";
-import { useLanguage } from "./LanguageContext";
 
 interface AppointmentFormProps {
   initialSpecialty?: string;
@@ -22,8 +21,6 @@ export function AppointmentForm({
   initialSpecialty = "General Surgery",
   initialDoctor = "",
 }: AppointmentFormProps) {
-  const { lang } = useLanguage();
-  const isHi = lang === "hi";
   const normalizedInitialSpecialty = initialSpecialty.trim();
   const hasCustomInitialSpecialty =
     normalizedInitialSpecialty.length > 0 &&
@@ -112,12 +109,11 @@ export function AppointmentForm({
   return (
     <div className="bg-white rounded-xl border border-[#E5E3DC] shadow-xs p-5 sm:p-8 min-w-0 w-full max-w-full">
       <h2 className="text-[clamp(1.375rem,1.1rem+1.3vw,1.875rem)] font-bold text-[#004D49]">
-        {isHi ? "OPD अपॉइंटमेंट बुक करें" : "Schedule an OPD Visit"}
+        Schedule an OPD Visit
       </h2>
       <p className="mt-1.5 text-sm text-slate-600">
-        {isHi
-          ? "हमारे विशेषज्ञ डॉक्टरों से परामर्श के लिए नीचे विवरण भरें या WhatsApp से तुरंत बुक करें।"
-          : "Reserve a same-day or upcoming consultation slot with our specialist doctors."}
+        Reserve a same-day or upcoming consultation slot with our specialist
+        doctors.
       </p>
 
       {status === "success" && (
@@ -166,7 +162,7 @@ export function AppointmentForm({
               htmlFor="patientName"
               className="block text-sm sm:text-xs font-semibold text-[#004D49] mb-1.5"
             >
-              {isHi ? "मरीज़ का पूरा नाम" : "Patient Full Name"}{" "}
+              Patient Full Name{" "}
               <span className="text-red-600" aria-hidden="true">*</span>
             </label>
             <input
@@ -187,7 +183,7 @@ export function AppointmentForm({
               htmlFor="phone"
               className="block text-sm sm:text-xs font-semibold text-[#004D49] mb-1.5"
             >
-              {isHi ? "मोबाइल नंबर" : "Mobile Number"}{" "}
+              Mobile Number{" "}
               <span className="text-red-600" aria-hidden="true">*</span>
             </label>
             <div className="relative min-w-0">
@@ -214,7 +210,7 @@ export function AppointmentForm({
               htmlFor="specialty"
               className="block text-sm sm:text-xs font-semibold text-[#004D49] mb-1.5"
             >
-              {isHi ? "विभाग चुनें" : "Specialty Department"}{" "}
+              Specialty Department{" "}
               <span className="text-red-600" aria-hidden="true">*</span>
             </label>
             <select
@@ -242,7 +238,7 @@ export function AppointmentForm({
               htmlFor="preferredDate"
               className="block text-sm sm:text-xs font-semibold text-[#004D49] mb-1.5"
             >
-              {isHi ? "पसंदीदा तारीख" : "Preferred Visit Date"}{" "}
+              Preferred Visit Date{" "}
               <span className="text-red-600" aria-hidden="true">*</span>
             </label>
             <input
@@ -343,12 +339,10 @@ export function AppointmentForm({
             {status === "submitting" ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin shrink-0" />
-                <span>{isHi ? "सबमिट हो रहा है..." : "Confirming..."}</span>
+                <span>Confirming...</span>
               </>
             ) : (
-              <span>
-                {isHi ? "OPD अपॉइंटमेंट कन्फर्म करें" : "Confirm OPD Appointment"}
-              </span>
+              <span>Confirm OPD Appointment</span>
             )}
           </button>
 
@@ -359,7 +353,7 @@ export function AppointmentForm({
             className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold px-5 py-3 rounded-full transition-colors text-base sm:text-sm"
           >
             <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>{isHi ? "WhatsApp से बुक करें" : "Book via WhatsApp"}</span>
+            <span>Book via WhatsApp</span>
           </a>
         </div>
       </form>
