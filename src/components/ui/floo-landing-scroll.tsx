@@ -220,13 +220,13 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
               <div className="grid grid-cols-2 gap-3">
                 <Link
                   href="/nursing-paramedical#admission-inquiry"
-                  className="inline-flex items-center justify-center min-h-[44px] px-3 py-2.5 rounded-full border border-[#BBEDDD]/70 text-white font-bold text-xs text-center"
+                  className="inline-flex items-center justify-center min-h-[44px] px-3 py-2.5 rounded-full bg-white hover:bg-[#EFF4F2] text-[#004D49] font-bold text-xs text-center shadow-sm transition-colors"
                 >
                   Apply for Admission
                 </Link>
                 <Link
                   href="/book-appointment"
-                  className="inline-flex items-center justify-center min-h-[44px] px-3 py-2.5 rounded-full bg-[#00241C] text-white font-bold text-xs text-center"
+                  className="inline-flex items-center justify-center min-h-[44px] px-3 py-2.5 rounded-full bg-[#0E7C6B] hover:bg-[#0B6658] border border-white/25 text-white font-bold text-xs text-center shadow-sm transition-colors"
                 >
                   Book OPD
                 </Link>
