@@ -258,25 +258,37 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-7 min-w-0 space-y-5">
-              {/* Compact Mobile & Tablet Leadership Header */}
-              <div className="flex lg:hidden items-center gap-4">
-                <div className="relative w-28 h-36 rounded-xl overflow-hidden border border-[#C0C8C4] bg-[#EFF4F2] shrink-0">
+              {/* Mobile & Tablet: Full Portrait Left + Leadership Message Right */}
+              <div className="grid grid-cols-12 gap-3.5 sm:gap-5 items-start lg:hidden">
+                <div className="col-span-5 relative w-full aspect-[3/4] rounded-xl overflow-hidden border border-[#C0C8C4] bg-[#EFF4F2] shadow-xs">
                   <Image
                     src="/images/director-portrait.jpg"
                     alt="Dr. N.P. Priyedershy, Director of Sri Raj Trust Hospital"
                     fill
                     loading="eager"
-                    sizes="112px"
+                    sizes="(max-width: 640px) 42vw, 240px"
                     className="object-cover object-top"
                   />
                 </div>
-                <div className="min-w-0 space-y-1">
+                <div className="col-span-7 min-w-0 space-y-1.5">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#005450]">
                     Leadership
                   </p>
-                  <h2 className="text-[1.375rem] font-medium text-[#004D49] leading-tight">
+                  <h2 className="text-lg sm:text-[1.375rem] font-medium text-[#004D49] leading-tight">
                     Serving Patna with compassion since 1985
                   </h2>
+                  <p className="text-[#004D49]/85 text-xs sm:text-sm leading-relaxed">
+                    Founded under the{" "}
+                    <strong className="text-[#004D49]">
+                      {HOSPITAL_INFO.legalTrustName}
+                    </strong>{" "}
+                    and guided by Director{" "}
+                    <strong className="text-[#004D49]">
+                      {HOSPITAL_INFO.director.name}
+                    </strong>
+                    , our Mithapur campus unites 24/7 multispecialty hospital
+                    care with accredited Nursing and Paramedical education.
+                  </p>
                 </div>
               </div>
 
@@ -285,7 +297,7 @@ export default function HomePage() {
                 1985
               </h2>
 
-              <p className="text-[#004D49]/80 text-[clamp(0.9375rem,0.9rem+0.25vw,1.0625rem)] leading-relaxed">
+              <p className="hidden lg:block text-[#004D49]/80 text-[clamp(0.9375rem,0.9rem+0.25vw,1.0625rem)] leading-relaxed">
                 Founded under the{" "}
                 <strong className="text-[#004D49]">
                   {HOSPITAL_INFO.legalTrustName}
