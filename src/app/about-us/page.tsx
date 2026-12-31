@@ -15,6 +15,125 @@ export const metadata: Metadata = {
 export default function AboutUsPage() {
   return (
     <>
+      {/* Mobile-only About Us Layout */}
+      <div className="md:hidden bg-[#F9FAF7]">
+        {/* Mobile Emerald About Hero */}
+        <section className="bg-[#063B30] text-white px-4 pt-6 pb-8 flex flex-col gap-4">
+          <span className="text-xs font-medium text-[#BBEDDD] uppercase tracking-wider">
+            Established {HOSPITAL_INFO.establishedYear} &bull; Patna, Bihar
+          </span>
+          <h1 className="text-[1.875rem] leading-[1.2] font-bold tracking-tight text-white">
+            Guiding light of healthcare &amp; medical education
+          </h1>
+          <p className="text-sm text-[#BBEDDD] leading-relaxed">
+            Sri Raj Trust Hospital operates under the{" "}
+            {HOSPITAL_INFO.legalTrustName}, uniting multispecialty clinical care
+            with accredited nursing and paramedical training in Mithapur.
+          </p>
+        </section>
+
+        {/* Mobile Leadership Message */}
+        <section className="px-4 py-8 flex flex-col gap-5">
+          <div className="flex items-center gap-4">
+            <div className="relative w-20 h-20 rounded-xl overflow-hidden border border-[#C0C8C4] bg-[#EFF4F2] shrink-0">
+              <Image
+                src="/images/director-portrait.jpg"
+                alt="Dr. N.P. Priyedershy, Director & Chief Laparoscopic Surgeon"
+                fill
+                sizes="80px"
+                className="object-cover object-top"
+              />
+            </div>
+            <div className="flex flex-col gap-0.5 min-w-0">
+              <span className="text-[11px] font-bold text-[#7B5800] uppercase tracking-wider">
+                Leadership Message
+              </span>
+              <h2 className="text-[1.375rem] leading-tight font-bold text-[#1A1C1B]">
+                {HOSPITAL_INFO.director.name}
+              </h2>
+              <p className="text-xs text-[#404945]">
+                Director &amp; Chief Laparoscopic Surgeon
+              </p>
+            </div>
+          </div>
+
+          <blockquote className="p-4 rounded-xl border border-[#C0C8C4] bg-[#F3F4F1] text-sm text-[#1A1C1B] leading-relaxed">
+            &ldquo;For nearly four decades, our mission has been straightforward:
+            bring ethical, affordable surgical and emergency care to families
+            across Patna and Bihar, while preparing the next generation of
+            nurses and paramedical technicians with real bedside
+            experience.&rdquo;
+          </blockquote>
+
+          <div className="grid grid-cols-3 gap-2">
+            <div className="p-3 rounded-xl bg-[#063B30] text-white flex flex-col gap-0.5 text-center">
+              <span className="text-lg font-bold tabular-nums">1985</span>
+              <span className="text-[11px] text-[#BBEDDD]">Trust Founded</span>
+            </div>
+            <div className="p-3 rounded-xl bg-[#063B30] text-white flex flex-col gap-0.5 text-center">
+              <span className="text-lg font-bold tabular-nums">14+</span>
+              <span className="text-[11px] text-[#BBEDDD]">Specialties</span>
+            </div>
+            <div className="p-3 rounded-xl bg-[#063B30] text-white flex flex-col gap-0.5 text-center">
+              <span className="text-lg font-bold tabular-nums">24/7</span>
+              <span className="text-[11px] text-[#BBEDDD]">Emergency</span>
+            </div>
+          </div>
+        </section>
+
+        {/* Mobile Three Pillars */}
+        <section className="bg-[#F3F4F1] px-4 py-8 flex flex-col gap-4">
+          <span className="text-xs font-bold text-[#005450] uppercase tracking-wider">
+            Our Three Pillars
+          </span>
+          <h2 className="text-[1.375rem] leading-tight font-bold text-[#1A1C1B]">
+            One integrated ecosystem in Mithapur
+          </h2>
+
+          <div className="flex flex-col gap-3">
+            <Link
+              href="/nursing-paramedical"
+              className="p-4 rounded-xl border border-[#C0C8C4] bg-white flex flex-col gap-1.5"
+            >
+              <h3 className="text-base font-bold text-[#1A1C1B]">
+                Nursing Training Institute
+              </h3>
+              <p className="text-xs text-[#404945] leading-relaxed">
+                Established in 2013. Accredited GNM, ANM, and B.Sc. Nursing
+                programs with supervised ward rotations and placement support.
+              </p>
+            </Link>
+            <Link
+              href="/nursing-paramedical"
+              className="p-4 rounded-xl border border-[#C0C8C4] bg-white flex flex-col gap-1.5"
+            >
+              <h3 className="text-base font-bold text-[#1A1C1B]">
+                Paramedical Institute
+              </h3>
+              <p className="text-xs text-[#404945] leading-relaxed">
+                Established in 2013. Hands-on BMLT, BPT, BRIT, BHM, BOPT degrees
+                and DMLT, DOTA, DPT, DMRT, DSI, CMD diplomas inside live
+                hospital units.
+              </p>
+            </Link>
+            <Link
+              href="/specialties"
+              className="p-4 rounded-xl border border-[#C0C8C4] bg-white flex flex-col gap-1.5"
+            >
+              <h3 className="text-base font-bold text-[#1A1C1B]">
+                Sri Raj Trust Hospital
+              </h3>
+              <p className="text-xs text-[#404945] leading-relaxed">
+                24/7 trauma care, laparoscopic surgery, maternity, neurology,
+                orthopedics, and cashless insurance support.
+              </p>
+            </Link>
+          </div>
+        </section>
+      </div>
+
+      {/* Tablet & Desktop About Us Layout */}
+      <div className="hidden md:block">
       {/* Hero Split: Hospital Introduction */}
       <section className="bg-[#FAF9F6] py-10 sm:py-14 border-b border-[#E5E3DC]">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -180,6 +299,7 @@ export default function AboutUsPage() {
           </div>
         </ScrollReveal>
       </section>
+      </div>
     </>
   );
 }
