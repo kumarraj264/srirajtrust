@@ -23,16 +23,51 @@ export default async function BookAppointmentPage({
 
   return (
     <>
-      <PageHeader
-        title="Book an OPD Appointment"
-        description="Schedule an outpatient consultation or reach our 24/7 Trauma, Accident & Ambulance Helpline."
-        breadcrumbLabel="Book Appointment"
-      />
+      {/* Mobile-only Emerald Page Header */}
+      <section className="md:hidden bg-[#063B30] text-white px-4 pt-6 pb-8 flex flex-col gap-3">
+        <span className="text-xs font-medium text-[#BBEDDD] uppercase tracking-wider">
+          OPD &amp; 24/7 Trauma Desk
+        </span>
+        <h1 className="text-[1.875rem] leading-[1.2] font-bold tracking-tight text-white">
+          Book an OPD Appointment
+        </h1>
+        <p className="text-sm text-[#BBEDDD] leading-relaxed">
+          Schedule an outpatient consultation or reach our 24/7 Trauma,
+          Accident &amp; Ambulance Helpline.
+        </p>
+      </section>
 
-      <section className="py-10 sm:py-14 bg-[#F8F7F4] min-h-[75vh]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          {/* Emergency Helpline Banner (Stitch UI) */}
-          <div className="bg-red-50 border border-red-200 rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 min-w-0">
+      {/* Tablet & Desktop PageHeader */}
+      <div className="hidden md:block">
+        <PageHeader
+          title="Book an OPD Appointment"
+          description="Schedule an outpatient consultation or reach our 24/7 Trauma, Accident & Ambulance Helpline."
+          breadcrumbLabel="Book Appointment"
+        />
+      </div>
+
+      <section className="py-6 md:py-14 bg-[#F9FAF7] md:bg-[#F8F7F4] min-h-[75vh]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 md:space-y-8">
+          {/* Mobile-only Emergency Helpline Callout */}
+          <div className="md:hidden p-4 rounded-xl border border-[#C0C8C4] bg-[#FFDAD6] text-[#410002] flex flex-col gap-2.5">
+            <span className="text-xs font-bold uppercase tracking-wider">
+              24/7 Trauma, Accident &amp; Ambulance
+            </span>
+            <p className="text-xs leading-relaxed">
+              Immediate emergency admission at Bangali Tola Bus Stand Rd,
+              Mithapur, Patna.
+            </p>
+            <a
+              href={HOSPITAL_INFO.phones[0].href}
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] w-full px-4 py-2 rounded-full bg-[#BA1A1A] text-white font-bold text-sm tabular-nums"
+            >
+              <PhoneCall className="w-4 h-4 shrink-0" />
+              <span>Call {HOSPITAL_INFO.phones[0].display}</span>
+            </a>
+          </div>
+
+          {/* Tablet & Desktop Emergency Helpline Banner */}
+          <div className="hidden md:flex bg-red-50 border border-red-200 rounded-xl p-5 sm:p-6 flex-col lg:flex-row lg:items-center justify-between gap-4 min-w-0">
             <div className="flex items-start gap-3.5 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
                 <Ambulance className="w-5 h-5" />
