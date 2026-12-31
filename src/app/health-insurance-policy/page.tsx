@@ -6,9 +6,9 @@ import {
   PhoneCall,
   CheckCircle2,
   ClipboardList,
-  Building2,
 } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
+import { InsurancePartnersSection } from "@/components/InsurancePartnersSection";
 import { HOSPITAL_INFO } from "@/data/hospital";
 
 export const metadata: Metadata = {
@@ -17,28 +17,6 @@ export const metadata: Metadata = {
     "Ayushman Bharat Yojana (PM-JAY) free surgeries, empaneled health insurance companies & TPAs, and claim support at Sri Raj Trust Hospital, Patna.",
   alternates: { canonical: "/health-insurance-policy" },
 };
-
-const INSURANCE_PARTNERS = [
-  { name: "Reliance General Insurance", type: "Insurance" },
-  { name: "Aditya Birla Health Insurance", type: "Insurance" },
-  { name: "APS Health", type: "Insurance / TPA" },
-  { name: "Religare Health Insurance", type: "Insurance" },
-  { name: "Vipul MedCorp TPA Pvt. Ltd.", type: "TPA" },
-  { name: "SBI General Insurance", type: "Insurance" },
-  { name: "Medhealth", type: "TPA" },
-  { name: "Health India TPA Services Pvt. Ltd.", type: "TPA" },
-  { name: "Dedicated Healthcare Services TPA (DHS)", type: "TPA" },
-  { name: "HDFC ERGO General Insurance", type: "Insurance" },
-  { name: "Chola MS General Insurance", type: "Insurance" },
-  { name: "Medicare Insurance TPA Services (I) Pvt. Ltd.", type: "TPA" },
-  { name: "CignaTTK Health Insurance", type: "Insurance" },
-  { name: "Medi Assist TPA", type: "TPA" },
-  { name: "Grand Healthcare TPA Services (GHS)", type: "TPA" },
-  { name: "Paramount Health Services & Insurance TPA", type: "TPA" },
-  { name: "Family Health Plan Insurance TPA (FHPL)", type: "TPA" },
-  { name: "Vision Insurance", type: "Insurance" },
-  { name: "Max Life Insurance", type: "Insurance" },
-] as const;
 
 const AYUSHMAN_SURGERIES = [
   "Hydrocele Surgery",
@@ -152,42 +130,7 @@ export default function HealthInsurancePolicyPage() {
           </div>
 
           {/* Empaneled Insurance Companies & TPAs */}
-          <div className="space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#005450]">
-                  Cashless &amp; TPA Network
-                </p>
-                <h2 className="text-[clamp(1.375rem,1.1rem+1.2vw,1.875rem)] font-bold text-[#004D49] leading-tight mt-1">
-                  Empaneled Insurance Companies &amp; TPAs
-                </h2>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-600 font-medium">
-                {INSURANCE_PARTNERS.length} Insurance &amp; TPA Partners
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5">
-              {INSURANCE_PARTNERS.map((partner) => (
-                <div
-                  key={partner.name}
-                  className="flex items-start gap-3 rounded-xl border border-[#E5E3DC] bg-[#F8F7F4] p-4 hover:border-[#005450]/35 hover:bg-[#EFF4F2]/60 transition-colors"
-                >
-                  <div className="w-9 h-9 rounded-lg bg-white border border-[#E5E3DC] text-[#005450] flex items-center justify-center shrink-0">
-                    <Building2 className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-bold text-[#004D49] leading-snug break-words">
-                      {partner.name}
-                    </p>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mt-1">
-                      {partner.type}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          <InsurancePartnersSection />
 
           {/* Required Documents & Claim Process */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
