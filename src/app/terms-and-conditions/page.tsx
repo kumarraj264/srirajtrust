@@ -24,14 +24,14 @@ export default function TermsPage() {
           </h2>
           <p>
             Information published on{" "}
-            <span className="break-all">{HOSPITAL_INFO.domain}</span> is
+            <span className="break-words">{HOSPITAL_INFO.domain}</span> is
             intended for general patient awareness and hospital service
             guidance. It does not replace an in-person clinical examination or
             diagnosis by a qualified physician. In a medical emergency, please
             visit our 24/7 Emergency Wing or call{" "}
             <a
               href={HOSPITAL_INFO.phones[0].href}
-              className="inline-flex items-center min-h-[44px] text-[#005450] font-semibold underline"
+              className="text-[#005450] font-semibold underline underline-offset-2"
             >
               {HOSPITAL_INFO.phones[0].display}
             </a>

@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
             <strong>{HOSPITAL_INFO.name}</strong> (managed by{" "}
             {HOSPITAL_INFO.legalTrustName}) respects your privacy and is
             committed to safeguarding the personal information you share through{" "}
-            <span className="break-all">{HOSPITAL_INFO.domain}</span>.
+            <span className="break-words">{HOSPITAL_INFO.domain}</span>.
           </p>
           <h2 className="text-[clamp(1.1875rem,1.05rem+0.6vw,1.5rem)] font-bold text-[#004D49]">
             1. Information We Collect
@@ -52,7 +52,7 @@ export default function PrivacyPolicyPage() {
             details, please contact us at{" "}
             <a
               href={`mailto:${HOSPITAL_INFO.email}`}
-              className="inline-flex items-center min-h-[44px] text-[#005450] font-semibold underline break-all"
+              className="text-[#005450] font-semibold underline underline-offset-2 break-words"
             >
               {HOSPITAL_INFO.email}
             </a>

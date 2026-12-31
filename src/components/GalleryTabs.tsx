@@ -811,7 +811,7 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
           </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none sm:hidden absolute right-0 top-0 bottom-1.5 w-10 bg-gradient-to-l from-[#F8F7F4] via-[#F8F7F4]/80 to-transparent"
+            className="pointer-events-none sm:hidden absolute right-0 top-0 bottom-1.5 w-4 bg-gradient-to-l from-[#F8F7F4] to-transparent"
           />
         </div>
         <p className="text-[11px] font-medium text-slate-500 sm:hidden">
@@ -1093,27 +1093,6 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                 }
               }}
             >
-              {lightboxState.items.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={goPrevLightbox}
-                    aria-label="Previous image"
-                    className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-black/70 hover:bg-black/90 text-white items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={goNextLightbox}
-                    aria-label="Next image"
-                    className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] w-11 h-11 rounded-full bg-black/70 hover:bg-black/90 text-white items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
-                </>
-              )}
-
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={currentLightbox.src}
@@ -1130,11 +1109,11 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                     img.src = "/images/campus-main.png";
                   }
                 }}
-                className="max-h-[calc(92dvh-12rem)] sm:max-h-[calc(92dvh-10rem)] w-auto max-w-full object-contain"
+                className="max-h-[calc(92dvh-11rem)] sm:max-h-[calc(92dvh-10rem)] w-auto max-w-full object-contain"
               />
             </div>
 
-            {/* Row 3: Bottom Caption & Mobile Prev/Next Bar */}
+            {/* Row 3: Bottom Caption & Prev/Next Bar */}
             <div className="shrink-0 bg-white border-t border-slate-100 p-3 sm:p-4 flex items-center justify-between gap-3">
               <div className="min-w-0 flex-1 max-h-24 overflow-y-auto pr-1">
                 <p className="text-sm sm:text-base font-bold text-[#004D49] leading-snug break-words">
@@ -1142,7 +1121,7 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                 </p>
               </div>
               {lightboxState.items.length > 1 && (
-                <div className="flex sm:hidden items-center gap-2 shrink-0">
+                <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={goPrevLightbox}

@@ -1,8 +1,16 @@
+"use client";
+
 import React from "react";
+import { usePathname } from "next/navigation";
 import { MessageCircle, PhoneCall } from "lucide-react";
 import { HOSPITAL_INFO } from "@/data/hospital";
 
 export function WhatsAppButton() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
+
   const message = encodeURIComponent(
     "Hello Sri Raj Trust Hospital, I would like to inquire about an appointment / medical service."
   );

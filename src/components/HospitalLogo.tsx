@@ -30,7 +30,7 @@ export function HospitalLogo({
         >
           Sri Raj Trust
         </span>
-        <span className={`text-[10px] sm:text-[11px] font-medium leading-tight break-words ${subtitleColor}`}>
+        <span className={`text-[11px] font-medium leading-tight break-words ${subtitleColor}`}>
           Hospital &amp; Medical Institutes
         </span>
       </div>

@@ -25,10 +25,13 @@ export function TopEmergencyBar() {
           </a>
         </div>
 
-        <div className="hidden md:flex items-center gap-4 text-xs min-w-0">
-          <span className="text-[#004D49]/80 font-medium">
+        <div className="hidden md:flex items-center gap-3 lg:gap-4 text-xs min-w-0 shrink-0">
+          <span className="text-[#004D49]/80 font-medium whitespace-nowrap md:hidden lg:inline">
             Mithapur, Patna &bull; Hospital Est. 1985 &bull; Institutes Est.
             2013
+          </span>
+          <span className="text-[#004D49]/80 font-medium whitespace-nowrap hidden md:inline lg:hidden">
+            Mithapur, Patna
           </span>
           <Link
             href="/book-appointment"

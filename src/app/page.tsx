@@ -254,7 +254,7 @@ export default function HomePage() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className={`${
                       card.image.includes("director-portrait")
-                        ? "object-contain object-top"
+                        ? "object-cover object-top group-hover:scale-105"
                         : "object-cover group-hover:scale-105"
                     } transition-transform duration-300`}
                   />

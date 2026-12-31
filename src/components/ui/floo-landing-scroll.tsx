@@ -188,7 +188,7 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
     return (
       <div className={`bg-white ${className}`}>
         {/* Phase 1: Full-bleed Hero Banner in normal document flow */}
-        <section className="relative min-h-[430px] sm:min-h-[500px] lg:min-h-[calc(100vh-5rem)] w-full flex items-end md:items-center overflow-hidden bg-[#003D3A]">
+        <section className="relative min-h-[240px] sm:min-h-[280px] md:min-h-[420px] lg:min-h-[calc(100vh-5rem)] w-full flex items-center overflow-hidden bg-[#003D3A]">
           <Image
             src="/images/nursing-students-hero.webp"
             alt="Sri Raj Nursing and Paramedical Students"
@@ -206,8 +206,8 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
             className="absolute inset-0 bg-gradient-to-t from-[#002D2A]/95 via-[#003D3A]/60 to-[#002D2A]/20 md:from-[#002D2A]/75 md:via-transparent md:to-[#002D2A]/25"
           />
 
-          <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex flex-col justify-end md:justify-center gap-4 sm:gap-5">
-            <h1 className="max-w-2xl text-[clamp(1.75rem,1.2rem+2.6vw,3.5rem)] font-medium text-white leading-[1.1] tracking-tight drop-shadow-sm">
+          <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 md:py-14 flex flex-col justify-center gap-3 sm:gap-5">
+            <h1 className="max-w-2xl text-[clamp(1.5rem,1.1rem+2.2vw,3.5rem)] font-medium text-white leading-[1.1] tracking-tight drop-shadow-sm">
               Compassionate Care &amp; Clinical Nursing Education In Patna.
             </h1>
 
