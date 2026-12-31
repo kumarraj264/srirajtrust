@@ -25,28 +25,13 @@ export default function ContactUsPage() {
 
   return (
     <>
-      {/* Mobile-only Emerald Page Header */}
-      <section className="md:hidden bg-[#063B30] text-white px-4 pt-6 pb-8 flex flex-col gap-3">
-        <span className="text-xs font-medium text-[#BBEDDD] uppercase tracking-wider">
-          Mithapur, Patna
-        </span>
-        <h1 className="text-[1.875rem] leading-[1.2] font-bold tracking-tight text-white">
-          Contact Us
-        </h1>
-        <p className="text-sm text-[#BBEDDD] leading-relaxed">
-          Reach our 24/7 emergency &amp; reception helpline, admission office,
-          or OPD desk in Mithapur, Patna.
-        </p>
-      </section>
-
-      {/* Tablet & Desktop PageHeader */}
-      <div className="hidden md:block">
-        <PageHeader
-          title="Contact Us"
-          description="Reach our 24/7 emergency & reception helpline or OPD desk in Mithapur, Patna."
-          breadcrumbLabel="Contact Us"
-        />
-      </div>
+      <PageHeader
+        title="Contact Us"
+        description="Reach our 24/7 emergency & reception helpline or OPD desk in Mithapur, Patna."
+        mobileDescription="Reach our 24/7 emergency & reception helpline, admission office, or OPD desk in Mithapur, Patna."
+        breadcrumbLabel="Contact Us"
+        mobileEyebrow="Mithapur, Patna"
+      />
 
       <section className="py-6 md:py-12 pb-20 bg-[#F9FAF7] md:bg-[#F8F7F4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 md:space-y-10">

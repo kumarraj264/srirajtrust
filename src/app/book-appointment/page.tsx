@@ -23,28 +23,12 @@ export default async function BookAppointmentPage({
 
   return (
     <>
-      {/* Mobile-only Emerald Page Header */}
-      <section className="md:hidden bg-[#063B30] text-white px-4 pt-6 pb-8 flex flex-col gap-3">
-        <span className="text-xs font-medium text-[#BBEDDD] uppercase tracking-wider">
-          OPD &amp; 24/7 Trauma Desk
-        </span>
-        <h1 className="text-[1.875rem] leading-[1.2] font-bold tracking-tight text-white">
-          Book an OPD Appointment
-        </h1>
-        <p className="text-sm text-[#BBEDDD] leading-relaxed">
-          Schedule an outpatient consultation or reach our 24/7 Trauma,
-          Accident &amp; Ambulance Helpline.
-        </p>
-      </section>
-
-      {/* Tablet & Desktop PageHeader */}
-      <div className="hidden md:block">
-        <PageHeader
-          title="Book an OPD Appointment"
-          description="Schedule an outpatient consultation or reach our 24/7 Trauma, Accident & Ambulance Helpline."
-          breadcrumbLabel="Book Appointment"
-        />
-      </div>
+      <PageHeader
+        title="Book an OPD Appointment"
+        description="Schedule an outpatient consultation or reach our 24/7 Trauma, Accident & Ambulance Helpline."
+        breadcrumbLabel="Book Appointment"
+        mobileEyebrow="OPD & 24/7 Trauma Desk"
+      />
 
       <section className="py-6 md:py-14 bg-[#F9FAF7] md:bg-[#F8F7F4] min-h-[75vh]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 md:space-y-8">

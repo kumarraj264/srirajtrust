@@ -14,28 +14,12 @@ export const metadata: Metadata = {
 export default function SpecialtiesPage() {
   return (
     <>
-      {/* Mobile-only Emerald Page Header */}
-      <section className="md:hidden bg-[#063B30] text-white px-4 pt-6 pb-8 flex flex-col gap-3">
-        <span className="text-xs font-medium text-[#BBEDDD] uppercase tracking-wider">
-          14 Clinical Units &bull; 24/7 Care
-        </span>
-        <h1 className="text-[1.875rem] leading-[1.2] font-bold tracking-tight text-white">
-          Medical Specialties
-        </h1>
-        <p className="text-sm text-[#BBEDDD] leading-relaxed">
-          Explore 14 surgical, medical, trauma, and diagnostic departments
-          serving Patna with 24/7 specialist care.
-        </p>
-      </section>
-
-      {/* Tablet & Desktop PageHeader */}
-      <div className="hidden md:block">
-        <PageHeader
-          title="Medical Specialties"
-          description="Explore 14 surgical, medical, trauma, and diagnostic departments serving Patna with 24/7 specialist care."
-          breadcrumbLabel="Specialties"
-        />
-      </div>
+      <PageHeader
+        title="Medical Specialties"
+        description="Explore 14 surgical, medical, trauma, and diagnostic departments serving Patna with 24/7 specialist care."
+        breadcrumbLabel="Specialties"
+        mobileEyebrow="14 Clinical Units • 24/7 Care"
+      />
 
       <section className="py-6 md:py-12 bg-[#F9FAF7] md:bg-white min-h-[70vh]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 md:space-y-8">
