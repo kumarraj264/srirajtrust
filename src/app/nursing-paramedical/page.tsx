@@ -107,7 +107,7 @@ export default function NursingParamedicalPage() {
             <figure className="group bg-white rounded-2xl p-2.5 border border-[#DCE6E1] shadow-md">
               <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#EFF4F2]">
                 <Image
-                  src="/images/skills-lab.png"
+                  src="/images/skills-lab.webp"
                   alt="Sri Raj Nursing & Paramedical Students with Faculty in Patna"
                   fill
                   priority

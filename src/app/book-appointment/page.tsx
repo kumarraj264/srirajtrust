@@ -98,7 +98,7 @@ export default async function BookAppointmentPage({
               <div className="bg-white rounded-xl border border-[#E5E3DC] p-5 sm:p-6 space-y-4 shadow-xs min-w-0">
                 <div className="relative h-48 rounded-xl overflow-hidden bg-[#EFF4F2]">
                   <Image
-                    src="/images/emergency-wing.png"
+                    src="/images/emergency-wing.webp"
                     alt="Sri Raj Trust Hospital Emergency & Diagnostic Reception"
                     fill
                     className="object-cover"

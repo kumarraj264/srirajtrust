@@ -400,7 +400,7 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
             src="/images/nursing-students-hero.webp"
             alt="Sri Raj Nursing and Paramedical Students"
             fill
-            priority
+            loading="eager"
             sizes="100vw"
             className="object-cover object-[center_20%]"
           />

@@ -47,7 +47,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Ex CM, Doctors, Dignitaries & Hospital Team Together at Campus Event",
     thumb: "/images/uploads/IMG-20240426-WA0004.webp",
     full: "/images/uploads/IMG-20240426-WA0004.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-02",
@@ -56,7 +56,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Sri Raj Trust Hospital Exterior Signage — Mithapur Bus Stand Rd",
     thumb: "/images/uploads/SAI_4647-1.webp",
     full: "/images/uploads/SAI_4647-1.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-03",
@@ -65,7 +65,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Main Entrance of Sri Raj Trust Hospital & Nursing Institute",
     thumb: "/images/uploads/SAI_4648-1.webp",
     full: "/images/uploads/SAI_4648-1.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-04",
@@ -74,7 +74,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Equipped Operation Theatre with C-Arm Imaging & Patient Monitors",
     thumb: "/images/uploads/Image_20230102_0028.webp",
     full: "/images/uploads/Image_20230102_0028.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-05",
@@ -83,7 +83,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Nursing & Paramedical Students with Faculty in Lecture Hall",
     thumb: "/images/uploads/WhatsApp-Image-2023-04-28-at-1.18.36-AM-1.webp",
     full: "/images/uploads/WhatsApp-Image-2023-04-28-at-1.18.36-AM-1.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-06",
@@ -92,7 +92,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Dignitaries & Faculty Addressing Students at Annual Ceremony",
     thumb: "/images/uploads/WhatsApp-Image-2023-05-02-at-5.19.07-PM.webp",
     full: "/images/uploads/WhatsApp-Image-2023-05-02-at-5.19.07-PM.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-07",
@@ -101,7 +101,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Chief Guest Presenting Memento to Nursing Student on Stage",
     thumb: "/images/uploads/HEPETITIES-PHOTO-PAPER-CUTTING_page-0001.webp",
     full: "/images/uploads/HEPETITIES-PHOTO-PAPER-CUTTING_page-0001.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-08",
@@ -110,7 +110,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Nursing & Paramedical Students in Practical Laboratory",
     thumb: "/images/uploads/Image_20230102_0003.webp",
     full: "/images/uploads/Image_20230102_0003.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-09",
@@ -119,7 +119,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Medical & Nursing Textbooks Library at Mithapur Campus",
     thumb: "/images/uploads/Image_20230102_0064.webp",
     full: "/images/uploads/Image_20230102_0064.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-10",
@@ -128,7 +128,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Doctors & Guests Cutting Ribbon at Inaugural Event",
     thumb: "/images/uploads/photo-2-1.webp",
     full: "/images/uploads/photo-2-1.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-11",
@@ -137,7 +137,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Auditorium Filled with Nursing & Paramedical Students",
     thumb: "/images/uploads/SAI_4650.webp",
     full: "/images/uploads/SAI_4650.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-12",
@@ -146,7 +146,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Ceremonial Lamp Lighting at Seminar on Oral Cancer",
     thumb: "/images/uploads/SAI_4661.webp",
     full: "/images/uploads/SAI_4661.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-13",
@@ -155,7 +155,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Dignitaries & Speakers Together on Stage at Oral Cancer Seminar",
     thumb: "/images/uploads/SAI_4663.webp",
     full: "/images/uploads/SAI_4663.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-14",
@@ -164,7 +164,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Panel of Doctors Holding Awareness Booklets on Stage",
     thumb: "/images/uploads/SAI_4708.webp",
     full: "/images/uploads/SAI_4708.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-15",
@@ -173,7 +173,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Students in White Lab Coats Attending Clinical Seminar",
     thumb: "/images/uploads/SAI_4760.webp",
     full: "/images/uploads/SAI_4760.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-16",
@@ -182,7 +182,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Faculty Member Distributing Training Kits to Nursing Student",
     thumb: "/images/uploads/SAI_4804.webp",
     full: "/images/uploads/SAI_4804.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-17",
@@ -191,7 +191,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Dignitaries & Speaker Addressing Teachers' Day Celebration",
     thumb: "/images/uploads/WhatsApp-Image-2023-03-22-at-10.37.10-AM-2.webp",
     full: "/images/uploads/WhatsApp-Image-2023-03-22-at-10.37.10-AM-2.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-18",
@@ -200,7 +200,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Faculty, Guests & Students at Nursing Institute Farewell Party",
     thumb: "/images/uploads/WhatsApp-Image-2023-05-02-at-5.19.04-PM.webp",
     full: "/images/uploads/WhatsApp-Image-2023-05-02-at-5.19.04-PM.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-19",
@@ -209,7 +209,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Students & Faculty Holding Trophies & Mementos at Farewell",
     thumb: "/images/uploads/WhatsApp-Image-2023-05-02-at-5.19.05-PM.webp",
     full: "/images/uploads/WhatsApp-Image-2023-05-02-at-5.19.05-PM.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-20",
@@ -218,7 +218,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Students & Faculty in \"My Health, My Right\" World Health Day Event",
     thumb: "/images/uploads/IMG-20240423-WA0009.webp",
     full: "/images/uploads/IMG-20240423-WA0009.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-21",
@@ -227,7 +227,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Dignitaries Receiving Mementos on Stage at Oral Cancer Seminar",
     thumb: "/images/uploads/IMG-20240426-WA0002.webp",
     full: "/images/uploads/IMG-20240426-WA0002.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-22",
@@ -236,7 +236,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Nursing & Paramedical Students in White Lab Coats in Classroom",
     thumb: "/images/uploads/IMG-20240426-WA0003.webp",
     full: "/images/uploads/IMG-20240426-WA0003.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-23",
@@ -245,7 +245,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Doctors & Medical Staff Checking Blood Pressure at Free Health Camp",
     thumb: "/images/uploads/IMG-20240426-WA0006.webp",
     full: "/images/uploads/IMG-20240426-WA0006.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-24",
@@ -254,7 +254,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Nursing Students in Uniform Posing Inside Clinical Training Room",
     thumb: "/images/uploads/IMG-20240426-WA0007.webp",
     full: "/images/uploads/IMG-20240426-WA0007.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-25",
@@ -263,7 +263,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Medical Staff & Volunteers Assisting Patients at Health Camp Desk",
     thumb: "/images/uploads/IMG-20240426-WA0008.webp",
     full: "/images/uploads/IMG-20240426-WA0008.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-26",
@@ -272,7 +272,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Sri Raj Nursing & Paramedical Students on World Health Day",
     thumb: "/images/uploads/IMG-20240423-WA0053.webp",
     full: "/images/uploads/IMG-20240423-WA0053.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-27",
@@ -281,7 +281,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Faculty Presenting Trophy to Students on World Health Day",
     thumb: "/images/uploads/IMG-20240423-WA0015.webp",
     full: "/images/uploads/IMG-20240423-WA0015.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-28",
@@ -290,7 +290,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Students Celebrating Trophy Win at World Health Day Sports Event",
     thumb: "/images/uploads/IMG-20240423-WA0023.webp",
     full: "/images/uploads/IMG-20240423-WA0023.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "photo-29",
@@ -299,7 +299,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: "Students Posing with Trophy in Front of World Health Day Banner",
     thumb: "/images/uploads/IMG-20240423-WA0031.webp",
     full: "/images/uploads/IMG-20240423-WA0031.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   ...[
     "IMG-20261229-WA0002.jpg",
@@ -353,7 +353,7 @@ const PHOTO_CARDS: PhotoCard[] = [
     title: `Sri Raj Trust Hospital & Institute Highlight #${idx + 1}`,
     thumb: `/images/uploads/${filename}`,
     full: `/images/uploads/${filename}`,
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   })),
 ];
 
@@ -426,84 +426,84 @@ const NEWS_CARDS: NewsCard[] = [
     eyebrow: "GREEN INITIATIVE",
     title: "105 Neem Saplings Planted on Gandhi & Shastri Jayanti",
     image: "/images/news/WhatsApp-Image-2023-11-28-at-6.13.14-PM-1.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "news-02",
     eyebrow: "TEACHERS' DAY",
     title: "Teachers' Day Felicitation Program at Sri Raj Nursing Institute",
     image: "/images/news/WhatsApp-Image-2023-11-28-at-6.13.14-PM.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "news-03",
     eyebrow: "PATNA JAGRAN",
     title: "Farewell Ceremony Held for 2019–22 Batch Nursing Students",
     image: "/images/news/WhatsApp-Image-2023-11-28-at-6.13.15-PM-1.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "news-04",
     eyebrow: "IMA HALL, PATNA",
     title: "Senior Nursing Batch Farewell Celebration at IMA Hall",
     image: "/images/news/WhatsApp-Image-2023-11-28-at-6.13.15-PM-2.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "news-05",
     eyebrow: "PATNA JAGRAN",
     title: "Sri Raj Nursing Institute Farewell Event — Print Feature",
     image: "/images/news/WhatsApp-Image-2023-11-28-at-6.13.15-PM.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "news-06",
     eyebrow: "AKU AFFILIATION",
     title: "Aryabhatta Knowledge University Grants Affiliation for B.Sc. MLT & OTT",
     image: "/images/news/WhatsApp-Image-2023-11-28-at-6.13.13-PM-1.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "news-07",
     eyebrow: "EDITORIAL BY DR. N.P. PRIYEDERSHY",
     title: "Childhood Welfare & Social Awareness Article by Dr. N.P. Priyedershy",
     image: "/images/news/WhatsApp-Image-2023-11-28-at-6.13.13-PM-2.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "news-08",
     eyebrow: "WORLD HEPATITIS DAY",
     title: "One-Day Seminar Organized on World Hepatitis Day at Institute",
     image: "/images/news/HEPETITIES-PAPER-CUTTING_page-0002.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "news-09",
     eyebrow: "TEACHERS' DAY",
     title: "Guru-Shishya Tradition Highlighted at Teachers' Day Felicitation",
     image: "/images/news/WhatsApp-Image-2023-11-28-at-6.13.13-PM-3-1.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "news-10",
     eyebrow: "CAMPUS CELEBRATION",
     title: "Traditional New Year Celebration at Sri Raj Nursing Training Institute",
     image: "/images/news/IMG-20240423-WA0013.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "news-11",
     eyebrow: "CAMPUS CELEBRATION",
     title: "New Year Cultural Program at Sri Raj Nursing Institute",
     image: "/images/news/IMG-20240423-WA0014.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
   {
     id: "news-12",
     eyebrow: "DAINIK BHASKAR",
     title: "World Health Day Sports & Awareness Program Coverage",
     image: "/images/news/IMG-20240423-WA0011.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
   },
 ];
 
@@ -1123,8 +1123,8 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                     currentLightbox.thumb !== currentLightbox.src
                   ) {
                     img.src = currentLightbox.thumb;
-                  } else if (!img.src.endsWith("/images/campus-main.png")) {
-                    img.src = "/images/campus-main.png";
+                  } else if (!img.src.endsWith("/images/campus-main.webp")) {
+                    img.src = "/images/campus-main.webp";
                   }
                 }}
                 className="max-h-[calc(92dvh-11rem)] sm:max-h-[calc(92dvh-10rem)] w-auto max-w-full object-contain"

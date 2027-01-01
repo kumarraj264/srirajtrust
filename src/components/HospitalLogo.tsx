@@ -4,11 +4,13 @@ import Image from "next/image";
 interface HospitalLogoProps {
   variant?: "light" | "dark";
   className?: string;
+  priority?: boolean;
 }
 
 export function HospitalLogo({
   variant = "dark",
   className = "",
+  priority = false,
 }: HospitalLogoProps) {
   const titleColor = variant === "light" ? "text-white" : "text-[#004D49]";
   const subtitleColor =
@@ -22,7 +24,7 @@ export function HospitalLogo({
         width={48}
         height={48}
         className="w-9 h-9 sm:w-12 sm:h-12 object-contain shrink-0"
-        priority
+        priority={priority}
       />
       <div className="flex flex-col leading-tight min-w-0">
         <span

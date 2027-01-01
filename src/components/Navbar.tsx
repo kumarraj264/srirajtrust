@@ -116,7 +116,7 @@ export function Navbar() {
             onClick={closeAll}
             className="inline-flex items-center min-h-[44px] min-w-0 shrink"
           >
-            <HospitalLogo />
+            <HospitalLogo priority />
           </Link>
 
           {/* Desktop Tubelight Navigation */}

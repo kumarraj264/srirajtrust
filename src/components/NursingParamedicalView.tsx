@@ -136,7 +136,7 @@ const PARAMEDICAL_DEGREE_PROGRAMS: ProgramItem[] = [
     title: "Bachelor in Operation Technology (BOTT)",
     optionValue: "BOTT (Bachelor in Operation Technology)",
     desc: "4-year undergraduate degree covering operation theatre management, surgical instrumentation, sterilization, and anaesthesia assistance.",
-    image: "/images/emergency-wing.png",
+    image: "/images/emergency-wing.webp",
   },
 ];
 
@@ -214,7 +214,7 @@ const SPECIAL_FEATURES = [
     tag: "Own Hospital Practicals",
     title:
       "Well-equipped own 24/7 multispecialty hospital for daily hands-on clinical & OT training.",
-    imageSrc: "/images/emergency-wing.png",
+    imageSrc: "/images/emergency-wing.webp",
     imagePosition: "object-center",
     color: "emerald" as const,
   },

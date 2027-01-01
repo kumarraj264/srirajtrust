@@ -27,7 +27,7 @@ export default function HomePage() {
               {
                 eyebrow: "24/7 EMERGENCY",
                 title: "Trauma & Critical Care",
-                image: "/images/emergency-wing.png",
+                image: "/images/emergency-wing.webp",
                 href: "/book-appointment",
                 cta: "Book emergency or OPD",
               },
@@ -41,7 +41,7 @@ export default function HomePage() {
               {
                 eyebrow: "EST. 2013 • EDUCATION",
                 title: "Nursing & Paramedical",
-                image: "/images/skills-lab.png",
+                image: "/images/skills-lab.webp",
                 href: "/nursing-paramedical",
                 cta: "View 15 courses • BSCC & Hostels",
               },
@@ -250,7 +250,6 @@ export default function HomePage() {
                   src="/images/director-portrait.jpg"
                   alt="Dr. N.P. Priyedershy, Director of Sri Raj Trust Hospital"
                   fill
-                  loading="eager"
                   sizes="(max-width: 640px) 300px, 320px"
                   className="object-cover object-top"
                 />
@@ -265,7 +264,6 @@ export default function HomePage() {
                     src="/images/director-portrait.jpg"
                     alt="Dr. N.P. Priyedershy, Director of Sri Raj Trust Hospital"
                     fill
-                    loading="eager"
                     sizes="(max-width: 640px) 42vw, 240px"
                     className="object-cover object-top"
                   />
@@ -370,7 +368,7 @@ export default function HomePage() {
                 subtitle: "Main Hospital & Academic Block",
               },
               {
-                image: "/images/emergency-wing.png",
+                image: "/images/emergency-wing.webp",
                 title: "24/7 Emergency Wing",
                 subtitle: "Trauma & Critical Care Triage",
               },

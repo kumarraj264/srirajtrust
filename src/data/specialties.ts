@@ -39,7 +39,7 @@ export const SPECIALTIES: Specialty[] = [
       "Comprehensive surgical evaluation and procedures for abdominal, soft-tissue, hernia, and emergency surgical conditions.",
     highlights: ["Hernia & Appendix Care", "Thyroid & Breast Surgery", "Post-Op Monitoring"],
     image: "/images/departments/GENERAL-SURGERY.webp",
-    fallback: "/images/emergency-wing.png",
+    fallback: "/images/emergency-wing.webp",
     iconName: "Scissors",
   },
   {
@@ -52,7 +52,7 @@ export const SPECIALTIES: Specialty[] = [
       "Minimally invasive keyhole surgeries designed for smaller incisions, reduced pain, and faster hospital discharge.",
     highlights: ["Gallbladder (Cholecystectomy)", "Laparoscopic Appendectomy", "Diagnostic Laparoscopy"],
     image: "/images/departments/laproscopic.jpeg",
-    fallback: "/images/emergency-wing.png",
+    fallback: "/images/emergency-wing.webp",
     iconName: "Activity",
   },
   {
@@ -65,7 +65,7 @@ export const SPECIALTIES: Specialty[] = [
       "Complete eye care including vision screening, cataract evaluation, glaucoma management, and ocular infection treatment.",
     highlights: ["Cataract & Vision Care", "Glaucoma Screening", "Eye Trauma Management"],
     image: "/images/departments/OPTHAMOLOGY.webp",
-    fallback: "/images/skills-lab.png",
+    fallback: "/images/skills-lab.webp",
     iconName: "Eye",
   },
   {
@@ -78,7 +78,7 @@ export const SPECIALTIES: Specialty[] = [
       "Preventive, restorative, and surgical dental care for painless extractions, root canals, and oral hygiene.",
     highlights: ["Root Canal Treatment", "Scaling & Restorations", "Oral & Maxillofacial Care"],
     image: "/images/departments/DENTAL.webp",
-    fallback: "/images/skills-lab.png",
+    fallback: "/images/skills-lab.webp",
     iconName: "Smile",
   },
   {
@@ -91,7 +91,7 @@ export const SPECIALTIES: Specialty[] = [
       "Dedicated women's healthcare covering antenatal checkups, high-risk pregnancy support, normal/cesarean deliveries, and gynecological care.",
     highlights: ["Antenatal & Delivery Care", "PCOS & Hormonal Care", "Gynecological Surgeries"],
     image: "/images/departments/OBSTETRICS-GYNAECOLOGY.webp",
-    fallback: "/images/emergency-wing.png",
+    fallback: "/images/emergency-wing.webp",
     iconName: "Baby",
   },
   {
@@ -104,7 +104,7 @@ export const SPECIALTIES: Specialty[] = [
       "Clinical diagnosis and treatment for acute and chronic skin, hair, and nail disorders for patients of all ages.",
     highlights: ["Eczema & Allergy Care", "Fungal & Bacterial Infections", "Hair & Scalp Disorders"],
     image: "/images/departments/Dermatology-1.webp",
-    fallback: "/images/skills-lab.png",
+    fallback: "/images/skills-lab.webp",
     iconName: "Sparkles",
   },
   {
@@ -117,7 +117,7 @@ export const SPECIALTIES: Specialty[] = [
       "Specialized bone, joint, and spine care including fracture fixation, arthritis management, and sports injury rehabilitation.",
     highlights: ["Fracture & Trauma Fixation", "Joint & Arthritis Care", "Spine & Back Pain"],
     image: "/images/departments/Orthopedics-750x604.webp",
-    fallback: "/images/emergency-wing.png",
+    fallback: "/images/emergency-wing.webp",
     iconName: "Bone",
   },
   {
@@ -130,7 +130,7 @@ export const SPECIALTIES: Specialty[] = [
       "Evaluation and management of stroke, epilepsy, migraine, neuropathy, and other neurological conditions.",
     highlights: ["Stroke & Paralysis Care", "Seizure & Epilepsy Clinic", "Headache & Neuropathy"],
     image: "/images/departments/Neurology-750x604.webp",
-    fallback: "/images/skills-lab.png",
+    fallback: "/images/skills-lab.webp",
     iconName: "Brain",
   },
   {
@@ -145,7 +145,7 @@ export const SPECIALTIES: Specialty[] = [
       "Coordinated multi-organ emergency stabilization for severe accident and trauma victims with 24/7 surgical readiness.",
     highlights: ["24/7 Trauma Resuscitation", "Multi-Specialty Stabilization", "ICU & Ventilator Support"],
     image: "/images/departments/Polytrauma-900x604.webp",
-    fallback: "/images/emergency-wing.png",
+    fallback: "/images/emergency-wing.webp",
     iconName: "ShieldAlert",
   },
   {
@@ -158,7 +158,7 @@ export const SPECIALTIES: Specialty[] = [
       "Primary and inpatient adult medicine for diabetes, hypertension, infectious diseases, fever, and chronic illnesses.",
     highlights: ["Diabetes & Hypertension", "Fever & Infectious Diseases", "Preventive Health Checkups"],
     image: "/images/departments/medicine.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
     iconName: "HeartPulse",
   },
   {
@@ -171,7 +171,7 @@ export const SPECIALTIES: Specialty[] = [
       "Personalized physical therapy and post-surgical rehabilitation to restore mobility, strength, and pain-free movement.",
     highlights: ["Post-Fracture Rehab", "Stroke Mobility Therapy", "Back & Neck Pain Relief"],
     image: "/images/departments/Physiotherapy.webp",
-    fallback: "/images/skills-lab.png",
+    fallback: "/images/skills-lab.webp",
     iconName: "Accessibility",
   },
   {
@@ -184,7 +184,7 @@ export const SPECIALTIES: Specialty[] = [
       "Diagnosis and surgical/medical treatment for kidney stones, urinary tract infections, prostate enlargement, and urological health.",
     highlights: ["Kidney Stone Care", "Prostate & Bladder Health", "UTI Management"],
     image: "/images/departments/Urology.webp",
-    fallback: "/images/emergency-wing.png",
+    fallback: "/images/emergency-wing.webp",
     iconName: "Droplets",
   },
   {
@@ -197,7 +197,7 @@ export const SPECIALTIES: Specialty[] = [
       "Expert care for digestive, liver, and pancreatic conditions including acidity, ulcers, jaundice, and abdominal pain.",
     highlights: ["Liver & Jaundice Care", "Acidity & Ulcer Treatment", "Digestive Health"],
     image: "/images/departments/Gastroenterology.webp",
-    fallback: "/images/campus-main.png",
+    fallback: "/images/campus-main.webp",
     iconName: "Stethoscope",
   },
   {
@@ -210,7 +210,7 @@ export const SPECIALTIES: Specialty[] = [
       "Specialized, confidential surgical and non-surgical care for piles (hemorrhoids), fissures, and fistulas.",
     highlights: ["Piles & Fissure Care", "Fistula Management", "Minimally Invasive Options"],
     image: "/images/uploads/Image_20230102_0028.webp",
-    fallback: "/images/emergency-wing.png",
+    fallback: "/images/emergency-wing.webp",
     iconName: "Cross",
   },
 ];
