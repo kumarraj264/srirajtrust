@@ -63,8 +63,8 @@ const PHOTO_CARDS: PhotoCard[] = [
     category: "Hospital Campus",
     eyebrow: "HOSPITAL CAMPUS",
     title: "Main Entrance of Sri Raj Trust Hospital & Nursing Institute",
-    thumb: "/images/uploads/SAI_4648-1.png",
-    full: "/images/uploads/SAI_4648-1.png",
+    thumb: "/images/uploads/SAI_4648-1.webp",
+    full: "/images/uploads/SAI_4648-1.webp",
     fallback: "/images/campus-main.png",
   },
   {
@@ -518,6 +518,7 @@ function GalleryCardImage({
   className,
   sizes,
   eager = false,
+  priority = false,
 }: {
   src: string;
   fallback?: string;
@@ -525,6 +526,7 @@ function GalleryCardImage({
   className?: string;
   sizes?: string;
   eager?: boolean;
+  priority?: boolean;
 }) {
   const [imgSrc, setImgSrc] = useState(src);
 
@@ -539,8 +541,8 @@ function GalleryCardImage({
       alt={alt}
       fill
       sizes={sizes || "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
-      priority={eager}
-      loading={eager ? "eager" : "lazy"}
+      priority={priority}
+      loading={priority || eager ? "eager" : "lazy"}
       onError={() => {
         if (fallback && imgSrc !== fallback) {
           setImgSrc(fallback);
@@ -856,6 +858,12 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                         src={card.thumb}
                         fallback={card.fallback}
                         alt={card.title}
+                        sizes={
+                          idx === 0
+                            ? "(max-width: 768px) 100vw, 58vw"
+                            : "(max-width: 768px) 100vw, 42vw"
+                        }
+                        priority={idx === 0}
                         eager
                       />
                       <span
@@ -893,7 +901,6 @@ export function GalleryTabs({ initialTab = "photos" }: GalleryTabsProps) {
                         src={card.thumb}
                         fallback={card.fallback}
                         alt={card.title}
-                        eager={idx < 10}
                       />
                       <span
                         aria-hidden="true"

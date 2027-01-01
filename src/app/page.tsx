@@ -365,7 +365,7 @@ export default function HomePage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {[
               {
-                image: "/images/uploads/SAI_4648-1.png",
+                image: "/images/uploads/SAI_4648-1.webp",
                 title: "Mithapur Campus",
                 subtitle: "Main Hospital & Academic Block",
               },
