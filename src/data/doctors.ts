@@ -15,7 +15,7 @@ export const DOCTORS: Doctor[] = [
     id: "dr-np-priyedershy",
     name: "Dr. N.P. Priyedershy",
     role: "Director & Senior Surgeon",
-    department: "General Medicine",
+    department: "Surgeon",
     qualification: "MS(RGU), HS, Senior Medical Administrator",
     experience: "35+ Years",
     opdTimings: "Mon – Sat",
