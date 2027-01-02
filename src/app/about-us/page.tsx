@@ -38,7 +38,7 @@ export default function AboutUsPage() {
             <div className="col-span-5 relative w-full aspect-[3/4] rounded-xl overflow-hidden border border-[#C0C8C4] bg-[#EFF4F2] shadow-xs">
               <Image
                 src="/images/director-portrait.jpg"
-                alt="Dr. N.P. Priyedershy, Director & Chief Laparoscopic Surgeon"
+                alt="Dr. N.P. Priyedershy, Director & Senior Surgeon"
                 fill
                 loading="eager"
                 sizes="42vw"
@@ -53,7 +53,7 @@ export default function AboutUsPage() {
                 {HOSPITAL_INFO.director.name}
               </h2>
               <p className="text-xs font-medium text-[#005450]">
-                Director &amp; Chief Laparoscopic Surgeon
+                Director &amp; Senior Surgeon
               </p>
               <p className="mt-1 text-xs text-[#404945] leading-relaxed">
                 &ldquo;For nearly four decades, our mission has been
@@ -185,7 +185,7 @@ export default function AboutUsPage() {
               <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#EFF4F2]">
                 <Image
                   src="/images/director-portrait.jpg"
-                  alt="Dr. N.P. Priyedershy, Director & Chief Laparoscopic Surgeon"
+                  alt="Dr. N.P. Priyedershy, Director & Senior Surgeon"
                   fill
                   sizes="(max-width: 640px) 270px, 270px"
                   className="object-cover object-top"
@@ -196,7 +196,7 @@ export default function AboutUsPage() {
                   {HOSPITAL_INFO.director.name}
                 </p>
                 <p className="text-xs font-medium text-[#005450] mt-0.5">
-                  Director &amp; Chief Laparoscopic Surgeon
+                  Director &amp; Senior Surgeon
                 </p>
               </figcaption>
             </figure>
@@ -211,7 +211,7 @@ export default function AboutUsPage() {
                 {HOSPITAL_INFO.director.name}
               </h2>
               <p className="text-sm font-semibold text-[#005450]">
-                Director &amp; Chief Laparoscopic Surgeon
+                Director &amp; Senior Surgeon
               </p>
             </div>
 
