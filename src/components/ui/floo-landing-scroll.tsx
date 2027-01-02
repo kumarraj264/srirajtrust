@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { GraduationCap, ArrowRight, Stethoscope, Siren } from "lucide-react";
+import { DOCTORS } from "@/data/doctors";
 
 /**
  * Window-scroll-driven hero story for Sri Raj Trust Hospital & Nursing/Paramedical Institute.
@@ -96,7 +97,7 @@ function CampusCardsGrid({
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-lg mx-auto">
               24/7 Trauma &amp; Emergency, General &amp; Laparoscopic Surgery,
               Orthopedics, Maternity, and In-House Pathology &amp; Pharmacy with
-              20 specialist doctors.
+              {DOCTORS.length} specialist doctors.
             </p>
           </div>
 
@@ -309,7 +310,7 @@ export function FlooLandingScroll({ className = "" }: FlooLandingScrollProps) {
               <p className="text-sm text-[#404945] leading-relaxed">
                 24/7 Trauma &amp; Emergency, General &amp; Laparoscopic Surgery,
                 Orthopedics, Maternity, and In-House Pathology &amp; Pharmacy
-                with 20 specialist doctors.
+                with {DOCTORS.length} specialist doctors.
               </p>
               <footer className="flex flex-col gap-2">
                 <Link

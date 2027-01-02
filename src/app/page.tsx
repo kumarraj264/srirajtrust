@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { HOSPITAL_INFO } from "@/data/hospital";
+import { DOCTORS } from "@/data/doctors";
 import { CareHubTabs } from "@/components/CareHubTabs";
 import { FlooLandingScroll } from "@/components/ui/floo-landing-scroll";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
@@ -151,7 +152,7 @@ export default function HomePage() {
                 </h3>
                 <p className="text-sm text-[#404945] leading-relaxed">
                   Laparoscopic Surgery, Orthopedics, Gynaecology, Pediatrics
-                  &amp; Medicine by 20 specialists.
+                  &amp; Medicine by {DOCTORS.length} specialists.
                 </p>
               </div>
               <Link
